@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""
+Bake one game's pipeline CSV into the Showdown pick page.
+
+Usage:
+  python build_page.py --game 2026_15_NE_KC
+Reads  output/<game>_players.csv  (from build_slate.py)
+       output/<game>_reasons.json (optional: {"Player Name": "one-line reason"})
+Writes web/index.html, ready to publish. Players without a written reason get one
+generated from their numbers inside the page.
+"""
+import argparse, json, math
+from pathlib import Path
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+TEAMS = {"ARI":"Cardinals","ATL":"Falcons","BAL":"Ravens","BUF":"Bills","CAR":"Panthers","CHI":"Bears","CIN":"Bengals",
+         "CLE":"Browns","DAL":"Cowboys","DEN":"Broncos","DET":"Lions","GB":"Packers","HOU":"Texans","IND":"Colts",
+         "JAX":"Jaguars","KC":"Chiefs","LA":"Rams","LAC":"Chargers","LV":"Raiders","MIA":"Dolphins","MIN":"Vikings",
+         "NE":"Patriots","NO":"Saints","NYG":"Giants","NYJ":"Jets","PHI":"Eagles","PIT":"Steelers","SEA":"Seahawks",
+         "SF":"49ers","TB":"Buccaneers","TEN":"Titans","WAS":"Commanders"}
+
+def v(x):
+    if x is None or (isinstance(x, float) and math.isnan(x)): return None
+    return round(float(x), 3) if isinstance(x, (int, float)) else x
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--game", required=True); a = ap.parse_args()
+    df = pd.read_csv(HERE / "output" / f"{a.game}_players.csv")
+    home = df[df.is_home == 1].iloc[0]; away = df[df.is_home == 0].iloc[0]
+    ts = pd.Timestamp(str(home.kickoff_et))
+    when = f"{ts.strftime('%A')}, {ts.month}/{ts.day}, {ts.strftime('%I:%M %p').lstrip('0')} ET"
+    keep = df[(df.proj_used >= 0.5) | (df.inj_status == "Out")]
+    players = [dict(
+        n=r.player, t=r.team, pos=r.pos,
+        inj=f"{r.inj_status} ({r.inj_detail}), wk {int(r.inj_report_week)}" if isinstance(r.inj_status, str) else "",
+        proj=v(r.proj_used), season=v(r.dk_pts_season_avg), l4=v(r.dk_pts_lN_avg), best=v(r.dk_pts_lN_max),
+        snap=v(r.snap_pct_lN), tgt=v(r.targets_pg), ts=v(r.target_share_lN), car=v(r.carries_pg),
+        rz=None if v(r.rz_opps_lN) is None else int(r.rz_opps_lN), pa=v(r.pass_att_pg), py=v(r.pass_yds_pg),
+        dk=v(r.dk_salary_flex), flags=r.flags if isinstance(r.flags, str) else "") for r in keep.itertuples()]
+    rpath = HERE / "output" / f"{a.game}_reasons.json"
+    reasons = json.load(open(rpath)) if rpath.exists() else None
+    data = dict(game=dict(id=a.game, home=home.team, away=away.team, homeName=TEAMS.get(home.team, home.team),
+                          awayName=TEAMS.get(away.team, away.team), when=when, spread=v(home.spread), total=v(home.total),
+                          homeImp=v(home.team_implied_total), awayImp=v(home.opp_implied_total),
+                          asof=f"Data through week {int(home.data_through_week)}, depth chart as of {str(home.depth_chart_as_of)[:10]}."),
+                players=players, reasons=reasons)
+    js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    html = (HERE / "web" / "template.html").read_text().replace("/*DATA*/null", js)
+    (HERE / "web" / "index.html").write_text(html)
+    print(f"Wrote web/index.html with {len(players)} players")
+
+if __name__ == "__main__":
+    main()

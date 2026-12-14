@@ -1,0 +1,418 @@
+#!/usr/bin/env python3
+"""
+Build one clean per-game player table for DraftKings Showdown Captain Mode.
+
+Free data: nflverse (schedules + Vegas lines, weekly player stats, snap counts,
+injury reports, depth charts, play-by-play for red-zone usage).
+Manual inputs (optional, drop in ./data/):
+  DKSalaries.csv        - exported from the DraftKings Showdown contest page
+  projections.csv       - any outside projections: columns name,team,proj
+
+Usage:
+  python build_slate.py --game 2026_15_NE_KC
+  python build_slate.py --game 2026_15_NE_KC --dk-salaries data/DKSalaries.csv
+  python build_slate.py --list-week 15          # show game ids for a week
+
+Output: output/<game_id>_players.csv  (one row per player + one per DST)
+
+Requires: pandas, pyarrow  (pip install pandas pyarrow)
+"""
+import argparse
+import os
+import re
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+BASE = "https://github.com/nflverse/nflverse-data/releases/download"
+HERE = Path(__file__).resolve().parent
+CACHE = Path(os.environ.get("SHOWDOWN_CACHE", Path.home() / ".cache" / "showdown-pipeline"))
+OUT = HERE / "output"
+
+SKILL_LIMITS = {"QB": 3, "RB": 4, "WR": 7, "TE": 4, "K": 1}
+
+
+# ---------------------------------------------------------------- download
+def fetch(rel, season, max_age_hours):
+    """Download an nflverse release file into the cache, unless a fresh copy exists."""
+    rel = rel.format(season=season)
+    dest = CACHE / os.path.basename(rel)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    if dest.exists() and (time.time() - dest.stat().st_mtime) < max_age_hours * 3600:
+        return dest
+    print(f"  downloading {rel}")
+    req = urllib.request.Request(f"{BASE}/{rel}", headers={"User-Agent": "showdown-pipeline"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
+        f.write(r.read())
+    return dest
+
+
+def load_all(season, max_age):
+    files = {
+        "games": "schedules/games.csv",
+        "stats": "stats_player/stats_player_week_{season}.csv",
+        "snaps": "snap_counts/snap_counts_{season}.csv",
+        "inj": "injuries/injuries_{season}.csv",
+        "depth": "depth_charts/depth_charts_{season}.csv",
+        "players": "players/players.csv",
+        "pbp": "pbp/play_by_play_{season}.parquet",
+    }
+    d = {}
+    for k, rel in files.items():
+        p = fetch(rel, season, max_age)
+        if p.suffix == ".parquet":
+            d[k] = pd.read_parquet(p, columns=["game_id", "week", "season_type", "posteam",
+                                               "yardline_100", "play_type",
+                                               "rusher_player_id", "receiver_player_id"])
+        else:
+            d[k] = pd.read_csv(p, low_memory=False)
+    return d
+
+
+# ---------------------------------------------------------------- scoring
+def dk_points(s):
+    """DraftKings NFL scoring for player rows (classic = Showdown FLEX scoring)."""
+    z = lambda c: s[c].fillna(0) if c in s else 0
+    pts = (
+        0.04 * z("passing_yards") + 4 * z("passing_tds") - z("passing_interceptions")
+        + 3 * (z("passing_yards") >= 300) + 2 * z("passing_2pt_conversions")
+        + 0.1 * z("rushing_yards") + 6 * z("rushing_tds") + 3 * (z("rushing_yards") >= 100)
+        + 2 * z("rushing_2pt_conversions")
+        + z("receptions") + 0.1 * z("receiving_yards") + 6 * z("receiving_tds")
+        + 3 * (z("receiving_yards") >= 100) + 2 * z("receiving_2pt_conversions")
+        - z("fumbles_lost_total") + 6 * z("special_teams_tds")
+        # kicker
+        + 3 * (z("fg_made_0_19") + z("fg_made_20_29") + z("fg_made_30_39"))
+        + 4 * z("fg_made_40_49") + 5 * (z("fg_made_50_59") + z("fg_made_60_"))
+        + z("pat_made")
+    )
+    return pts.round(2)
+
+
+def pa_points(pa):
+    """DK DST points-allowed tier."""
+    if pa == 0: return 10
+    if pa <= 6: return 7
+    if pa <= 13: return 4
+    if pa <= 20: return 1
+    if pa <= 27: return 0
+    if pa <= 34: return -1
+    return -4
+
+
+# ---------------------------------------------------------------- helpers
+def norm_name(n):
+    n = str(n).lower()
+    n = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?", "", n)
+    return re.sub(r"[^a-z]", "", n)
+
+
+def game_lines(g):
+    """Return per-team view of the game: spread, total, implied totals."""
+    home, away = g.home_team, g.away_team
+    spread = g.spread_line  # nflverse: positive = home team favored by that many
+    total = g.total_line
+    out = {}
+    if pd.notna(spread) and pd.notna(total):
+        home_imp = (total + spread) / 2
+        out[home] = dict(opp=away, is_home=1, spread=-spread, total=total,
+                         implied=round(home_imp, 2), opp_implied=round(total - home_imp, 2),
+                         moneyline=g.home_moneyline)
+        out[away] = dict(opp=home, is_home=0, spread=spread, total=total,
+                         implied=round(total - home_imp, 2), opp_implied=round(home_imp, 2),
+                         moneyline=g.away_moneyline)
+    else:
+        out[home] = dict(opp=away, is_home=1)
+        out[away] = dict(opp=home, is_home=0)
+    return out
+
+
+def team_scoring(games, season, before_week):
+    """Average points scored / allowed per team, regular season, before the target week."""
+    g = games[(games.season == season) & (games.week < before_week) & games.home_score.notna()]
+    rows = []
+    for _, r in g.iterrows():
+        rows.append((r.home_team, r.week, r.home_score, r.away_score))
+        rows.append((r.away_team, r.week, r.away_score, r.home_score))
+    t = pd.DataFrame(rows, columns=["team", "week", "pf", "pa"])
+    return t
+
+
+# ---------------------------------------------------------------- main build
+def build(args):
+    season = int(args.game.split("_")[0])
+    print("Loading nflverse data...")
+    d = load_all(season, args.max_age_hours)
+    games = d["games"]
+
+    gm = games[games.game_id == args.game]
+    if gm.empty:
+        sys.exit(f"Game id {args.game} not found. Try --list-week.")
+    g = gm.iloc[0]
+    week = int(g.week)
+    teams = [g.away_team, g.home_team]
+    lines = game_lines(g)
+    print(f"Game: {g.away_team} @ {g.home_team}  {g.gameday} {g.gametime} ET  "
+          f"spread_line={g.spread_line} total={g.total_line}")
+
+    stats = d["stats"]
+    stats = stats[(stats.season_type == "REG") & (stats.week < week)].copy()
+    stats["dk_pts"] = dk_points(stats)
+
+    tscore = team_scoring(games, season, week)
+
+    # --- roster for this game: latest depth chart, skill positions + K
+    dc = d["depth"]
+    dc = dc[dc.dt == dc.dt.max()]
+    dc = dc[dc.team.isin(teams)].copy()
+    dc["pos"] = dc.pos_abb.replace({"PK": "K"})
+    dc = dc[dc.pos.isin(SKILL_LIMITS)]
+    dc = dc[dc.pos_rank <= dc.pos.map(SKILL_LIMITS)]
+    dc = dc.sort_values("pos_rank").drop_duplicates("gsis_id")
+    roster = dc[["team", "pos", "pos_rank", "player_name", "gsis_id"]].rename(
+        columns={"pos_rank": "depth_rank", "player_name": "player"})
+    depth_date = dc.dt.max()
+
+    # --- usage windows: last N games each TEAM played
+    rows = []
+    for team in teams:
+        tw = sorted(tscore[tscore.team == team].week.unique())
+        win = tw[-args.lookback:]
+        ts = stats[stats.team == team]
+        tw_stats = ts[ts.week.isin(win)]
+        team_tgts = tw_stats.targets.sum()
+        team_carries = tw_stats.carries.sum()
+        for _, p in roster[roster.team == team].iterrows():
+            ps = ts[ts.player_id == p.gsis_id]
+            pw = ps[ps.week.isin(win)]
+            n = len(pw)
+            pg = lambda c: round(pw[c].sum() / n, 2) if n else np.nan
+            rows.append(dict(
+                gsis_id=p.gsis_id,
+                games_season=len(ps),
+                games_lN=n,
+                pass_att_pg=pg("attempts"),
+                pass_yds_pg=pg("passing_yards"),
+                carries_pg=pg("carries"),
+                rush_yds_pg=pg("rushing_yards"),
+                targets_pg=pg("targets"),
+                rec_pg=pg("receptions"),
+                rec_yds_pg=pg("receiving_yards"),
+                target_share_lN=round(pw.targets.sum() / team_tgts, 3) if team_tgts else np.nan,
+                rush_share_lN=round(pw.carries.sum() / team_carries, 3) if team_carries else np.nan,
+                air_yards_share_lN=round(pw.air_yards_share.mean(), 3) if n else np.nan,
+                tds_lN=int(pw[["passing_tds", "rushing_tds", "receiving_tds"]].sum().sum()) if n else 0,
+                dk_pts_season_avg=round(ps.dk_pts.mean(), 2) if len(ps) else np.nan,
+                dk_pts_lN_avg=round(pw.dk_pts.mean(), 2) if n else np.nan,
+                dk_pts_lN_max=round(pw.dk_pts.max(), 2) if n else np.nan,
+                dk_pts_lN_min=round(pw.dk_pts.min(), 2) if n else np.nan,
+                last_week_played=int(ps.week.max()) if len(ps) else np.nan,
+                _win=tuple(win),
+            ))
+    use = pd.DataFrame(rows)
+    df = roster.merge(use, on="gsis_id", how="left")
+
+    # --- snap share (pfr id -> gsis id via players table)
+    snaps = d["snaps"]
+    pl = d["players"][["gsis_id", "pfr_id"]].dropna()
+    snaps = snaps.merge(pl, left_on="pfr_player_id", right_on="pfr_id", how="left")
+    snap_rows = []
+    for team in teams:
+        win = sorted(tscore[tscore.team == team].week.unique())[-args.lookback:]
+        s = snaps[(snaps.team == team) & snaps.week.isin(win) & (snaps.game_type == "REG")]
+        agg = s.groupby("gsis_id").agg(snap_pct_lN=("offense_pct", "mean"),
+                                       snap_pct_last=("offense_pct", "last")).reset_index()
+        snap_rows.append(agg)
+    snapdf = pd.concat(snap_rows)
+    snapdf[["snap_pct_lN", "snap_pct_last"]] = snapdf[["snap_pct_lN", "snap_pct_last"]].round(3)
+    df = df.merge(snapdf, on="gsis_id", how="left")
+
+    # --- red-zone / goal-line opportunities from play-by-play
+    pbp = d["pbp"]
+    pbp = pbp[(pbp.season_type == "REG") & pbp.play_type.isin(["run", "pass"]) & (pbp.week < week)]
+    rz = []
+    for team in teams:
+        win = sorted(tscore[tscore.team == team].week.unique())[-args.lookback:]
+        tp = pbp[(pbp.posteam == team) & pbp.week.isin(win)]
+        for lim, name in [(20, "rz_opps_lN"), (10, "gl_opps_lN")]:
+            sub = tp[tp.yardline_100 <= lim]
+            ids = pd.concat([sub.rusher_player_id, sub.receiver_player_id]).dropna()
+            rz.append(ids.value_counts().rename(name).rename_axis("gsis_id").reset_index())
+    rzdf = pd.concat(rz).groupby("gsis_id").sum().reset_index()
+    df = df.merge(rzdf, on="gsis_id", how="left")
+    df[["rz_opps_lN", "gl_opps_lN"]] = df[["rz_opps_lN", "gl_opps_lN"]].fillna(0).astype(int)
+
+    # --- injuries: most recent report entry this season for each player
+    inj = d["inj"]
+    inj = inj[inj.team.isin(teams) & (inj.season_type == "REG")].sort_values("week")
+    latest_inj_week = int(inj.week.max()) if len(inj) else None
+    inj = inj.drop_duplicates("gsis_id", keep="last")
+    inj = inj[["gsis_id", "week", "report_status", "report_primary_injury", "practice_status"]].rename(
+        columns={"week": "inj_report_week", "report_status": "inj_status",
+                 "report_primary_injury": "inj_detail", "practice_status": "practice"})
+    df = df.merge(inj, on="gsis_id", how="left")
+    # an injury tag only counts for this game if it is from the current week's report;
+    # older ones are shown for context
+    df["inj_current"] = (df.inj_report_week == week).map({True: "yes", False: "stale"})
+    df.loc[df.inj_report_week.isna(), "inj_current"] = ""
+
+    # --- DST rows
+    dst_rows = []
+    for team in teams:
+        ts = stats[(stats.team == team)]
+        wk = ts.groupby("week").agg(
+            sacks=("def_sacks", "sum"), ints=("def_interceptions", "sum"),
+            fr=("fumble_recovery_opp", "sum"), dtd=("def_tds", "sum"),
+            sty=("def_safeties", "sum"), st_td=("special_teams_tds", "sum"),
+            blk=("def_fg_blocks", "sum")).reset_index()
+        pa = tscore[tscore.team == team][["week", "pa"]]
+        wk = wk.merge(pa, on="week")
+        wk["non_pa"] = wk.sacks + 2 * wk.ints + 2 * wk.fr + 6 * wk.dtd + 2 * wk.sty + 6 * wk.st_td + 2 * wk.blk
+        wk["dk_pts"] = wk.non_pa + wk.pa.apply(pa_points)
+        win = sorted(wk.week)[-args.lookback:]
+        ww = wk[wk.week.isin(win)]
+        dst_rows.append(dict(
+            team=team, pos="DST", depth_rank=1, player=f"{team} DST", gsis_id=f"DST_{team}",
+            games_season=len(wk), games_lN=len(ww),
+            dk_pts_season_avg=round(wk.dk_pts.mean(), 2), dk_pts_lN_avg=round(ww.dk_pts.mean(), 2),
+            dk_pts_lN_max=round(ww.dk_pts.max(), 2), dk_pts_lN_min=round(ww.dk_pts.min(), 2),
+            _dst_non_pa_avg=wk.non_pa.mean(),
+            last_week_played=int(wk.week.max()),
+        ))
+    df = pd.concat([df, pd.DataFrame(dst_rows)], ignore_index=True)
+
+    # --- Vegas context per team
+    names = {"opp": "opp", "is_home": "is_home", "spread": "spread", "total": "total",
+             "implied": "team_implied_total", "opp_implied": "opp_implied_total", "moneyline": "moneyline"}
+    for key, col in names.items():
+        df[col] = df.team.map(lambda t: lines[t].get(key, np.nan))
+    avg_pf = tscore.groupby("team").pf.mean()
+    df["team_avg_pts_scored"] = df.team.map(avg_pf).round(1)
+
+    # --- baseline projection (transparent, simple; replace with outside projections when you have them)
+    # blend recent and season form, then scale by how many points Vegas expects vs. the team's norm.
+    base = 0.6 * df.dk_pts_lN_avg.fillna(df.dk_pts_season_avg) + 0.4 * df.dk_pts_season_avg.fillna(df.dk_pts_lN_avg)
+    factor = (df.team_implied_total / df.team_avg_pts_scored).clip(0.7, 1.3)
+    is_dst = df.pos == "DST"
+    # hasn't played in the recent window (injury, benched, inactive): halve the season-based number
+    base = base.where(~((df.games_lN == 0) & ~is_dst), base * 0.5)
+    proj = base * factor.where(~is_dst, 1.0)
+    # DST: average non-points-allowed scoring + tier for the opponent's implied total
+    proj = proj.where(~is_dst, df._dst_non_pa_avg + df.opp_implied_total.apply(
+        lambda x: pa_points(round(x)) if pd.notna(x) else 0))
+    out = df.inj_status.eq("Out") & df.inj_current.eq("yes")
+    proj = proj.where(~out, 0)
+    df["proj_baseline"] = proj.round(2)
+
+    flags = []
+    for _, r in df.iterrows():
+        f = []
+        if r.pos != "DST" and (pd.isna(r.games_season) or r.games_season == 0):
+            f.append("no stats this season")
+        elif r.pos != "DST" and r.games_lN == 0:
+            f.append(f"no games in last {args.lookback} team games - projection halved")
+        elif r.pos != "DST" and r.games_lN < min(args.lookback, 2):
+            f.append(f"only {int(r.games_lN)} recent games")
+        if r.get("inj_status") in ("Out", "Doubtful", "Questionable"):
+            f.append(f"{r.inj_status} ({r.inj_detail}) wk{int(r.inj_report_week)}")
+        if r.pos == "QB" and r.depth_rank == 1 and r.games_lN < args.lookback:
+            f.append("QB starter change - projection unreliable")
+        flags.append("; ".join(f))
+    df["flags"] = flags
+
+    # --- optional: outside projections
+    df["proj_external"] = np.nan
+    if args.projections and Path(args.projections).exists():
+        pj = pd.read_csv(args.projections)
+        pj["_k"] = pj.name.map(norm_name) + "|" + pj.team.str.upper()
+        df["_k"] = df.player.map(norm_name) + "|" + df.team
+        df.loc[is_dst, "_k"] = df.team + "dst|" + df.team
+        df["proj_external"] = df._k.map(dict(zip(pj._k, pj.proj)))
+        print(f"  outside projections matched: {df.proj_external.notna().sum()} of {len(pj)}")
+    df["proj_used"] = df.proj_external.fillna(df.proj_baseline)
+    df["proj_cpt"] = (df.proj_used * 1.5).round(2)
+
+    # --- optional: DraftKings salaries
+    for c in ["dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt"]:
+        df[c] = np.nan
+    if args.dk_salaries and Path(args.dk_salaries).exists():
+        dk = pd.read_csv(args.dk_salaries)
+        dk["_k"] = dk.Name.map(norm_name) + "|" + dk.TeamAbbrev.str.upper()
+        dk.loc[dk.Position == "DST", "_k"] = dk.TeamAbbrev.str.upper() + "dst|" + dk.TeamAbbrev.str.upper()
+        df["_k"] = df.player.map(norm_name) + "|" + df.team
+        df.loc[df.pos == "DST", "_k"] = df.team + "dst|" + df.team
+        for rp, sfx in [("FLEX", "flex"), ("CPT", "cpt")]:
+            sub = dk[dk["Roster Position"] == rp]
+            df[f"dk_salary_{sfx}"] = df._k.map(dict(zip(sub._k, sub.Salary)))
+            df[f"dk_id_{sfx}"] = df._k.map(dict(zip(sub._k, sub.ID)))
+        missing = set(dk[dk["Roster Position"] == "FLEX"]._k) - set(df._k)
+        if missing:
+            # players DK lists that are not on our depth chart cut: add them with salary only
+            extra = dk[(dk["Roster Position"] == "FLEX") & dk._k.isin(missing)]
+            add = pd.DataFrame(dict(team=extra.TeamAbbrev.str.upper(), pos=extra.Position,
+                                    player=extra.Name, dk_salary_flex=extra.Salary,
+                                    dk_id_flex=extra.ID, flags="not on depth chart cut; no stats pulled"))
+            cpt = dk[dk["Roster Position"] == "CPT"]
+            add["dk_salary_cpt"] = extra._k.map(dict(zip(cpt._k, cpt.Salary))).values
+            add["dk_id_cpt"] = extra._k.map(dict(zip(cpt._k, cpt.ID))).values
+            df = pd.concat([df, add], ignore_index=True)
+            print(f"  {len(add)} DK players were outside the depth-chart cut (added with salary only)")
+        print(f"  DK salaries matched: {df.dk_salary_flex.notna().sum()} rows")
+    df["value_flex"] = (df.proj_used / df.dk_salary_flex * 1000).round(2)
+    df["value_cpt"] = (df.proj_cpt / df.dk_salary_cpt * 1000).round(2)
+
+    df.insert(0, "game_id", args.game)
+    df.insert(1, "kickoff_et", f"{g.gameday} {g.gametime}")
+    df["lookback_games"] = args.lookback
+    df["data_through_week"] = week - 1
+    df["depth_chart_as_of"] = depth_date
+    df["latest_injury_report_week"] = latest_inj_week
+
+    cols = ["game_id", "kickoff_et", "team", "opp", "is_home", "pos", "depth_rank", "player", "gsis_id",
+            "inj_status", "inj_detail", "practice", "inj_report_week", "inj_current",
+            "dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt",
+            "proj_baseline", "proj_external", "proj_used", "proj_cpt", "value_flex", "value_cpt",
+            "spread", "total", "team_implied_total", "opp_implied_total", "moneyline", "team_avg_pts_scored",
+            "games_season", "games_lN", "last_week_played", "snap_pct_lN", "snap_pct_last",
+            "pass_att_pg", "pass_yds_pg", "carries_pg", "rush_yds_pg", "rush_share_lN",
+            "targets_pg", "target_share_lN", "air_yards_share_lN", "rec_pg", "rec_yds_pg",
+            "rz_opps_lN", "gl_opps_lN", "tds_lN",
+            "dk_pts_season_avg", "dk_pts_lN_avg", "dk_pts_lN_min", "dk_pts_lN_max",
+            "flags", "lookback_games", "data_through_week", "depth_chart_as_of", "latest_injury_report_week"]
+    df = df[cols].sort_values(["proj_used", "team"], ascending=[False, True])
+
+    OUT.mkdir(exist_ok=True)
+    path = OUT / f"{args.game}_players.csv"
+    df.to_csv(path, index=False)
+    print(f"Wrote {path} ({len(df)} rows)")
+    return path
+
+
+def list_week(args):
+    games = pd.read_csv(fetch("schedules/games.csv", 0, args.max_age_hours))
+    season = args.season or int(games.season.max())
+    g = games[(games.season == season) & (games.week == args.list_week)]
+    print(g[["game_id", "gameday", "weekday", "gametime", "away_team", "home_team",
+             "spread_line", "total_line"]].to_string(index=False))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--game", help="nflverse game id, e.g. 2026_15_NE_KC")
+    ap.add_argument("--dk-salaries", default=str(HERE / "data" / "DKSalaries.csv"))
+    ap.add_argument("--projections", default=str(HERE / "data" / "projections.csv"))
+    ap.add_argument("--lookback", type=int, default=4, help="recent team games for usage stats")
+    ap.add_argument("--max-age-hours", type=float, default=6, help="re-download data older than this")
+    ap.add_argument("--list-week", type=int)
+    ap.add_argument("--season", type=int)
+    a = ap.parse_args()
+    if a.list_week:
+        list_week(a)
+    elif a.game:
+        build(a)
+    else:
+        ap.print_help()

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showdown picks</title>
+<meta name="claude:search" content="A phone-friendly DraftKings Showdown Captain Mode helper for one NFL game. It ranks players with a short reason each, suggests a best tournament lineup and two alternates, and has a lineup builder that tracks the $50,000 cap, the 1.5x captain and a captain-swap helper. Football-field green with chalk lines; also called a DFS lineup optimizer or pick sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2ec,#0b1610);--card:light-dark(#ffffff,#122219);--ink:light-dark(#0f1d16,#e8f0e9);--mute:light-dark(#53675b,#9fb5a7);
+--line:light-dark(#d6dfd8,#23392c);--turf:#105c33;--turf2:#0b4626;--chalk:#f6f7f1;--acc:#ff5a1f;--cpt:#f5c518;
+--est:light-dark(#fff0dc,#3a2913);--estink:light-dark(#8d4300,#ffb470);--bad:light-dark(#b3261e,#ff8a80);--good:light-dark(#17723f,#7fdc9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+h2{font-size:28px;font-weight:800}
+button,select,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}
+.band{padding:clamp(20px,4vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--turf) repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(255,255,255,.13) calc(10% - 2px) 10%);color:var(--chalk)}
+.hero .sub{opacity:.9;margin:6px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px}
+.estbar{margin-top:14px;background:var(--acc);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+.grid{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.board{background:var(--turf2);border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:14px;margin-top:18px}
+.board h2{color:var(--chalk);font-size:24px;margin-bottom:10px}
+.slot{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--chalk);color:#0f1d16;border-radius:10px;padding:6px 8px;margin-bottom:6px;min-height:52px}
+.slot.c{background:var(--cpt)}
+.slot .lab{font:800 15px "Barlow Condensed",sans-serif;text-align:center}
+.slot .nm{font-weight:700;line-height:1.2}
+.slot .nm small{display:block;font-weight:500;opacity:.75}
+.slot .empty{opacity:.6;font-style:italic}
+.slot .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.2}
+.slot .num small{display:block;font-weight:500;opacity:.7}
+.slot button{min-height:40px;min-width:40px;padding:0;background:transparent;border-color:rgba(0,0,0,.25);color:#0f1d16}
+.meter{height:14px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:var(--chalk);border-radius:99px}
+.meter.over i{background:var(--acc)}
+.tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;color:var(--chalk)}
+.tot div{font:700 22px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.tot small{display:block;font:500 13px Barlow,sans-serif;opacity:.85}
+.warn{color:#fff;background:rgba(0,0,0,.3);border-left:4px solid var(--acc);padding:8px 10px;border-radius:6px;margin-top:8px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{background:transparent;color:var(--chalk);border-color:rgba(255,255,255,.45)}
+.swap{background:var(--chalk);color:#0f1d16;border-radius:12px;padding:12px;margin-top:10px}
+.swap h3{font-size:20px;margin-bottom:6px}
+.swap .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid #d9ddd3;padding:6px 0}
+.swap .row button{min-height:40px;background:#fff;color:#0f1d16;border-color:#b8bfb3}
+.fit{color:#17723f;font-weight:700}.nofit{color:#b3261e;font-weight:700}
+.card{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sugg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.sugg .card h3{font-size:22px}
+.sugg ol{list-style:none;margin:8px 0;padding:0}
+.sugg li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.sugg li b{font-weight:700}
+.sugg .why{color:var(--mute);font-size:15px;margin:6px 0 8px}
+.sugg .nums{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600;font-variant-numeric:tabular-nums}
+.cbadge{background:var(--cpt);color:#0f1d16;border-radius:5px;padding:0 6px;font:800 13px "Barlow Condensed",sans-serif;margin-right:6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:56px}
+.seg button[aria-pressed=true]{background:var(--turf);color:var(--chalk)}
+.plist{list-style:none;margin:0;padding:0}
+.p{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.p .rk{font:800 22px "Barlow Condensed",sans-serif;color:var(--mute);text-align:center}
+.p .nm{font-weight:700;font-size:17px;line-height:1.2}
+.p .meta{color:var(--mute);font-size:14px}
+.p .stats{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0;font-variant-numeric:tabular-nums;font-size:15px}
+.p .stats b{font-weight:700}
+.p .rs{font-size:15px;margin:2px 0 0}
+.p .bt{display:flex;flex-direction:column;gap:6px}
+.p .bt button{min-width:48px;padding:0 8px}
+.p .bt button.on{background:var(--turf);color:var(--chalk);border-color:var(--turf)}
+.p.out{opacity:.62}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:13px;font-weight:700;margin-left:4px;vertical-align:2px}
+.t-c{background:var(--cpt);color:#0f1d16}.t-v{background:#bfe9cc;color:#0d4a26}.t-x{background:#f6c9c4;color:#7a1810}
+.est{background:var(--est);color:var(--estink);border-radius:5px;padding:0 5px;font-size:13px;font-weight:700}
+.inj{color:var(--bad);font-weight:600}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.load label{display:block;font-weight:600;margin:10px 0 4px}
+.load input[type=file]{font-size:16px;max-width:100%}
+.note{color:var(--mute);font-size:15px}
+.foot{color:var(--mute);font-size:15px}
+.foot p{max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .25s}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <h1 id="title">Showdown picks</h1>
+    <div class="sub" id="sub"></div>
+    <div class="chips" id="chips"></div>
+    <div class="estbar" id="estbar" hidden></div>
+    <div class="grid">
+      <section class="board" aria-labelledby="lbh">
+        <h2 id="lbh">Your lineup</h2>
+        <div id="slots"></div>
+        <div class="meter" id="meter"><i></i></div>
+        <div class="tot" id="tot"></div>
+        <div id="warns"></div>
+        <div class="acts">
+          <button id="bswap" type="button">Captain swap options</button>
+          <button id="bcopy" type="button">Copy lineup</button>
+          <button id="bundo" type="button">Undo</button>
+          <button id="bclear" type="button">Clear</button>
+        </div>
+        <div id="copymsg" class="note" style="color:var(--chalk)" aria-live="polite"></div>
+        <div id="swap"></div>
+      </section>
+      <section aria-labelledby="sgh">
+        <h2 id="sgh" style="color:var(--chalk);margin:18px 0 10px">Suggested tournament lineups</h2>
+        <div class="sugg" id="sugg"><div class="card">Working out the best lineups…</div></div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <h2>Ranked picks</h2>
+    <p class="note" style="margin:4px 0 0">Tap <b>C</b> to make a player your captain or <b>+</b> to add them as a flex. Captain candidates have the highest ceilings, and value plays score the most points per $1,000.</p>
+    <div class="tools">
+      <label class="note" for="sort" style="align-self:center">Sort</label>
+      <select id="sort">
+        <option value="value">Value (pts per $1k)</option>
+        <option value="ceil">Ceiling</option>
+        <option value="proj">Projection</option>
+        <option value="sal">Salary</option>
+      </select>
+      <div class="seg" id="teamseg" role="group" aria-label="Team filter"></div>
+      <select id="pos" aria-label="Position filter">
+        <option value="">All positions</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>K</option><option>DST</option>
+      </select>
+    </div>
+    <ul class="plist" id="plist"></ul>
+
+    <details class="card load">
+      <summary>Load another game</summary>
+      <p class="note">Each week, run the pipeline for the game you want (<code>python build_slate.py --game &lt;game id&gt;</code>) and pick its output CSV here. Add the DraftKings salary export too, if it's out, to replace the placeholder salaries. Reasons for a loaded game are written automatically from its numbers. The page remembers the last game you loaded on this device.</p>
+      <label for="fcsv">Pipeline CSV (output/&lt;game id&gt;_players.csv)</label>
+      <input type="file" id="fcsv" accept=".csv,text/csv">
+      <label for="fdk">DraftKings salary export (DKSalaries.csv), optional</label>
+      <input type="file" id="fdk" accept=".csv,text/csv">
+      <div class="acts" style="margin-top:12px"><button type="button" id="breset" style="color:var(--ink);border-color:var(--line)">Back to the built-in game</button></div>
+      <p class="note" id="loadmsg" aria-live="polite"></p>
+    </details>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2 style="font-size:22px;color:var(--ink)">How the numbers work</h2>
+    <p><b>Projection</b>: 60% of each player's DraftKings average over the last 4 team games plus 40% of their season average, scaled by how many points Vegas expects the team to score compared with its usual scoring. Players who missed the last 4 games are halved. A starting point, not a model.</p>
+    <p><b>Ceiling</b>: a rough "big night" number, the larger of 1.5x the projection or the midpoint of projection and best game in the last 4. Tournaments are won by ceilings, so the suggested lineups maximize ceiling (captain counted at 1.5x), add a bonus when a QB is paired with his own receivers or tight ends, and avoid a defense facing your own QB. Every lineup uses both teams and stays under $50,000. Players listed Out are left out.</p>
+    <p><b>Captain</b>: costs 1.5x and scores 1.5x, so points per $1,000 is the same as in a flex spot. Choose the captain for ceiling. Swapping the captain from player A to player B in the same lineup saves half the gap between their flex salaries.</p>
+    <p><b>Salaries</b> marked <span class="est">est.</span> are placeholders until DraftKings salaries are loaded: $1,500 plus $480 per season DK point, rounded to $200, capped at $11,800, with kickers and defenses at $4,000.</p>
+    <p id="asof"></p>
+  </div>
+</footer>
+
+<script>
+{
+const BUILT = /*DATA*/null;
+const CAP = 50000, MULT = 1.5;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const f1 = n => (n == null || n === '' || isNaN(n)) ? '-' : (+n).toFixed(1);
+const pct = n => (n == null || n === '' || isNaN(n)) ? '-' : Math.round(n * 100) + '%';
+const num = v => (v === '' || v == null || isNaN(+v)) ? null : +v;
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+let DATA, G, P = [], byId = {}, lineup = {c:null, f:[]}, hist = [], team = '', SUG = [];
+
+function placeholder(p){
+  if (p.pos === 'K' || p.pos === 'DST') return 4000;
+  const v = 1500 + 480 * (p.season || 0);
+  return Math.min(11800, Math.max(200, Math.round(v / 200) * 200));
+}
+
+function autoReason(p){
+  const tm = p.t === G.home ? G.homeImp : G.awayImp, op = p.t === G.home ? G.awayImp : G.homeImp;
+  if (p.out) return `Listed ${p.inj}. Check the latest injury report before playing him.`;
+  if (p.pos === 'QB') return `Averages ${f1(p.pa)} passes and ${f1(p.py)} yards over the last 4. His team is expected to score about ${f1(tm)}.`;
+  if (p.pos === 'RB') return `${f1(p.car)} carries and ${f1(p.tgt)} targets a game, with ${p.rz ?? 0} red-zone touches over the last 4.`;
+  if (p.pos === 'WR' || p.pos === 'TE') return `${f1(p.tgt)} targets a game (${pct(p.ts)} of the team's), with ${p.rz ?? 0} red-zone looks over the last 4.`;
+  if (p.pos === 'K') return `His team is expected to score about ${f1(tm)}, which drives kicker points.`;
+  if (p.pos === 'DST') return `The other offense is expected to score about ${f1(op)}.`;
+  return p.flags || '';
+}
+
+function setup(d){
+  DATA = d; G = d.game;
+  P = d.players.map((p, i) => {
+    const proj = num(p.proj) ?? 0, best = num(p.best);
+    const est = !(num(p.dk) > 0);
+    const sal = est ? placeholder(p) : +p.dk;
+    const ceil = Math.round(Math.max(proj * 1.5, (proj + (best ?? proj)) / 2) * 10) / 10;
+    return {...p, id: i, proj, sal, est, ceil, value: sal ? proj / sal * 1000 : 0, out: /^out/i.test(p.inj || '')};
+  });
+  byId = Object.fromEntries(P.map(p => [p.id, p]));
+  const live = P.filter(p => !p.out);
+  const byC = [...live].sort((a, b) => b.ceil - a.ceil), byV = [...live].sort((a, b) => b.value - a.value);
+  const cset = new Set(byC.slice(0, 5).map(p => p.id));
+  const vset = new Set(byV.slice(0, 8).filter(p => p.proj >= 5 && !cset.has(p.id)).map(p => p.id));
+  for (const p of P){
+    p.tag = p.out ? 'x' : cset.has(p.id) ? 'c' : vset.has(p.id) ? 'v' : '';
+    p.why = (d.reasons && d.reasons[p.n]) || autoReason(p);
+  }
+  lineup = store.get('sd-lineup-' + G.id) || {c: null, f: []};
+  lineup.f = lineup.f.filter(id => byId[id]); if (lineup.c != null && !byId[lineup.c]) lineup.c = null;
+  hist = [];
+  header(); teamSeg(); renderList(); renderLineup();
+  $('#sugg').innerHTML = '<div class="card">Working out the best lineups…</div>';
+  setTimeout(suggest, 30);
+}
+
+function header(){
+  $('#title').textContent = `${G.awayName} @ ${G.homeName}`;
+  $('#sub').textContent = `${G.when} · DraftKings Showdown Captain Mode · $50,000 cap`;
+  const fav = G.homeImp >= G.awayImp ? G.home : G.away;
+  const chips = [`${fav} favored by ${f1(Math.abs(G.spread))}`, `Over/under ${f1(G.total)}`, `${G.home} expected ${f1(G.homeImp)}`, `${G.away} expected ${f1(G.awayImp)}`];
+  $('#chips').innerHTML = chips.map(c => `<span class="chip">${esc(c)}</span>`).join('');
+  const nEst = P.filter(p => p.est).length;
+  const bar = $('#estbar');
+  bar.hidden = nEst === 0;
+  bar.textContent = nEst === P.length ? 'All salaries are placeholders until DraftKings posts this Showdown. Load the DraftKings export below to use real salaries.' : `${nEst} of ${P.length} salaries are still placeholders.`;
+  $('#asof').textContent = G.asof || '';
+}
+
+function teamSeg(){
+  const opts = [['', 'Both'], [G.away, G.away], [G.home, G.home]];
+  $('#teamseg').innerHTML = opts.map(([v, l]) => `<button type="button" data-t="${esc(v)}" aria-pressed="${team === v}">${esc(l)}</button>`).join('');
+}
+
+function salHtml(p, mult = 1){ return money(p.sal * mult) + (p.est ? ' <span class="est">est.</span>' : ''); }
+const tagHtml = p => p.tag === 'c' ? '<span class="tag t-c">Captain candidate</span>' : p.tag === 'v' ? '<span class="tag t-v">Value play</span>' : p.tag === 'x' ? '<span class="tag t-x">Check status</span>' : '';
+
+function renderList(){
+  const key = $('#sort').value, pos = $('#pos').value;
+  const rows = P.filter(p => (!team || p.t === team) && (!pos || p.pos === pos)).sort((a, b) => b[key] - a[key] || b.proj - a.proj);
+  $('#plist').innerHTML = rows.map((p, i) => {
+    const isC = lineup.c === p.id, isF = lineup.f.includes(p.id);
+    const extra = p.pos === 'QB' ? `${f1(p.pa)} att, ${f1(p.py)} yds` : p.pos === 'RB' ? `${f1(p.car)} car, ${f1(p.tgt)} tgt, ${p.rz ?? 0} RZ` : (p.pos === 'WR' || p.pos === 'TE') ? `${f1(p.tgt)} tgt, ${pct(p.ts)} share, ${p.rz ?? 0} RZ` : '';
+    return `<li class="p${p.out ? ' out' : ''}">
+      <div class="rk">${i + 1}</div>
+      <div>
+        <div class="nm">${esc(p.n)} ${tagHtml(p)}</div>
+        <div class="meta">${esc(p.t)} ${esc(p.pos)}${p.inj ? ` · <span class="inj">${esc(p.inj)}</span>` : ''}${p.snap != null && p.snap !== '' && p.pos !== 'K' ? ` · ${pct(p.snap)} snaps` : ''}${extra ? ' · ' + esc(extra) : ''}</div>
+        <div class="stats"><span>${salHtml(p)}</span><span>Proj <b>${f1(p.proj)}</b></span><span>Ceiling <b>${f1(p.ceil)}</b></span><span>Value <b>${p.value.toFixed(2)}</b></span></div>
+        <p class="rs">${esc(p.why)}</p>
+      </div>
+      <div class="bt">
+        <button type="button" data-a="c" data-id="${p.id}" class="${isC ? 'on' : ''}" aria-label="Make ${esc(p.n)} captain" aria-pressed="${isC}">C</button>
+        <button type="button" data-a="f" data-id="${p.id}" class="${isF ? 'on' : ''}" aria-label="Add ${esc(p.n)} as flex" aria-pressed="${isF}">+</button>
+      </div></li>`;
+  }).join('') || '<li class="note">No players match.</li>';
+}
+
+function stats(c, f){
+  const all = [c, ...f].filter(Boolean);
+  const sal = (c ? c.sal * MULT : 0) + f.reduce((s, p) => s + p.sal, 0);
+  const proj = (c ? c.proj * MULT : 0) + f.reduce((s, p) => s + p.proj, 0);
+  const ceil = (c ? c.ceil * MULT : 0) + f.reduce((s, p) => s + p.ceil, 0);
+  return {all, sal, proj, ceil};
+}
+
+function save(){ store.set('sd-lineup-' + G.id, lineup); window.claude?.hot?.snapshot?.(() => ({lineup})); }
+function push(){ hist.push(JSON.stringify(lineup)); if (hist.length > 30) hist.shift(); }
+
+function add(id, asC){
+  push();
+  const L = lineup;
+  if (asC){
+    if (L.c === id){ L.c = null; }
+    else {
+      L.f = L.f.filter(x => x !== id);
+      const old = L.c; L.c = id;
+      if (old != null && L.f.length < 5) L.f.push(old);
+    }
+  } else {
+    if (L.f.includes(id)) L.f = L.f.filter(x => x !== id);
+    else {
+      if (L.c === id) L.c = null;
+      if (L.f.length >= 5){ hist.pop(); flash('Your five flex spots are full. Remove someone first.'); return; }
+      L.f.push(id);
+    }
+  }
+  save(); renderLineup(); renderList();
+}
+
+function flash(t){ const m = $('#copymsg'); m.textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => m.textContent = '', 3500); }
+
+function renderLineup(){
+  const c = byId[lineup.c], f = lineup.f.map(id => byId[id]);
+  const slot = (p, isC, i) => p ? `<div class="slot${isC ? ' c' : ''}">
+      <div class="lab">${isC ? 'CPT' : 'FLEX'}</div>
+      <div class="nm">${esc(p.n)}<small>${esc(p.t)} ${esc(p.pos)}${p.out ? ' · Out' : ''}</small></div>
+      <div class="num">${money(p.sal * (isC ? MULT : 1))}${p.est ? '*' : ''}<small>${f1(p.proj * (isC ? MULT : 1))} pts</small></div>
+      <button type="button" data-rm="${p.id}" aria-label="Remove ${esc(p.n)}">✕</button></div>`
+    : `<div class="slot${isC ? ' c' : ''}"><div class="lab">${isC ? 'CPT' : 'FLEX'}</div><div class="empty">${isC ? 'Tap C on a player' : 'Tap + on a player'}</div><div></div><div></div></div>`;
+  $('#slots').innerHTML = slot(c, true) + [0, 1, 2, 3, 4].map(i => slot(f[i], false, i)).join('');
+  const s = stats(c, f), left = CAP - s.sal;
+  const m = $('#meter'); m.classList.toggle('over', left < 0); m.firstElementChild.style.width = Math.min(100, s.sal / CAP * 100) + '%';
+  $('#tot').innerHTML = `<div>${money(s.sal)}<small>salary used</small></div><div style="color:${left < 0 ? 'var(--acc)' : 'inherit'}">${left < 0 ? '-' : ''}${money(Math.abs(left))}<small>${left < 0 ? 'over the cap' : 'left'}</small></div><div>${f1(s.proj)}<small>projected pts</small></div><div>${f1(s.ceil)}<small>ceiling</small></div>`;
+  const w = [];
+  if (left < 0) w.push(`You're ${money(-left)} over the cap. Try the captain swap options.`);
+  if (s.all.length === 6 && new Set(s.all.map(p => p.t)).size < 2) w.push('DraftKings requires at least one player from each team.');
+  for (const p of s.all) if (p.out) w.push(`${p.n} is listed ${p.inj}.`);
+  if (s.all.some(p => p.est)) w.push('* Placeholder salary, not DraftKings pricing.');
+  $('#warns').innerHTML = w.map(t => `<div class="warn">${esc(t)}</div>`).join('');
+  if (left < 0 || swapOpen) renderSwap(); else $('#swap').innerHTML = '';
+}
+
+let swapOpen = false;
+function renderSwap(){
+  const c = byId[lineup.c], f = lineup.f.map(id => byId[id]);
+  if (!c || !f.length){ $('#swap').innerHTML = '<div class="swap">Pick a captain and at least one flex player to see swap options.</div>'; return; }
+  const s = stats(c, f);
+  const rows = f.map(p => {
+    const sal = s.sal - 0.5 * c.sal + 0.5 * p.sal, saves = s.sal - sal;
+    const proj = s.proj - 0.5 * c.proj + 0.5 * p.proj;
+    return {p, sal, saves, proj};
+  }).sort((a, b) => (a.sal <= CAP) === (b.sal <= CAP) ? b.proj - a.proj : (a.sal <= CAP ? -1 : 1));
+  $('#swap').innerHTML = `<div class="swap"><h3>Captain swap options</h3>
+    <div class="note" style="color:#4a5a50">Moving the captain spot from ${esc(c.n)} to someone already in your lineup. You save half the gap between their flex salaries.</div>
+    ${rows.map(r => `<div class="row"><div><b>${esc(r.p.n)}</b> as captain: ${r.saves >= 0 ? 'saves ' + money(r.saves) : 'costs ' + money(-r.saves)}, total ${money(r.sal)} <span class="${r.sal <= CAP ? 'fit' : 'nofit'}">${r.sal <= CAP ? 'fits' : 'still over'}</span>, ${f1(r.proj)} pts (${r.proj - s.proj >= 0 ? '+' : ''}${f1(r.proj - s.proj)})</div><button type="button" data-sw="${r.p.id}">Swap</button></div>`).join('')}</div>`;
+}
+
+function swapTo(id){
+  push();
+  const old = lineup.c; lineup.c = id;
+  lineup.f = lineup.f.map(x => x === id ? old : x);
+  save(); renderLineup(); renderList();
+}
+
+/* ---------- optimizer ---------- */
+function gpp(c, fl){
+  const all = [c, ...fl];
+  let v = c.ceil * MULT; for (const p of fl) v += p.ceil;
+  for (const q of all) if (q.pos === 'QB') for (const r of all) if (r !== q && r.t === q.t && (r.pos === 'WR' || r.pos === 'TE')) v += 2;
+  for (const d of all) if (d.pos === 'DST') for (const o of all) if (o.t !== d.t && o.pos === 'QB') v -= 4;
+  return v;
+}
+function optimize(pool, caps, mode){
+  let best = null;
+  for (const c of caps){
+    const r = pool.filter(p => p !== c), m = r.length, base = c.sal * MULT;
+    for (let a = 0; a < m; a++) for (let b = a + 1; b < m; b++) for (let d = b + 1; d < m; d++) {
+      const s3 = base + r[a].sal + r[b].sal + r[d].sal; if (s3 > CAP) continue;
+      for (let e = d + 1; e < m; e++) { const s4 = s3 + r[e].sal; if (s4 > CAP) continue;
+        for (let g = e + 1; g < m; g++) {
+          const sal = s4 + r[g].sal; if (sal > CAP) continue;
+          const fl = [r[a], r[b], r[d], r[e], r[g]];
+          const teams = new Set([c.t, ...fl.map(p => p.t)]); if (teams.size < 2) continue;
+          const v = mode === 'proj' ? c.proj * MULT + fl.reduce((t, p) => t + p.proj, 0) : gpp(c, fl);
+          if (!best || v > best.v) best = {c, fl, v, sal};
+        }
+      }
+    }
+  }
+  return best;
+}
+function describe(L){
+  const all = [L.c, ...L.fl], s = stats(L.c, L.fl);
+  const parts = [`${L.c.n} at captain: ${f1(L.c.proj * MULT)} projected, ${f1(L.c.ceil * MULT)} ceiling.`];
+  const qbs = all.filter(p => p.pos === 'QB');
+  for (const q of qbs){ const mates = all.filter(r => r.t === q.t && (r.pos === 'WR' || r.pos === 'TE')); if (mates.length) parts.push(`Pairs ${q.n} with ${mates.map(m => m.n).join(' and ')}.`); }
+  const cnt = {}; for (const p of all) cnt[p.t] = (cnt[p.t] || 0) + 1;
+  parts.push(`Split: ${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${n} ${t}`).join(', ')}.`);
+  return {text: parts.join(' '), ...s};
+}
+function suggest(){
+  const pool = P.filter(p => !p.out && p.proj >= 1).sort((a, b) => b.ceil - a.ceil).slice(0, 24);
+  const out = [];
+  const best = optimize(pool, pool);
+  if (best) out.push({title: 'Best tournament lineup', L: best});
+  const used = new Set(out.map(o => o.L.c.id));
+  const alt = optimize(pool, pool.filter(p => !used.has(p.id)));
+  if (alt){ out.push({title: 'Alternate: different captain', L: alt}); used.add(alt.c.id); }
+  const dog = G.homeImp >= G.awayImp ? G.away : G.home;
+  if (!out.some(o => o.L.c.t === dog)){
+    const dl = optimize(pool, pool.filter(p => p.t === dog && !used.has(p.id) && p.pos !== 'K' && p.pos !== 'DST'));
+    if (dl) out.push({title: `Alternate: ${dog} captain, the contrarian pick`, L: dl});
+  } else {
+    const st = optimize(pool, pool.filter(p => !used.has(p.id)), 'proj');
+    if (st) out.push({title: 'Alternate: steadier, highest projection', L: st});
+  }
+  SUG = out;
+  $('#sugg').innerHTML = out.map((o, i) => {
+    const d = describe(o.L);
+    return `<div class="card"><h3>${esc(o.title)}</h3>
+      <ol>${[o.L.c, ...o.L.fl].map((p, j) => `<li><span>${j === 0 ? '<span class="cbadge">CPT</span>' : ''}<b>${esc(p.n)}</b> ${esc(p.t)} ${esc(p.pos)}</span><span>${money(p.sal * (j === 0 ? MULT : 1))}${p.est ? '*' : ''}</span></li>`).join('')}</ol>
+      <p class="why">${esc(d.text)}</p>
+      <div class="nums"><span>${money(d.sal)} used</span><span>${money(CAP - d.sal)} left</span><span>Proj ${f1(d.proj)}</span><span>Ceiling ${f1(d.ceil)}</span></div>
+      <div class="acts"><button type="button" data-use="${i}" style="color:var(--ink);border-color:var(--line)">Use this lineup</button></div></div>`;
+  }).join('') || '<div class="card">No lineup fits under the cap with these players.</div>';
+}
+
+/* ---------- loading a new game ---------- */
+function parseCSV(t){
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < t.length; i++){
+    const ch = t[i];
+    if (q){ if (ch === '"'){ if (t[i + 1] === '"'){ cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ','){ row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && t[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length){ row.push(cur); rows.push(row); }
+  const h = rows.shift() || [];
+  return rows.filter(r => r.length > 1).map(r => Object.fromEntries(h.map((k, i) => [k.trim(), (r[i] ?? '').trim()])));
+}
+const TEAMS = {ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panthers',CHI:'Bears',CIN:'Bengals',CLE:'Browns',DAL:'Cowboys',DEN:'Broncos',DET:'Lions',GB:'Packers',HOU:'Texans',IND:'Colts',JAX:'Jaguars',KC:'Chiefs',LA:'Rams',LAC:'Chargers',LV:'Raiders',MIA:'Dolphins',MIN:'Vikings',NE:'Patriots',NO:'Saints',NYG:'Giants',NYJ:'Jets',PHI:'Eagles',PIT:'Steelers',SEA:'Seahawks',SF:'49ers',TB:'Buccaneers',TEN:'Titans',WAS:'Commanders'};
+function fromPipeline(rows){
+  const r0 = rows[0]; if (!r0 || !('player' in r0) || !('proj_used' in r0)) throw new Error('That file does not look like a pipeline CSV (no player or proj_used column).');
+  const homeRow = rows.find(r => r.is_home === '1') || r0;
+  const awayRow = rows.find(r => r.team !== homeRow.team) || r0;
+  const home = homeRow.team, away = awayRow.team;
+  const [d, t] = (r0.kickoff_et || '').replace(/^'/, '').split(' ');
+  let when = r0.kickoff_et || '';
+  if (d){ const [y, mo, da] = d.split('-').map(Number); const dt = new Date(y, mo - 1, da); const [hh, mm] = (t || '0:0').split(':').map(Number);
+    when = dt.toLocaleDateString('en-US', {weekday: 'long', month: 'numeric', day: 'numeric'}) + `, ${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'} ET`; }
+  const players = rows.filter(r => num(r.proj_used) != null && (+r.proj_used >= 0.5 || r.inj_status === 'Out')).map(r => ({
+    n: r.player, t: r.team, pos: r.pos,
+    inj: r.inj_status ? `${r.inj_status} (${r.inj_detail}), wk ${parseInt(r.inj_report_week)}` : '',
+    proj: num(r.proj_used), season: num(r.dk_pts_season_avg), l4: num(r.dk_pts_lN_avg), best: num(r.dk_pts_lN_max),
+    snap: num(r.snap_pct_lN), tgt: num(r.targets_pg), ts: num(r.target_share_lN), car: num(r.carries_pg), rz: num(r.rz_opps_lN),
+    pa: num(r.pass_att_pg), py: num(r.pass_yds_pg), dk: num(r.dk_salary_flex), flags: r.flags || ''}));
+  return {game: {id: r0.game_id, home, away, homeName: TEAMS[home] || home, awayName: TEAMS[away] || away, when,
+    spread: num(homeRow.spread), total: num(homeRow.total), homeImp: num(homeRow.team_implied_total), awayImp: num(homeRow.opp_implied_total),
+    asof: `Data through week ${r0.data_through_week}, depth chart as of ${(r0.depth_chart_as_of || '').replace(/^'/, '').slice(0, 10)}.`}, players, reasons: null};
+}
+const norm = s => String(s).toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z]/g, '');
+function mergeDK(d, rows){
+  if (!rows[0] || !('Roster Position' in rows[0])) throw new Error('That file does not look like a DraftKings salary export (no Roster Position column).');
+  const flex = rows.filter(r => r['Roster Position'] === 'FLEX');
+  const key = (n, t, pos) => pos === 'DST' ? t + 'dst' : norm(n) + '|' + t;
+  const map = new Map(flex.map(r => [key(r.Name, r.TeamAbbrev.toUpperCase(), r.Position), r]));
+  let hit = 0; const seen = new Set();
+  for (const p of d.players){ const k = key(p.n, p.t, p.pos), r = map.get(k); if (r){ p.dk = +r.Salary; hit++; seen.add(k); } }
+  for (const [k, r] of map) if (!seen.has(k)) d.players.push({n: r.Name, t: r.TeamAbbrev.toUpperCase(), pos: r.Position, inj: '', proj: 0, season: null, best: null, dk: +r.Salary, flags: 'No stats pulled for this player.'});
+  return {hit, extra: map.size - hit};
+}
+let pending = null;
+async function readFile(inp){ const f = inp.files[0]; return f ? parseCSV(await f.text()) : null; }
+async function onLoad(){
+  const msg = $('#loadmsg');
+  try {
+    const pipe = await readFile($('#fcsv')), dk = await readFile($('#fdk'));
+    let d = pipe ? fromPipeline(pipe) : JSON.parse(JSON.stringify(DATA));
+    let note = pipe ? `Loaded ${d.game.awayName} @ ${d.game.homeName}, ${d.players.length} players.` : '';
+    if (dk){ const r = mergeDK(d, dk); note += ` DraftKings salaries matched for ${r.hit} players${r.extra ? `, plus ${r.extra} added with salary only` : ''}.`; }
+    store.set('sd-game', {built: BUILT.game.id, d}); setup(d); msg.textContent = note.trim();
+  } catch (e){ msg.textContent = e.message; }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a) add(+b.dataset.id, b.dataset.a === 'c');
+  else if (b.dataset.rm){ push(); const id = +b.dataset.rm; if (lineup.c === id) lineup.c = null; lineup.f = lineup.f.filter(x => x !== id); save(); renderLineup(); renderList(); }
+  else if (b.dataset.sw) swapTo(+b.dataset.sw);
+  else if (b.dataset.use){ const L = SUG[+b.dataset.use].L; push(); lineup = {c: L.c.id, f: L.fl.map(p => p.id)}; save(); renderLineup(); renderList(); flash('Lineup loaded into the builder.'); }
+  else if (b.dataset.t != null){ team = b.dataset.t; teamSeg(); renderList(); }
+  else if (b.id === 'bswap'){ swapOpen = !swapOpen; renderLineup(); }
+  else if (b.id === 'bclear'){ push(); lineup = {c: null, f: []}; save(); renderLineup(); renderList(); }
+  else if (b.id === 'bundo'){ if (hist.length){ lineup = JSON.parse(hist.pop()); save(); renderLineup(); renderList(); } else flash('Nothing to undo.'); }
+  else if (b.id === 'breset'){ store.del('sd-game'); $('#fcsv').value = ''; $('#fdk').value = ''; setup(BUILT); $('#loadmsg').textContent = 'Back to the built-in game.'; }
+  else if (b.id === 'bcopy'){
+    const c = byId[lineup.c], f = lineup.f.map(id => byId[id]), s = stats(c, f);
+    const txt = [c ? `CPT ${c.n} (${c.t} ${c.pos}) ${money(c.sal * MULT)}` : 'CPT (empty)', ...f.map(p => `FLEX ${p.n} (${p.t} ${p.pos}) ${money(p.sal)}`), `Total ${money(s.sal)}, projected ${f1(s.proj)}`].join('\n');
+    const fail = () => flash('Copy is not allowed here. Long-press the lineup to copy it instead.');
+    try { navigator.clipboard.writeText(txt).then(() => flash('Lineup copied.'), fail); } catch (err) { fail(); }
+  }
+});
+$('#sort').addEventListener('change', renderList);
+$('#pos').addEventListener('change', renderList);
+$('#fcsv').addEventListener('change', onLoad);
+$('#fdk').addEventListener('change', onLoad);
+
+const saved = store.get('sd-game');
+const start = () => setup(saved && saved.built === BUILT.game.id && saved.d ? saved.d : BUILT);
+start();
+}
+</script>
+</body>
+</html>
