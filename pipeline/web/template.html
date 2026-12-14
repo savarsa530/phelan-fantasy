@@ -82,6 +82,9 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .p .bt button{min-width:48px;padding:0 8px}
 .p .bt button.on{background:var(--turf);color:var(--chalk);border-color:var(--turf)}
 .p.out{opacity:.62}
+.p .mk{margin-top:6px;min-height:34px;padding:0 10px;font-size:14px;background:transparent;color:var(--mute);border-color:var(--line)}
+.upd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:15px;color:var(--chalk);opacity:.95}
+.upd button{background:transparent;color:var(--chalk);border-color:rgba(255,255,255,.45);min-height:38px;padding:0 12px}
 .tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:13px;font-weight:700;margin-left:4px;vertical-align:2px}
 .t-c{background:var(--cpt);color:#0f1d16}.t-v{background:#bfe9cc;color:#0d4a26}.t-x{background:#f6c9c4;color:#7a1810}
 .est{background:var(--est);color:var(--estink);border-radius:5px;padding:0 5px;font-size:13px;font-weight:700}
@@ -102,6 +105,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <h1 id="title">Showdown picks</h1>
     <div class="sub" id="sub"></div>
     <div class="chips" id="chips"></div>
+    <div class="upd"><span id="updt" aria-live="polite"></span><button type="button" id="brefresh">Refresh data</button></div>
     <div class="estbar" id="estbar" hidden></div>
     <div class="grid">
       <section class="board" aria-labelledby="lbh">
@@ -172,7 +176,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 
 <script>
 {
-const BUILT = /*DATA*/null;
+let BUILT = /*DATA*/null;
 const CAP = 50000, MULT = 1.5;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -201,6 +205,7 @@ function autoReason(p){
   return p.flags || '';
 }
 
+const manualOut = () => store.get('sd-out-' + G.id) || [];
 function setup(d){
   DATA = d; G = d.game;
   P = d.players.map((p, i) => {
@@ -208,7 +213,8 @@ function setup(d){
     const est = !(num(p.dk) > 0);
     const sal = est ? placeholder(p) : +p.dk;
     const ceil = Math.round(Math.max(proj * 1.5, (proj + (best ?? proj)) / 2) * 10) / 10;
-    return {...p, id: i, proj, sal, est, ceil, value: sal ? proj / sal * 1000 : 0, out: /^out/i.test(p.inj || '')};
+    const listedOut = /^out/i.test(p.inj || ''), mine = manualOut().includes(p.n);
+    return {...p, id: i, proj, sal, est, ceil, value: sal ? proj / sal * 1000 : 0, out: listedOut || mine, mine: mine && !listedOut};
   });
   byId = Object.fromEntries(P.map(p => [p.id, p]));
   const live = P.filter(p => !p.out);
@@ -217,7 +223,7 @@ function setup(d){
   const vset = new Set(byV.slice(0, 8).filter(p => p.proj >= 5 && !cset.has(p.id)).map(p => p.id));
   for (const p of P){
     p.tag = p.out ? 'x' : cset.has(p.id) ? 'c' : vset.has(p.id) ? 'v' : '';
-    p.why = (d.reasons && d.reasons[p.n]) || autoReason(p);
+    p.why = p.mine ? 'You marked him out. The suggested lineups skip him.' : (d.reasons && d.reasons[p.n]) || autoReason(p);
   }
   lineup = store.get('sd-lineup-' + G.id) || {c: null, f: []};
   lineup.f = lineup.f.filter(id => byId[id]); if (lineup.c != null && !byId[lineup.c]) lineup.c = null;
@@ -238,6 +244,8 @@ function header(){
   bar.hidden = nEst === 0;
   bar.textContent = nEst === P.length ? 'All salaries are placeholders until DraftKings posts this Showdown. Load the DraftKings export below to use real salaries.' : `${nEst} of ${P.length} salaries are still placeholders.`;
   $('#asof').textContent = G.asof || '';
+  const custom = DATA !== BUILT;
+  $('#updt').textContent = custom ? 'Using a game you loaded on this device.' : DATA.built ? `Data updated ${new Date(DATA.built).toLocaleString('en-US', {weekday: 'short', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit'})}` : '';
 }
 
 function teamSeg(){
@@ -246,7 +254,7 @@ function teamSeg(){
 }
 
 function salHtml(p, mult = 1){ return money(p.sal * mult) + (p.est ? ' <span class="est">est.</span>' : ''); }
-const tagHtml = p => p.tag === 'c' ? '<span class="tag t-c">Captain candidate</span>' : p.tag === 'v' ? '<span class="tag t-v">Value play</span>' : p.tag === 'x' ? '<span class="tag t-x">Check status</span>' : '';
+const tagHtml = p => p.tag === 'c' ? '<span class="tag t-c">Captain candidate</span>' : p.tag === 'v' ? '<span class="tag t-v">Value play</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '';
 
 function renderList(){
   const key = $('#sort').value, pos = $('#pos').value;
@@ -261,6 +269,7 @@ function renderList(){
         <div class="meta">${esc(p.t)} ${esc(p.pos)}${p.inj ? ` · <span class="inj">${esc(p.inj)}</span>` : ''}${p.snap != null && p.snap !== '' && p.pos !== 'K' ? ` · ${pct(p.snap)} snaps` : ''}${extra ? ' · ' + esc(extra) : ''}</div>
         <div class="stats"><span>${salHtml(p)}</span><span>Proj <b>${f1(p.proj)}</b></span><span>Ceiling <b>${f1(p.ceil)}</b></span><span>Value <b>${p.value.toFixed(2)}</b></span></div>
         <p class="rs">${esc(p.why)}</p>
+        ${p.out && !p.mine ? '' : `<button type="button" class="mk" data-mo="${p.id}" aria-pressed="${p.mine}">${p.mine ? 'Undo: he\'s playing' : 'Mark out (late scratch)'}</button>`}
       </div>
       <div class="bt">
         <button type="button" data-a="c" data-id="${p.id}" class="${isC ? 'on' : ''}" aria-label="Make ${esc(p.n)} captain" aria-pressed="${isC}">C</button>
@@ -318,7 +327,7 @@ function renderLineup(){
   const w = [];
   if (left < 0) w.push(`You're ${money(-left)} over the cap. Try the captain swap options.`);
   if (s.all.length === 6 && new Set(s.all.map(p => p.t)).size < 2) w.push('DraftKings requires at least one player from each team.');
-  for (const p of s.all) if (p.out) w.push(`${p.n} is listed ${p.inj}.`);
+  for (const p of s.all) if (p.out) w.push(p.mine ? `You marked ${p.n} out.` : `${p.n} is listed ${p.inj}.`);
   if (s.all.some(p => p.est)) w.push('* Placeholder salary, not DraftKings pricing.');
   $('#warns').innerHTML = w.map(t => `<div class="warn">${esc(t)}</div>`).join('');
   if (left < 0 || swapOpen) renderSwap(); else $('#swap').innerHTML = '';
@@ -472,6 +481,10 @@ async function onLoad(){
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.a) add(+b.dataset.id, b.dataset.a === 'c');
+  else if (b.dataset.mo){ const p = byId[+b.dataset.mo], k = 'sd-out-' + G.id, set = new Set(store.get(k) || []);
+    if (set.has(p.n)) set.delete(p.n); else { set.add(p.n); if (lineup.c === p.id) lineup.c = null; lineup.f = lineup.f.filter(x => x !== p.id); save(); }
+    store.set(k, [...set]); const y = scrollY; setup(DATA); scrollTo(0, y); flash(set.has(p.n) ? `${p.n} marked out and taken out of your lineup.` : `${p.n} is back in.`); }
+  else if (b.id === 'brefresh') refresh(true);
   else if (b.dataset.rm){ push(); const id = +b.dataset.rm; if (lineup.c === id) lineup.c = null; lineup.f = lineup.f.filter(x => x !== id); save(); renderLineup(); renderList(); }
   else if (b.dataset.sw) swapTo(+b.dataset.sw);
   else if (b.dataset.use){ const L = SUG[+b.dataset.use].L; push(); lineup = {c: L.c.id, f: L.fl.map(p => p.id)}; save(); renderLineup(); renderList(); flash('Lineup loaded into the builder.'); }
@@ -495,6 +508,22 @@ $('#fdk').addEventListener('change', onLoad);
 const saved = store.get('sd-game');
 const start = () => setup(saved && saved.built === BUILT.game.id && saved.d ? saved.d : BUILT);
 start();
+
+/* Pull the newest published data (rebuilt on GitHub every hour) without reloading. */
+async function refresh(manual){
+  const btn = $('#brefresh'); if (manual){ btn.disabled = true; $('#updt').textContent = 'Checking for new data…'; }
+  try {
+    const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const newer = d.game.id !== BUILT.game.id || (d.built || '') > (BUILT.built || '');
+    if (newer || manual){ BUILT = d; store.del('sd-game'); const y = scrollY; setup(d); scrollTo(0, y); }
+    if (manual) flash(newer ? 'Updated with the newest data.' : 'Already up to date.');
+  } catch (e){ if (manual){ header(); flash('Could not reach the latest data. Check your connection and try again.'); } }
+  btn.disabled = false;
+}
+refresh(false);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(false); });
 }
 </script>
 </body>

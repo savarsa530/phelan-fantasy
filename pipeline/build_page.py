@@ -6,10 +6,11 @@ Usage:
   python build_page.py --game 2026_15_NE_KC
 Reads  output/<game>_players.csv  (from build_slate.py)
        output/<game>_reasons.json (optional: {"Player Name": "one-line reason"})
-Writes web/index.html, ready to publish. Players without a written reason get one
+Writes web/index.html and web/data.json (the page's Refresh button reads it), ready to publish. Players without a written reason get one
 generated from their numbers inside the page.
 """
 import argparse, json, math
+from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
 
@@ -45,6 +46,13 @@ def main():
                           homeImp=v(home.team_implied_total), awayImp=v(home.opp_implied_total),
                           asof=f"Data through week {int(home.data_through_week)}, depth chart as of {str(home.depth_chart_as_of)[:10]}."),
                 players=players, reasons=reasons)
+    # "built" is when the data last actually changed, so reruns with nothing new don't republish.
+    dpath = HERE / "web" / "data.json"
+    prev = json.loads(dpath.read_text()) if dpath.exists() else {}
+    prev_built = prev.pop("built", None)
+    data["built"] = prev_built if prev == data and prev_built else \
+        datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    dpath.write_text(json.dumps(data, ensure_ascii=False))
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = (HERE / "web" / "template.html").read_text().replace("/*DATA*/null", js)
     (HERE / "web" / "index.html").write_text(html)
