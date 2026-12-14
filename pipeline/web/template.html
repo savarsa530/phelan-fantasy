@@ -82,6 +82,16 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .p .bt button{min-width:48px;padding:0 8px}
 .p .bt button.on{background:var(--turf);color:var(--chalk);border-color:var(--turf)}
 .p.out{opacity:.62}
+.slot button.num{border:0;background:transparent;min-width:0;padding:0 2px;font:inherit;font-weight:600;color:inherit;text-align:right;text-decoration:underline dotted;text-underline-offset:3px}
+.salb{min-height:34px;padding:0 8px;margin:-4px 0 -4px -8px;border:1px dashed var(--line);background:transparent;font-weight:600;font-variant-numeric:tabular-nums}
+.mine{background:light-dark(#dff3e5,#163a24);color:var(--good);border-radius:5px;padding:0 5px;font-size:13px;font-weight:700}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);color:var(--ink);border-top:3px solid var(--turf);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 2px;font-size:20px}
+.sheet input{width:100%;font-size:22px;min-height:52px;border-radius:10px;border:2px solid var(--turf);padding:0 12px;margin:10px 0;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.sheet .seg{margin:4px 0 2px;width:fit-content}
+.sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sheet .row .go{background:var(--turf);color:var(--chalk);border-color:var(--turf);flex:1}
+
 .p .mk{margin-top:6px;min-height:34px;padding:0 10px;font-size:14px;background:transparent;color:var(--mute);border-color:var(--line)}
 .upd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:15px;color:var(--chalk);opacity:.95}
 .upd button{background:transparent;color:var(--chalk);border-color:rgba(255,255,255,.45);min-height:38px;padding:0 12px}
@@ -169,7 +179,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <p><b>Projection</b>: 60% of each player's DraftKings average over the last 4 team games plus 40% of their season average, scaled by how many points Vegas expects the team to score compared with its usual scoring. Players who missed the last 4 games are halved. A starting point, not a model.</p>
     <p><b>Ceiling</b>: a rough "big night" number, the larger of 1.5x the projection or the midpoint of projection and best game in the last 4. Tournaments are won by ceilings, so the suggested lineups maximize ceiling (captain counted at 1.5x), add a bonus when a QB is paired with his own receivers or tight ends, and avoid a defense facing your own QB. Every lineup uses both teams and stays under $50,000. Players listed Out are left out.</p>
     <p><b>Captain</b>: costs 1.5x and scores 1.5x, so points per $1,000 is the same as in a flex spot. Choose the captain for ceiling. Swapping the captain from player A to player B in the same lineup saves half the gap between their flex salaries.</p>
-    <p><b>Salaries</b> marked <span class="est">est.</span> are placeholders until DraftKings salaries are loaded: $1,500 plus $480 per season DK point, rounded to $200, capped at $11,800, with kickers and defenses at $4,000.</p>
+    <p><b>Salaries</b>: tap any price to type in the real one from DraftKings (FLEX or Captain price, either works). Prices you enter are marked <span class="mine">yours</span> and saved on this device. Prices marked <span class="est">est.</span> are estimates until then: $1,500 plus $480 per season DK point, rounded to $200, capped at $11,800, with kickers and defenses at $4,000.</p>
     <p id="asof"></p>
   </div>
 </footer>
@@ -206,15 +216,17 @@ function autoReason(p){
 }
 
 const manualOut = () => store.get('sd-out-' + G.id) || [];
+const mySal = () => store.get('sd-sal-' + G.id) || {};
 function setup(d){
   DATA = d; G = d.game;
   P = d.players.map((p, i) => {
     const proj = num(p.proj) ?? 0, best = num(p.best);
-    const est = !(num(p.dk) > 0);
-    const sal = est ? placeholder(p) : +p.dk;
+    const my = mySal()[p.n];
+    const est = !(num(p.dk) > 0) && !(my > 0);
+    const sal = my > 0 ? my : est ? placeholder(p) : +p.dk;
     const ceil = Math.round(Math.max(proj * 1.5, (proj + (best ?? proj)) / 2) * 10) / 10;
     const listedOut = /^out/i.test(p.inj || ''), mine = manualOut().includes(p.n);
-    return {...p, id: i, proj, sal, est, ceil, value: sal ? proj / sal * 1000 : 0, out: listedOut || mine, mine: mine && !listedOut};
+    return {...p, id: i, proj, sal, est, set: my > 0, ceil, value: sal ? proj / sal * 1000 : 0, out: listedOut || mine, mine: mine && !listedOut};
   });
   byId = Object.fromEntries(P.map(p => [p.id, p]));
   const live = P.filter(p => !p.out);
@@ -242,7 +254,7 @@ function header(){
   const nEst = P.filter(p => p.est).length;
   const bar = $('#estbar');
   bar.hidden = nEst === 0;
-  bar.textContent = nEst === P.length ? 'All salaries are placeholders until DraftKings posts this Showdown. Load the DraftKings export below to use real salaries.' : `${nEst} of ${P.length} salaries are still placeholders.`;
+  bar.textContent = nEst === P.length ? 'Salaries are estimates. Tap any price to type in the real one from DraftKings.' : `${nEst} of ${P.length} salaries are still estimates. Tap a price to type in the real one.`;
   $('#asof').textContent = G.asof || '';
   const custom = DATA !== BUILT;
   $('#updt').textContent = custom ? 'Using a game you loaded on this device.' : DATA.built ? `Data updated ${new Date(DATA.built).toLocaleString('en-US', {weekday: 'short', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit'})}` : '';
@@ -253,7 +265,7 @@ function teamSeg(){
   $('#teamseg').innerHTML = opts.map(([v, l]) => `<button type="button" data-t="${esc(v)}" aria-pressed="${team === v}">${esc(l)}</button>`).join('');
 }
 
-function salHtml(p, mult = 1){ return money(p.sal * mult) + (p.est ? ' <span class="est">est.</span>' : ''); }
+function salHtml(p, mult = 1){ return money(p.sal * mult) + (p.est ? ' <span class="est">est.</span>' : p.set ? ' <span class="mine">yours</span>' : ''); }
 const tagHtml = p => p.tag === 'c' ? '<span class="tag t-c">Captain candidate</span>' : p.tag === 'v' ? '<span class="tag t-v">Value play</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '';
 
 function renderList(){
@@ -267,7 +279,7 @@ function renderList(){
       <div>
         <div class="nm">${esc(p.n)} ${tagHtml(p)}</div>
         <div class="meta">${esc(p.t)} ${esc(p.pos)}${p.inj ? ` · <span class="inj">${esc(p.inj)}</span>` : ''}${p.snap != null && p.snap !== '' && p.pos !== 'K' ? ` · ${pct(p.snap)} snaps` : ''}${extra ? ' · ' + esc(extra) : ''}</div>
-        <div class="stats"><span>${salHtml(p)}</span><span>Proj <b>${f1(p.proj)}</b></span><span>Ceiling <b>${f1(p.ceil)}</b></span><span>Value <b>${p.value.toFixed(2)}</b></span></div>
+        <div class="stats"><button type="button" class="salb" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}, now ${money(p.sal)}">${salHtml(p)} ✎</button><span>Proj <b>${f1(p.proj)}</b></span><span>Ceiling <b>${f1(p.ceil)}</b></span><span>Value <b>${p.value.toFixed(2)}</b></span></div>
         <p class="rs">${esc(p.why)}</p>
         ${p.out && !p.mine ? '' : `<button type="button" class="mk" data-mo="${p.id}" aria-pressed="${p.mine}">${p.mine ? 'Undo: he\'s playing' : 'Mark out (late scratch)'}</button>`}
       </div>
@@ -317,7 +329,7 @@ function renderLineup(){
   const slot = (p, isC, i) => p ? `<div class="slot${isC ? ' c' : ''}">
       <div class="lab">${isC ? 'CPT' : 'FLEX'}</div>
       <div class="nm">${esc(p.n)}<small>${esc(p.t)} ${esc(p.pos)}${p.out ? ' · Out' : ''}</small></div>
-      <div class="num">${money(p.sal * (isC ? MULT : 1))}${p.est ? '*' : ''}<small>${f1(p.proj * (isC ? MULT : 1))} pts</small></div>
+      <button type="button" class="num" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}">${money(p.sal * (isC ? MULT : 1))}${p.est ? '*' : ''}<small>${f1(p.proj * (isC ? MULT : 1))} pts</small></button>
       <button type="button" data-rm="${p.id}" aria-label="Remove ${esc(p.n)}">✕</button></div>`
     : `<div class="slot${isC ? ' c' : ''}"><div class="lab">${isC ? 'CPT' : 'FLEX'}</div><div class="empty">${isC ? 'Tap C on a player' : 'Tap + on a player'}</div><div></div><div></div></div>`;
   $('#slots').innerHTML = slot(c, true) + [0, 1, 2, 3, 4].map(i => slot(f[i], false, i)).join('');
@@ -328,7 +340,7 @@ function renderLineup(){
   if (left < 0) w.push(`You're ${money(-left)} over the cap. Try the captain swap options.`);
   if (s.all.length === 6 && new Set(s.all.map(p => p.t)).size < 2) w.push('DraftKings requires at least one player from each team.');
   for (const p of s.all) if (p.out) w.push(p.mine ? `You marked ${p.n} out.` : `${p.n} is listed ${p.inj}.`);
-  if (s.all.some(p => p.est)) w.push('* Placeholder salary, not DraftKings pricing.');
+  if (s.all.some(p => p.est)) w.push('* Estimated salary. Tap any price to type in the real one from DraftKings.');
   $('#warns').innerHTML = w.map(t => `<div class="warn">${esc(t)}</div>`).join('');
   if (left < 0 || swapOpen) renderSwap(); else $('#swap').innerHTML = '';
 }
@@ -485,6 +497,11 @@ document.addEventListener('click', e => {
     if (set.has(p.n)) set.delete(p.n); else { set.add(p.n); if (lineup.c === p.id) lineup.c = null; lineup.f = lineup.f.filter(x => x !== p.id); save(); }
     store.set(k, [...set]); const y = scrollY; setup(DATA); scrollTo(0, y); flash(set.has(p.n) ? `${p.n} marked out and taken out of your lineup.` : `${p.n} is back in.`); }
   else if (b.id === 'brefresh') refresh(true);
+  else if (b.dataset.ed) openSheet(+b.dataset.ed);
+  else if (b.dataset.kind){ shKind = b.dataset.kind; sheetKind(); $('#shin').focus(); }
+  else if (b.id === 'shsave') saveSal();
+  else if (b.id === 'shreset') saveSal(true);
+  else if (b.id === 'shcancel') closeSheet();
   else if (b.dataset.rm){ push(); const id = +b.dataset.rm; if (lineup.c === id) lineup.c = null; lineup.f = lineup.f.filter(x => x !== id); save(); renderLineup(); renderList(); }
   else if (b.dataset.sw) swapTo(+b.dataset.sw);
   else if (b.dataset.use){ const L = SUG[+b.dataset.use].L; push(); lineup = {c: L.c.id, f: L.fl.map(p => p.id)}; save(); renderLineup(); renderList(); flash('Lineup loaded into the builder.'); }
@@ -509,6 +526,39 @@ const saved = store.get('sd-game');
 const start = () => setup(saved && saved.built === BUILT.game.id && saved.d ? saved.d : BUILT);
 start();
 
+/* ---------- tap-to-edit salary ---------- */
+let shId = null, shKind = 'f';
+function sheetKind(){
+  for (const k of document.querySelectorAll('#sheet [data-kind]')) k.setAttribute('aria-pressed', k.dataset.kind === shKind);
+  $('#shlab').textContent = shKind === 'c' ? 'Type the Captain (CPT) price from DraftKings' : 'Type the FLEX price from DraftKings';
+}
+function openSheet(id){
+  const p = byId[id]; shId = id; shKind = 'f';
+  $('#shn').textContent = `${p.n} · ${p.t} ${p.pos}`;
+  $('#shnow').textContent = p.est ? `Now an estimate: ${money(p.sal)} flex, ${money(p.sal * MULT)} captain.` : `Now ${money(p.sal)} flex, ${money(p.sal * MULT)} captain${p.set ? ' (you entered this)' : ''}.`;
+  $('#shin').value = ''; $('#shmsg').textContent = ''; $('#shreset').hidden = !p.set;
+  sheetKind(); $('#sheet').hidden = false; $('#shin').focus();
+}
+function closeSheet(){ $('#sheet').hidden = true; shId = null; }
+function saveSal(reset){
+  const p = byId[shId], k = 'sd-sal-' + G.id, all = store.get(k) || {};
+  if (reset) delete all[p.n];
+  else {
+    let v = +String($('#shin').value).replace(/[^0-9.]/g, '');
+    if (shKind === 'c') v = v / MULT;
+    v = Math.round(v / 100) * 100;
+    if (!(v >= 100 && v <= 30000)){ $('#shmsg').textContent = 'That doesn\'t look like a DraftKings price. Try a number like 9800.'; return; }
+    all[p.n] = v;
+  }
+  store.set(k, all); closeSheet();
+  const y = scrollY; setup(DATA); scrollTo(0, y);
+  flash(reset ? `${p.n} is back to the estimate.` : `${p.n} saved at ${money(all[p.n])} flex, ${money(all[p.n] * MULT)} captain.`);
+}
+document.addEventListener('keydown', e => {
+  if (shId == null) return;
+  if (e.key === 'Escape') closeSheet(); else if (e.key === 'Enter' && e.target.id === 'shin') saveSal();
+});
+
 /* Pull the newest published data (rebuilt on GitHub every hour) without reloading. */
 async function refresh(manual){
   const btn = $('#brefresh'); if (manual){ btn.disabled = true; $('#updt').textContent = 'Checking for new data…'; }
@@ -526,5 +576,16 @@ refresh(false);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(false); });
 }
 </script>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shn">
+  <h3 id="shn"></h3>
+  <div class="note" id="shnow"></div>
+  <div class="seg" role="group" aria-label="Which price is this">
+    <button type="button" data-kind="f" aria-pressed="true">FLEX price</button><button type="button" data-kind="c" aria-pressed="false">CPT price</button>
+  </div>
+  <label class="note" for="shin" id="shlab">Type the FLEX price from DraftKings</label>
+  <input id="shin" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 9800">
+  <div class="note" id="shmsg" aria-live="polite"></div>
+  <div class="row"><button type="button" class="go" id="shsave">Save</button><button type="button" id="shreset">Use estimate</button><button type="button" id="shcancel">Cancel</button></div>
+</div>
 </body>
 </html>
