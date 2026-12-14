@@ -407,7 +407,11 @@ function describe(L){
   return {text: parts.join(' '), ...s};
 }
 function suggest(){
-  const pool = P.filter(p => !p.out && p.proj >= 1).sort((a, b) => b.ceil - a.ceil).slice(0, 24);
+  // Once real DK prices are in, a player with only an estimated price usually isn't in DK's list
+  // (often hurt or inactive), so suggested lineups leave him out. Typing his real price brings him back.
+  const posted = P.some(p => num(p.dk) > 0);
+  const skipped = posted ? P.filter(p => p.est && !p.out && p.proj >= 1) : [];
+  const pool = P.filter(p => !p.out && p.proj >= 1 && !(posted && p.est)).sort((a, b) => b.ceil - a.ceil).slice(0, 24);
   const out = [];
   const best = optimize(pool, pool);
   if (best) out.push({title: 'Best tournament lineup', L: best});
@@ -431,6 +435,7 @@ function suggest(){
       <div class="nums"><span>${money(d.sal)} used</span><span>${money(CAP - d.sal)} left</span><span>Proj ${f1(d.proj)}</span><span>Ceiling ${f1(d.ceil)}</span></div>
       <div class="acts"><button type="button" data-use="${i}" style="color:var(--ink);border-color:var(--line)">Use this lineup</button></div></div>`;
   }).join('') || '<div class="card">No lineup fits under the cap with these players.</div>';
+  if (skipped.length) $('#sugg').insertAdjacentHTML('beforeend', `<p class="note">Left out because DraftKings' price list doesn't show them (often hurt or inactive): ${skipped.map(p => esc(p.n)).join(', ')}. Tap a price to type one in if they're playing.</p>`);
 }
 
 /* ---------- loading a new game ---------- */
