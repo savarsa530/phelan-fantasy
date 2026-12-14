@@ -1,7 +1,8 @@
 name: Rebuild picks page
 
-# Rebuilds index.html from free nflverse data (lines, injuries, usage) plus
-# pipeline/data/DKSalaries.csv when present. The game comes from pipeline/game.txt.
+# Rebuilds index.html from free nflverse data (lines, injuries, usage) plus DK salaries:
+# pipeline/data/DKSalaries.csv when someone uploads an export, otherwise the free copy
+# fetch_salaries.py reads from FullTime Fantasy. The game comes from pipeline/game.txt.
 on:
   push:
     branches: [main]
@@ -44,6 +45,8 @@ jobs:
         run: |
           GAME=$(tr -d '[:space:]' < game.txt)
           echo "Game: $GAME"
+          # Free DK salaries from FullTime Fantasy once DK posts the Showdown. Never fails the build.
+          python fetch_salaries.py --game "$GAME" || true
           python build_slate.py --game "$GAME"
           python build_page.py --game "$GAME"
           cp web/index.html ../index.html
