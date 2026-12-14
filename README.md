@@ -29,9 +29,13 @@ Late scratches (a player sick the morning of the game) can beat the free injury 
 Each rebuild shows up on the live page a minute or two after it finishes. You can also start one by hand:
 **Actions** tab → **Rebuild picks page** → **Run workflow**.
 
-### Add real DraftKings salaries (about 30 seconds, once they post)
+### Real DraftKings salaries (automatic, once they post)
 
 DraftKings usually posts a week's salaries between Sunday night and Tuesday of game week.
+The hourly rebuild now picks them up on its own: `pipeline/fetch_salaries.py` reads the free
+DraftKings salary page at FullTime Fantasy and fills in every price for the game in `game.txt`.
+That page lists the ~20 players worth rostering, not DK's whole pool, so anyone deeper keeps an
+"est." price. Nothing to do unless you want DK's full list; then upload the export:
 
 1. On DraftKings (easiest on a computer), open the Showdown contest for the game → **Export to CSV**.
    The download is named `DKSalaries.csv`.
@@ -44,7 +48,7 @@ DraftKings usually posts a week's salaries between Sunday night and Tuesday of g
 1. Find the game id: it's `<season>_<week>_<away>_<home>`, like `2026_16_DAL_PHI`.
    Running `python pipeline/build_slate.py --list-week 16` prints them.
 2. Edit `pipeline/game.txt` on GitHub (pencil icon), put the new id on the only line, and commit.
-3. Upload that game's `DKSalaries.csv` once it's out (see above). Until then, salaries are placeholders.
+3. Salaries fill in by themselves within an hour of DK posting them (see above). Until then, salaries are placeholders.
 4. Optional: add `pipeline/output/<game id>_reasons.json` with one-line reasons (`{"Player Name": "reason"}`).
    Players without one get a reason written from their numbers.
 
@@ -73,7 +77,7 @@ Or ask Claude in the project thread to do any of this.
 | `pipeline/build_slate.py` | Pulls free nflverse data (lines, usage, injuries, depth charts) into one CSV per game. |
 | `pipeline/build_page.py` | Bakes a game's CSV and reasons into `pipeline/web/template.html`. |
 | `pipeline/output/` | Per-game CSVs and reasons. |
-| `pipeline/data/` | Manual inputs: `DKSalaries.csv`, optional `projections.csv`. |
+| `pipeline/data/` | Manual inputs: `DKSalaries.csv` (wins over the automatic copy when its teams match the game), optional `projections.csv`. |
 | `pipeline/README.md` | Data sources, columns, and known gaps. |
 
 Projections are a simple, transparent baseline, not a model. This is a planning aid, not advice.

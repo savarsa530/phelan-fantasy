@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 pipeline/web/index.html
 .env
+# written each run by fetch_salaries.py
+pipeline/data/DKSalaries_auto.csv

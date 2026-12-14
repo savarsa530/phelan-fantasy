@@ -143,6 +143,35 @@ def team_scoring(games, season, before_week):
 
 
 # ---------------------------------------------------------------- main build
+
+# DraftKings team codes that differ from nflverse's
+DK_TO_NFLVERSE = {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}
+
+
+def pick_salary_file(args, teams):
+    """Salaries for this game: a manual DK export wins, then fetch_salaries.py's auto file.
+
+    A file is used only when its teams match this game, so last week's export
+    sitting in data/ can't leak into a new game.
+    """
+    want = set(teams)
+    cands = [args.dk_salaries]
+    auto = getattr(args, "dk_salaries_auto", None)
+    if auto:
+        cands.append(auto)
+    for path in cands:
+        if not path or not Path(path).exists():
+            continue
+        dk = pd.read_csv(path)
+        dk["TeamAbbrev"] = dk.TeamAbbrev.astype(str).str.upper().replace(DK_TO_NFLVERSE)
+        got = set(dk.TeamAbbrev)
+        if got != want:
+            print(f"  salaries in {Path(path).name} are for {sorted(got)}, not this game; ignoring")
+            continue
+        print(f"  DK salaries from {Path(path).name}")
+        return dk
+    return None
+
 def build(args):
     season = int(args.game.split("_")[0])
     print("Loading nflverse data...")
@@ -339,8 +368,8 @@ def build(args):
     # --- optional: DraftKings salaries
     for c in ["dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt"]:
         df[c] = np.nan
-    if args.dk_salaries and Path(args.dk_salaries).exists():
-        dk = pd.read_csv(args.dk_salaries)
+    dk = pick_salary_file(args, teams)
+    if dk is not None:
         dk["_k"] = dk.Name.map(norm_name) + "|" + dk.TeamAbbrev.str.upper()
         dk.loc[dk.Position == "DST", "_k"] = dk.TeamAbbrev.str.upper() + "dst|" + dk.TeamAbbrev.str.upper()
         df["_k"] = df.player.map(norm_name) + "|" + df.team
@@ -404,6 +433,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game", help="nflverse game id, e.g. 2026_15_NE_KC")
     ap.add_argument("--dk-salaries", default=str(HERE / "data" / "DKSalaries.csv"))
+    ap.add_argument("--dk-salaries-auto", default=str(HERE / "data" / "DKSalaries_auto.csv"),
+                    help="fallback written by fetch_salaries.py; used when no matching manual export")
     ap.add_argument("--projections", default=str(HERE / "data" / "projections.csv"))
     ap.add_argument("--lookback", type=int, default=4, help="recent team games for usage stats")
     ap.add_argument("--max-age-hours", type=float, default=6, help="re-download data older than this")
