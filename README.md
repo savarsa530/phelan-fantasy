@@ -5,6 +5,8 @@ A phone-friendly pick sheet and lineup builder for **DraftKings Showdown Captain
 
 **Live page:** https://savarsa530.github.io/phelan-fantasy/
 
+**New here?** Read the [Quick Start](QUICKSTART.md).
+
 The page has ranked picks with reasons, a lineup builder that keeps you under the cap,
 a tournament (GPP) optimizer that favors ceiling and stacks, and a captain-swap helper for
 when a lineup is a few hundred dollars over. Lineups you build are saved in your own browser.
