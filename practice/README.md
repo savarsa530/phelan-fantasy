@@ -1,0 +1,51 @@
+# Practice log: are the picks any good?
+
+The goal is to get good at the basics before spending money on tools. Each practice game gets graded the
+same way, so after a few weeks we know whether the sheet helps and where it misses.
+
+## The method
+
+**Before kickoff (lock your answers in)**
+1. Build the game: `python pipeline/build_slate.py --game <id>` (add DK salaries if you have them).
+2. Freeze it: `python pipeline/grade_game.py --freeze <id>`. This saves the exact projections we'd use.
+3. Write down the lineup(s) in `practice/<id>/lineups.csv`, using player names as the page shows them:
+   ```
+   label,cpt,flex1,flex2,flex3,flex4,flex5
+   Page pick,Patrick Mahomes,Travis Kelce,Kenneth Walker III,...
+   Nicole,...
+   ```
+   A practice lineup can be on paper only. No money needs to go in.
+
+**After the game (the next morning, when nflverse posts the stats)**
+4. Grade it: `python pipeline/grade_game.py --grade <id>`. It writes `practice/<id>/grade.md` and adds a row
+   to `practice/scorecard.csv`.
+5. If Nicole played the game for real, add `practice/<id>/contest.csv` with
+   `contest,entries,winning_score,cash_line,nicole_score,nicole_place` from her DK results page.
+
+## What gets measured
+
+| Measure | What it tells us | Good looks like |
+|---|---|---|
+| Average miss (MAE) | How far off each player's projection was, in DK points | Lower than the benchmark |
+| Benchmark | Same measures for the laziest projection, each player's season average | We should beat it every week |
+| Rank agreement (Spearman) | Did we put the players in the right order? Order matters more than exact points | Above about 0.6 |
+| Top-6 overlap | How many of our top 6 projected players finished top 6 | 4 or more |
+| Top projected player's finish | Was our natural captain actually the best player? | Top 3 |
+| Lineup % of best | Our lineup's real points as a share of the best possible lineup in hindsight | Only meaningful with DK salaries saved |
+
+One game tells us almost nothing. Football has huge week-to-week swings, so read the scorecard after six or
+more games, and change the method only when a pattern repeats.
+
+## Starting point: Week 14 backtest (14 games, built 12/14/2026)
+
+These were rebuilt after the fact with only stats from before each game, but with today's depth chart and
+injury table, so they are a little flattering. No DK salaries, so the lineup column is not meaningful yet.
+
+- Average miss: **4.5 DK pts** per player (benchmark 4.9). Beat the benchmark in **14 of 14** games.
+- Rank agreement: **0.61** on average (benchmark 0.55). Better order than the benchmark in **12 of 14**.
+- Top-6 overlap: **3.4 of 6** on average.
+- Our top projected player finished #1 in 5 of 14 games and top 3 in 8 of 14.
+- Worst games were the surprises: IND 27 @ PHI 0 and CHI @ MIA. The baseline can't see a blowout coming.
+
+So the simple baseline is a real but small improvement over "just use season averages". It is a floor to
+beat, not a finished model.
