@@ -31,15 +31,29 @@ h1{font:900 italic clamp(34px,7vw,52px)/1.02 var(--font-display);margin:8px 0 6p
 .hero p{margin:0;opacity:.9;max-width:56ch}
 h2{font:800 20px/1.2 var(--font-heading);margin:0 0 12px}
 .list{display:grid;gap:14px}
-.game{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px -12px rgba(16,28,46,.4)}
+.game{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px -12px rgba(16,28,46,.4)}
 .game:hover{border-color:var(--silver)}
-.game:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.game a{text-decoration:none}
+.game a:focus-visible,.chip:focus-visible,.how summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.chip{font:inherit;font-weight:600;font-size:14px;color:inherit;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+button.chip .i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;font:700 italic 11px/1 Georgia,serif;opacity:.8}
+.how{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:4px 16px;margin-bottom:24px}
+.how summary{cursor:pointer;font:800 18px/1.2 var(--font-heading);min-height:48px;display:flex;align-items:center}
+.how ol{margin:4px 0 8px;padding-left:22px}.how li{margin:8px 0}
+.how p{margin:8px 0 14px}
+dialog.help{max-width:min(520px,92vw);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;background:var(--card);color:var(--ink);padding:18px 20px}
+dialog.help::backdrop{background:rgba(0,0,0,.55)}
+dialog.help .big{font:800 24px/1.15 var(--font-heading);margin:0 0 8px}
+dialog.help dt{font:700 12px/1.2 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+dialog.help dd{margin:3px 0 0}dialog.help a{color:inherit;font-weight:600}
+dialog.help button{margin-top:16px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--raised);color:var(--ink);font:700 15px var(--font-heading);cursor:pointer}
 .game .cam{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:#05080f;color:#e9f0e4;font:14px/1 var(--font-mono);padding:8px 14px;letter-spacing:.04em}
 .game .cam span{white-space:nowrap}.game .cam .st{color:#b6ff3b}
 .game .cam .st.soon{color:#ffb470}
 .game .cam .st.live{color:#ff6b78}
 .game .cam .st.done{color:#a4aebe}
 .game .body{padding:12px 14px 14px;display:grid;gap:10px}
+a.mu{display:block}
 .mu{font:900 italic clamp(24px,5.4vw,34px)/1.05 var(--font-display);letter-spacing:-.005em}
 .mu small{display:block;font:600 14px/1.3 var(--font-sans);color:var(--mute);letter-spacing:0;margin-top:3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -70,6 +84,15 @@ section+section{margin-top:28px}
   <p>Each game has its own picks and its own lineup. Your lineups save on this phone, so you can start one, leave, and come back.</p>
 </div></header>
 <main class="band"><div class="wrap">
+  <details class="how" id="how"><summary>New here? How this works</summary>
+    <ol>
+      <li><b>You pick 6 players from one game:</b> 1 Captain and 5 Flex, and together their DraftKings salaries have to fit under $50,000.</li>
+      <li><b>Each player earns fantasy points</b> from what he does in the real game: yards, catches, touchdowns and so on. Your Captain's points count 1.5 times, and he costs 1.5 times as much.</li>
+      <li><b>You win by scoring more total points than the other lineups in your contest.</b> It doesn't matter which team wins the game. A lineup full of players from the losing team can still win.</li>
+      <li><b>Our projections</b> are an estimate of each player's points, built from his recent stats and the betting lines. They're a starting point, not a promise.</li>
+    </ol>
+    <p><b>Is a game worth entering?</b> Nothing on this page answers that, and no number here is a betting tip. Everyone in a contest plays the same game, so a low-scoring game is low-scoring for every lineup, and that alone doesn't make it a worse contest to enter. What decides whether it's worth it is the contest itself (entry fee, how many people, how many get paid) and what you're comfortable losing. Most entries in big tournaments don't win money. Tap any number on a game card to see what it means.</p>
+  </details>
   <section aria-labelledby="h-next"><h2 id="h-next">Up next</h2><div class="list" id="next"></div></section>
   <section class="past" id="pastwrap" hidden><details><summary id="h-past">Finished games</summary><div class="list" id="past"></div></details></section>
   <section aria-labelledby="h-more"><h2 id="h-more">More</h2>
@@ -77,8 +100,17 @@ section+section{margin-top:28px}
     <p class="note" id="built"></p>
   </section>
 </div></main>
+<dialog class="help" id="hx" aria-labelledby="hxbig">
+  <p class="big" id="hxbig"></p>
+  <dl>
+    <dt>What it means</dt><dd id="hxwhat"></dd>
+    <dt>What it means for you</dt><dd id="hxwhy"></dd>
+    <dt>Where it comes from</dt><dd id="hxsrc"></dd>
+  </dl>
+  <form method="dialog"><button type="submit">Got it</button></form>
+</dialog>
 <script>
-const HUB = {"games": [{"id": "2026_15_SF_LAC", "week": 15, "away": "SF", "home": "LAC", "awayName": "49ers", "homeName": "Chargers", "when": "Thursday, 12/17, 8:15 PM ET", "kickoff": "2026-12-17T20:15:00-05:00", "spread": 10.5, "total": 50.5, "priced": true, "out": 2, "built": "2026-12-15T19:47:35Z"}, {"id": "2026_15_SEA_PHI", "week": 15, "away": "SEA", "home": "PHI", "awayName": "Seahawks", "homeName": "Eagles", "when": "Saturday, 12/19, 5:00 PM ET", "kickoff": "2026-12-19T17:00:00-05:00", "spread": 11.5, "total": 39.5, "priced": true, "out": 2, "built": "2026-12-15T19:52:36Z"}, {"id": "2026_15_CHI_BUF", "week": 15, "away": "CHI", "home": "BUF", "awayName": "Bears", "homeName": "Bills", "when": "Saturday, 12/19, 8:20 PM ET", "kickoff": "2026-12-19T20:20:00-05:00", "spread": -2.5, "total": 56.5, "priced": true, "out": 2, "built": "2026-12-15T19:52:41Z"}, {"id": "2026_15_DET_MIN", "week": 15, "away": "DET", "home": "MIN", "awayName": "Lions", "homeName": "Vikings", "when": "Sunday, 12/20, 8:20 PM ET", "kickoff": "2026-12-20T20:20:00-05:00", "spread": -3.5, "total": 45.5, "priced": false, "out": 2, "built": "2026-12-15T19:29:34Z"}, {"id": "2026_15_NE_KC", "week": 15, "away": "NE", "home": "KC", "awayName": "Patriots", "homeName": "Chiefs", "when": "Monday, 12/21, 8:15 PM ET", "kickoff": "2026-12-21T20:15:00-05:00", "spread": -10.5, "total": 38.5, "priced": false, "out": 5, "built": "2026-12-15T19:29:37Z"}, {"id": "2026_15_CIN_CAR", "week": 15, "away": "CIN", "home": "CAR", "awayName": "Bengals", "homeName": "Panthers", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": 3.5, "total": 55.5, "priced": true, "out": 0, "built": "2026-12-15T19:52:38Z"}, {"id": "2026_15_NO_TB", "week": 15, "away": "NO", "home": "TB", "awayName": "Saints", "homeName": "Buccaneers", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -6.5, "total": 42.5, "priced": true, "out": 4, "built": "2026-12-15T20:00:14Z"}, {"id": "2026_15_IND_TEN", "week": 15, "away": "IND", "home": "TEN", "awayName": "Colts", "homeName": "Titans", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -1.5, "total": 48.5, "priced": true, "out": 3, "built": "2026-12-15T20:00:17Z"}, {"id": "2026_15_JAX_HOU", "week": 15, "away": "JAX", "home": "HOU", "awayName": "Jaguars", "homeName": "Texans", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -3.5, "total": 42.5, "priced": true, "out": 2, "built": "2026-12-15T19:59:58Z"}, {"id": "2026_15_ATL_WAS", "week": 15, "away": "ATL", "home": "WAS", "awayName": "Falcons", "homeName": "Commanders", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -5.5, "total": 41.5, "priced": true, "out": 4, "built": "2026-12-15T20:00:02Z"}, {"id": "2026_15_MIA_GB", "week": 15, "away": "MIA", "home": "GB", "awayName": "Dolphins", "homeName": "Packers", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -13.5, "total": 42.5, "priced": true, "out": 5, "built": "2026-12-15T20:00:05Z"}, {"id": "2026_15_CLE_NYG", "week": 15, "away": "CLE", "home": "NYG", "awayName": "Browns", "homeName": "Giants", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -3.0, "total": 40.5, "priced": true, "out": 2, "built": "2026-12-15T20:00:08Z"}, {"id": "2026_15_BAL_PIT", "week": 15, "away": "BAL", "home": "PIT", "awayName": "Ravens", "homeName": "Steelers", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -2.5, "total": 38.5, "priced": true, "out": 2, "built": "2026-12-15T20:00:11Z"}], "built": "2026-12-15T20:00:17Z"};
+const HUB = {"games": [{"id": "2026_15_SF_LAC", "week": 15, "away": "SF", "home": "LAC", "awayName": "49ers", "homeName": "Chargers", "when": "Thursday, 12/17, 8:15 PM ET", "kickoff": "2026-12-17T20:15:00-05:00", "spread": 10.5, "total": 50.5, "priced": true, "out": 2, "outNames": ["Kimani Vidal (LAC RB)", "Brenen Thompson (LAC WR)"], "built": "2026-12-15T19:47:35Z"}, {"id": "2026_15_SEA_PHI", "week": 15, "away": "SEA", "home": "PHI", "awayName": "Seahawks", "homeName": "Eagles", "when": "Saturday, 12/19, 5:00 PM ET", "kickoff": "2026-12-19T17:00:00-05:00", "spread": 11.5, "total": 39.5, "priced": true, "out": 2, "outNames": ["Dallas Goedert (PHI TE)", "Dontayvion Wicks (PHI WR)"], "built": "2026-12-15T19:52:36Z"}, {"id": "2026_15_CHI_BUF", "week": 15, "away": "CHI", "home": "BUF", "awayName": "Bears", "homeName": "Bills", "when": "Saturday, 12/19, 8:20 PM ET", "kickoff": "2026-12-19T20:20:00-05:00", "spread": -2.5, "total": 56.5, "priced": true, "out": 2, "outNames": ["Colston Loveland (CHI TE)", "Joshua Palmer (BUF WR)"], "built": "2026-12-15T19:52:41Z"}, {"id": "2026_15_DET_MIN", "week": 15, "away": "DET", "home": "MIN", "awayName": "Lions", "homeName": "Vikings", "when": "Sunday, 12/20, 8:20 PM ET", "kickoff": "2026-12-20T20:20:00-05:00", "spread": -3.5, "total": 45.5, "priced": false, "out": 2, "outNames": ["Myles Price (MIN WR)", "Demond Claiborne (MIN RB)"], "built": "2026-12-15T19:29:34Z"}, {"id": "2026_15_NE_KC", "week": 15, "away": "NE", "home": "KC", "awayName": "Patriots", "homeName": "Chiefs", "when": "Monday, 12/21, 8:15 PM ET", "kickoff": "2026-12-21T20:15:00-05:00", "spread": -10.5, "total": 38.5, "priced": false, "out": 5, "outNames": ["Drake Maye (NE QB)", "A.J. Brown (NE WR)", "TreVeyon Henderson (NE RB)", "Jalen Royals (KC WR)", "Brashard Smith (KC RB)"], "built": "2026-12-15T19:29:37Z"}, {"id": "2026_15_CIN_CAR", "week": 15, "away": "CIN", "home": "CAR", "awayName": "Bengals", "homeName": "Panthers", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": 3.5, "total": 55.5, "priced": true, "out": 0, "outNames": [], "built": "2026-12-15T19:52:38Z"}, {"id": "2026_15_NO_TB", "week": 15, "away": "NO", "home": "TB", "awayName": "Saints", "homeName": "Buccaneers", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -6.5, "total": 42.5, "priced": true, "out": 4, "outNames": ["Tyler Shough (NO QB)", "Audric Estime (NO RB)", "CJ Donaldson (NO RB)", "Barion Brown (NO WR)"], "built": "2026-12-15T20:00:14Z"}, {"id": "2026_15_IND_TEN", "week": 15, "away": "IND", "home": "TEN", "awayName": "Colts", "homeName": "Titans", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -1.5, "total": 48.5, "priced": true, "out": 3, "outNames": ["Chimere Dike (TEN WR)", "Alec Pierce (IND WR)", "Will Mallory (IND TE)"], "built": "2026-12-15T20:00:17Z"}, {"id": "2026_15_JAX_HOU", "week": 15, "away": "JAX", "home": "HOU", "awayName": "Jaguars", "homeName": "Texans", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -3.5, "total": 42.5, "priced": true, "out": 2, "outNames": ["Parker Washington (JAX WR)", "Kayshon Boutte (HOU WR)"], "built": "2026-12-15T19:59:58Z"}, {"id": "2026_15_ATL_WAS", "week": 15, "away": "ATL", "home": "WAS", "awayName": "Falcons", "homeName": "Commanders", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -5.5, "total": 41.5, "priced": true, "out": 4, "outNames": ["Antonio Williams (WAS WR)", "Brian Robinson Jr. (ATL RB)", "Beaux Collins (ATL WR)", "Luke McCaffrey (WAS WR)"], "built": "2026-12-15T20:00:02Z"}, {"id": "2026_15_MIA_GB", "week": 15, "away": "MIA", "home": "GB", "awayName": "Dolphins", "homeName": "Packers", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -13.5, "total": 42.5, "priced": true, "out": 5, "outNames": ["Jayden Reed (GB WR)", "Skyy Moore (GB WR)", "Jared Wayne (MIA WR)", "Josh Whyle (GB TE)", "Justin Joly (MIA TE)"], "built": "2026-12-15T20:00:05Z"}, {"id": "2026_15_CLE_NYG", "week": 15, "away": "CLE", "home": "NYG", "awayName": "Browns", "homeName": "Giants", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -3.0, "total": 40.5, "priced": true, "out": 2, "outNames": ["Quinshon Judkins (CLE RB)", "Dillon Gabriel (CLE QB)"], "built": "2026-12-15T20:00:08Z"}, {"id": "2026_15_BAL_PIT", "week": 15, "away": "BAL", "home": "PIT", "awayName": "Ravens", "homeName": "Steelers", "when": "Sunday, 12/20, 1:00 PM ET", "kickoff": "2026-12-20T13:00:00-05:00", "spread": -2.5, "total": 38.5, "priced": true, "out": 2, "outNames": ["Lamar Jackson (BAL QB)", "Ben Skowronek (PIT WR)"], "built": "2026-12-15T20:00:11Z"}], "built": "2026-12-15T20:37:50Z"};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + Math.round(n).toLocaleString('en-US');
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -101,22 +133,61 @@ function line(g){
 function card(g, st){
   const sum = get('sd-lsum-' + g.id);
   const chips = [];
-  if (g.spread != null) chips.push(`<span class="chip">${esc(line(g))}</span>`);
-  if (g.total != null) chips.push(`<span class="chip${g.total <= 41.5 ? ' low' : ''}">Total ${g.total}${g.total <= 41.5 ? ' · low' : ''}</span>`);
-  if (st.k !== 'done') chips.push(g.priced ? `<span class="chip ok">DK salaries in</span>` : `<span class="chip est">Salaries are estimates</span>`);
-  if (g.out) chips.push(`<span class="chip">${g.out} out</span>`);
+  const b = (k, cls, txt) => `<button type="button" class="chip${cls}" data-k="${k}" data-g="${esc(g.id)}" aria-haspopup="dialog">${txt}<span class="i" aria-hidden="true">i</span></button>`;
+  if (g.spread != null) chips.push(b('fav', '', esc(line(g))));
+  if (g.total != null) chips.push(b('ou', g.total <= LOW ? ' low' : '', `Total ${g.total}${g.total <= LOW ? ' · low' : ''}`));
+  if (st.k !== 'done') chips.push(g.priced ? b('sal', ' ok', 'DK salaries in') : b('sal', ' est', 'Salaries are estimates'));
+  if (g.out) chips.push(b('out', '', `${g.out} out`));
   const lu = sum && sum.n
     ? `<span class="lu">Your lineup: <b>${sum.n}/6</b>${sum.cpt ? ` · CPT ${esc(sum.cpt)}` : ''} · ${money(sum.sal)}${sum.sal > 50000 ? ' (over cap)' : ''}</span>`
     : `<span class="lu"><span class="none">No lineup yet</span></span>`;
   const go = st.k === 'done' ? 'Review' : sum && sum.n ? 'Keep building' : 'Open picks';
-  return `<a class="game" href="games/${encodeURIComponent(g.id)}.html">
+  const href = `games/${encodeURIComponent(g.id)}.html`;
+  return `<article class="game">
     <div class="cam"><span>${esc(shortWhen(g.when))}</span><span class="st ${st.k}">${esc(st.txt)}</span></div>
     <div class="body">
-      <div class="mu">${esc(g.awayName)} @ ${esc(g.homeName)}<small>${esc(g.away)} at ${esc(g.home)} &middot; Week ${esc(g.week)}</small></div>
+      <a class="mu" href="${href}">${esc(g.awayName)} @ ${esc(g.homeName)}<small>${esc(g.away)} at ${esc(g.home)} &middot; Week ${esc(g.week)}</small></a>
       ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
-      <div class="mine">${lu}<span class="go">${go} &rarr;</span></div>
-    </div></a>`;
+      <div class="mine">${lu}<a class="go" href="${href}">${go} &rarr;</a></div>
+    </div></article>`;
 }
+const LOW = 41.5;
+function explain(k, g){
+  const sp = Math.abs(+g.spread), favHome = +g.spread < 0, fav = favHome ? g.homeName : g.awayName, dog = favHome ? g.awayName : g.homeName, t = +g.total;
+  let big, what, why, src = 'Sportsbook betting lines, gathered in the free NFL schedule file from <a href="https://github.com/nflverse/nflverse-data/releases/tag/schedules" target="_blank" rel="noopener">nflverse</a>, an open-source football data project. Checked every hour. Lines can move during the week; the DraftKings Sportsbook app has the live number.';
+  if (k === 'fav'){
+    big = sp ? `${line(g)}: the ${fav} are favored by ${sp}` : 'Even game';
+    what = sp ? `The minus sign marks the favorite. The sportsbooks expect the ${fav} to beat the ${dog} by about ${Math.floor(sp)}${sp % 1 ? ` or ${Math.ceil(sp)}` : ''} points. This number is called the spread.` : 'The sportsbooks think this game is a coin flip.';
+    why = sp ? `It doesn't tell you whether to enter. It shapes the picks: the favorite usually scores more, so the suggested lineups take their first two Captains from the ${fav} and keep one ${dog} Captain as a long shot.` : 'Captains come from both teams.';
+  } else if (k === 'ou'){
+    big = `Total ${t}${t <= LOW ? ' (low)' : ''}`;
+    what = `The sportsbooks' guess for both teams' points added together, about ${t}. It's also called the over/under. Most NFL games are set between about 38 and 52.${t <= LOW ? ` We mark ${LOW} or less as low.` : ''}`;
+    why = t <= LOW ? `Red is a heads-up, not a warning to stay away. Fewer points are expected, so every lineup in the contest will score lower, since everyone picks from the same game. In low-scoring games kickers and defenses often outscore the skill players, so it's worth having at least one of each.` : `More expected points means more fantasy points to go around. Everyone in the contest picks from the same game, so this changes how high the winning score will be, not your odds.`;
+  } else if (k === 'sal'){
+    big = g.priced ? 'DK salaries in' : 'Salaries are estimates';
+    what = g.priced ? 'The real DraftKings prices for this game are loaded, so the $50,000 cap math on the game page matches what you\'ll see in DraftKings.' : 'DraftKings hasn\'t posted prices for this game yet, or we haven\'t loaded them. The game page uses estimates marked "est." until then.';
+    why = g.priced ? 'You can trust the suggested lineups to fit under the cap.' : 'Suggested lineups may not fit once real prices come in. On the game page you can tap any price and type the real one from DraftKings.';
+    src = 'The "Export to CSV" salary file from the DraftKings Showdown contest, uploaded to this site, or the free price list at FullTime Fantasy.';
+  } else {
+    big = `${g.out} listed out`;
+    what = `${g.out === 1 ? 'This player is' : 'These players are'} listed Out on the official injury report: ${(g.outNames || []).join(', ') || 'see the game page'}. The picks skip them automatically.`;
+    why = 'Late news can beat the report. About 90 minutes before kickoff the teams post their inactives. Check them then, and on the game page tap "Mark out" on anyone who\'s sitting.';
+    src = 'The NFL\'s official injury reports, gathered by <a href="https://github.com/nflverse/nflverse-data/releases/tag/injuries" target="_blank" rel="noopener">nflverse</a>. Checked every hour.';
+  }
+  document.getElementById('hxbig').textContent = big;
+  document.getElementById('hxwhat').textContent = what;
+  document.getElementById('hxwhy').textContent = why;
+  document.getElementById('hxsrc').innerHTML = src;
+  document.getElementById('hx').showModal();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  const g = ((HUB && HUB.games) || []).find(x => x.id === b.dataset.g); if (g) explain(b.dataset.k, g);
+});
+// The intro starts open on a first visit and remembers if you close it.
+const how = document.getElementById('how');
+try { how.open = localStorage.getItem('sd-how-closed') !== '1'; } catch (e) { how.open = true; }
+how.addEventListener('toggle', () => { try { localStorage.setItem('sd-how-closed', how.open ? '0' : '1'); } catch (e) {} });
 function render(){
   const now = Date.now(), games = (HUB && HUB.games) || [];
   const rows = games.map(g => ({g, st: status(g, now)}));
