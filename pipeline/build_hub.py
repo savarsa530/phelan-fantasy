@@ -38,6 +38,7 @@ def summary(gid):
                 spread=g.get("spread"), total=g.get("total"),
                 priced=sum(1 for p in ps if p.get("dk")) >= 10,
                 out=sum(1 for p in ps if str(p.get("inj", "")).lower().startswith("out")),
+                outNames=[f'{p["n"]} ({p["t"]} {p["pos"]})' for p in ps if str(p.get("inj", "")).lower().startswith("out")],
                 built=d.get("built"))
 
 
