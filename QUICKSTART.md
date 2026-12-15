@@ -6,7 +6,8 @@ Bookmark it or add it to your home screen. It's built for your phone.
 
 ## Every week
 
-1. **Open the link.** At the top you'll see the game, the Vegas line, and an empty lineup: 1 Captain + 5 Flex, $50,000 cap.
+1. **Open the link and tap your game.** The home page lists every game we're playing, soonest first, with how long until kickoff and where your lineup for each one stands. Tap **All games** at the top of any page to get back. The 🌙/☀️ switch up there flips dark and light mode.
+   On the game's page you'll see the game, the Vegas line, and an empty lineup: 1 Captain + 5 Flex, $50,000 cap.
 2. **Check the "Data updated" time.** The page updates itself every hour with the latest injury reports and Vegas lines. Tap **Refresh data** to pull the newest version any time.
 3. **Put in the real prices.** Tap any price (the one with ✎) and type the salary you see in DraftKings. FLEX or Captain price, either works. Prices you enter are marked **yours** and stay saved on your phone. You only need to do the players you're considering.
 4. **Fastest option:** scroll to **Suggested tournament lineups** and tap **Use this lineup**. They're built for big tournaments, so they go for ceiling and stacks (a QB with his own receivers).

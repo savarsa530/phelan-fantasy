@@ -5,7 +5,8 @@ Build one clean per-game player table for DraftKings Showdown Captain Mode.
 Free data: nflverse (schedules + Vegas lines, weekly player stats, snap counts,
 injury reports, depth charts, play-by-play for red-zone usage).
 Manual inputs (optional, drop in ./data/):
-  DKSalaries.csv        - exported from the DraftKings Showdown contest page
+  DKSalaries*.csv       - exported from the DraftKings Showdown contest page. Several games'
+                          exports can sit here at once; each game uses the one whose teams match.
   projections.csv       - any outside projections: columns name,team,proj
 
 Usage:
@@ -155,14 +156,24 @@ def pick_salary_file(args, teams):
     sitting in data/ can't leak into a new game.
     """
     want = set(teams)
-    cands = [args.dk_salaries]
-    auto = getattr(args, "dk_salaries_auto", None)
-    if auto:
-        cands.append(auto)
+    # Any DraftKings export dropped in data/ counts, whatever it's called ("DKSalaries (3).csv"),
+    # so several games' exports can sit side by side. Newest name last wins ties.
+    cands = [args.dk_salaries] if args.dk_salaries else []
+    cands += sorted(str(p) for p in (HERE / "data").glob("*.csv")
+                    if p.name.lower().startswith("dksalaries") and str(p) != args.dk_salaries)
+    auto = getattr(args, "dk_salaries_auto", None) or \
+        str(HERE / "data" / "auto" / f"{args.game}.csv")
+    cands.append(auto)
     for path in cands:
         if not path or not Path(path).exists():
             continue
-        dk = pd.read_csv(path)
+        try:
+            dk = pd.read_csv(path)
+        except Exception as e:
+            print(f"  could not read {Path(path).name} ({e}); ignoring")
+            continue
+        if "TeamAbbrev" not in dk.columns:
+            continue
         dk["TeamAbbrev"] = dk.TeamAbbrev.astype(str).str.upper().replace(DK_TO_NFLVERSE)
         got = set(dk.TeamAbbrev)
         if got != want:
@@ -442,8 +453,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game", help="nflverse game id, e.g. 2026_15_NE_KC")
     ap.add_argument("--dk-salaries", default=str(HERE / "data" / "DKSalaries.csv"))
-    ap.add_argument("--dk-salaries-auto", default=str(HERE / "data" / "DKSalaries_auto.csv"),
-                    help="fallback written by fetch_salaries.py; used when no matching manual export")
+    ap.add_argument("--dk-salaries-auto", default=None,
+                    help="fallback written by fetch_salaries.py (default data/auto/<game>.csv); "
+                         "used when no matching manual export")
     ap.add_argument("--projections", default=str(HERE / "data" / "projections.csv"))
     ap.add_argument("--lookback", type=int, default=4, help="recent team games for usage stats")
     ap.add_argument("--max-age-hours", type=float, default=6, help="re-download data older than this")

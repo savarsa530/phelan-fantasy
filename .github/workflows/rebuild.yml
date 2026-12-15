@@ -2,12 +2,14 @@ name: Rebuild picks page
 
 # Rebuilds index.html from free nflverse data (lines, injuries, usage) plus DK salaries:
 # pipeline/data/DKSalaries.csv when someone uploads an export, otherwise the free copy
-# fetch_salaries.py reads from FullTime Fantasy. The game comes from pipeline/game.txt.
+# fetch_salaries.py reads from FullTime Fantasy. The games come from pipeline/games.txt
+# (one id per line); each gets games/<id>.html, and index.html lists them all.
 on:
   push:
     branches: [main]
     paths:
-      - pipeline/game.txt
+      - pipeline/games.txt
+      - pipeline/web/hub.html
       - pipeline/data/**
       - pipeline/output/*_reasons.json
       - pipeline/web/template.html
@@ -41,27 +43,34 @@ jobs:
       - name: Install
         run: pip install -r pipeline/requirements.txt
 
-      - name: Build slate and page
+      - name: Build every game and the games list
         working-directory: pipeline
         run: |
-          GAME=$(tr -d '[:space:]' < game.txt)
-          echo "Game: $GAME"
-          # Free DK salaries from FullTime Fantasy once DK posts the Showdown. Never fails the build.
-          python fetch_salaries.py --game "$GAME" || true
-          python build_slate.py --game "$GAME"
-          python build_page.py --game "$GAME"
-          cp web/index.html ../index.html
-          cp web/data.json ../data.json
+          # One game failing (say, nflverse hasn't posted it yet) must not stop the others.
+          grep -v '^[[:space:]]*#' games.txt | sed 's/#.*//' | tr -d ' \t\r' | grep . | while read -r GAME; do
+            echo "::group::$GAME"
+            # Once a game kicks off its page is frozen, so the picks stay what they were at lock.
+            if python build_hub.py --started "$GAME"; then echo "$GAME has kicked off; leaving it as is"; echo "::endgroup::"; continue; fi
+            # Free DK salaries from FullTime Fantasy once DK posts the Showdown. Never fails the build.
+            python fetch_salaries.py --game "$GAME" || true
+            if python build_slate.py --game "$GAME" && python build_page.py --game "$GAME"; then
+              echo "built $GAME"
+            else
+              echo "::warning::Could not build $GAME; its page keeps the last good version."
+            fi
+            echo "::endgroup::"
+          done
+          python build_hub.py
           python build_tests_page.py
 
       - name: Commit if the page changed
         run: |
-          git add index.html data.json tests.html pipeline/web/data.json pipeline/output
-          if git diff --cached --quiet -- data.json tests.html index.html; then
+          git add index.html games tests.html pipeline/output
+          if git diff --cached --quiet -- games tests.html index.html; then
             echo "Page unchanged; nothing to publish."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Rebuild page for $(tr -d '[:space:]' < pipeline/game.txt)"
+          git commit -m "Rebuild game pages"
           git push

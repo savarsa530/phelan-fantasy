@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Showdown picks</title>
 <meta name="theme-color" content="#0b1220">
+<script src="../site.js" data-home="../"></script>
 <meta name="claude:search" content="A phone-friendly DraftKings Showdown Captain Mode helper for one NFL game. It ranks players with a short reason each, suggests a best tournament lineup and two alternates, and has a lineup builder that tracks the $50,000 cap, the 1.5x captain and a captain-swap helper. Football-field green with chalk lines; also called a DFS lineup optimizer or pick sheet.">
-<link rel="preload" href="fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Kanit-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Kanit-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Night Game 2.0 fonts, self-hosted (all SIL Open Font License). */
-@font-face{font-family:"Kanit";src:url(fonts/Kanit-BlackItalic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
-@font-face{font-family:"Urbanist";src:url(fonts/Urbanist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Mona Sans";src:url(fonts/MonaSans-Variable.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
-@font-face{font-family:"Share Tech Mono";src:url(fonts/ShareTechMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Kanit";src:url(../fonts/Kanit-BlackItalic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"Urbanist";src:url(../fonts/Urbanist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(../fonts/MonaSans-Variable.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Share Tech Mono";src:url(../fonts/ShareTechMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 </style>
 <style>
 /* Design tokens: Night Game 2.0 design system (Phelan's Phantasy Phootball). Dark is the primary theme. */
@@ -200,9 +201,6 @@ dialog.help:before{margin:0 -20px 12px}
 .board .meter.over i,.board .meter.over i:after{background:var(--acc);box-shadow:none}
 .board .meter.over i:after{background:none;border-left-color:var(--acc)}
 .mlab{display:flex;justify-content:space-between;font:600 12px 'Public Sans',sans-serif;color:#fff;opacity:.85;margin-bottom:10px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.themeseg{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:8px;overflow:hidden}
-.upd .themeseg button{border:0;border-radius:0;min-height:36px;padding:0 10px;font-size:14px;background:transparent}
-.upd .themeseg button[aria-pressed=true]{background:#fff;color:var(--navy)}
 /* ===================== NIGHT GAME 2.0 (from the design system) =====================
    Fonts: Kanit Black Italic (the matchup only) + Urbanist (subheaders and labels) + Mona Sans (body, tabular numbers) + Share Tech Mono (cam strip only).
    Depth: dark-first, lighter surfaces instead of shadows; grain only on the hero; one glow (captain). */
@@ -309,7 +307,7 @@ dialog.help.scoring{max-width:min(560px,94vw);padding-top:0}
     <h1 id="title">Showdown picks</h1>
     <div class="sub" id="sub"></div>
     <div class="chips" id="chips"></div>
-    <div class="upd"><span id="updt" aria-live="polite"></span><button type="button" id="brefresh">Refresh data</button> <span class="seg themeseg" id="themeseg" role="group" aria-label="Light or dark"><button type="button" data-th="">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></span> <a class="testlink" href="tests.html">Test runs &rarr;</a> <a class="testlink" href="guide.html">New player guide &rarr;</a></div>
+    <div class="upd"><span id="updt" aria-live="polite"></span><button type="button" id="brefresh">Refresh data</button> <a class="testlink" href="../tests.html">Test runs &rarr;</a> <a class="testlink" href="../guide.html">New player guide &rarr;</a></div>
     <div class="estbar" id="estbar" hidden></div>
     <div class="grid">
       <section class="board" aria-labelledby="lbh">
@@ -458,6 +456,7 @@ function setup(d){
   lineup = store.get('sd-lineup-' + G.id) || {c: null, f: []};
   lineup.f = lineup.f.filter(id => byId[id]); if (lineup.c != null && !byId[lineup.c]) lineup.c = null;
   hist = [];
+  saveSummary();
   header(); teamSeg(); renderList(); renderLineup();
   $('#sugg').innerHTML = '<div class="card">Working out the best lineups…</div>';
   setTimeout(suggest, 30);
@@ -561,7 +560,15 @@ function stats(c, f){
   return {all, sal, proj, ceil};
 }
 
-function save(){ store.set('sd-lineup-' + G.id, lineup); window.claude?.hot?.snapshot?.(() => ({lineup})); }
+// A short summary the All games page reads to show where each lineup stands.
+function saveSummary(){
+  const c = byId[lineup.c], f = lineup.f.map(id => byId[id]).filter(Boolean);
+  const sal = (c ? c.sal * MULT : 0) + f.reduce((a, p) => a + p.sal, 0);
+  const proj = (c ? c.proj * MULT : 0) + f.reduce((a, p) => a + p.proj, 0);
+  if (!c && !f.length) store.del('sd-lsum-' + G.id);
+  else store.set('sd-lsum-' + G.id, {cpt: c ? c.n : null, n: (c ? 1 : 0) + f.length, sal: Math.round(sal), proj: Math.round(proj * 10) / 10, at: Date.now()});
+}
+function save(){ store.set('sd-lineup-' + G.id, lineup); saveSummary(); window.claude?.hot?.snapshot?.(() => ({lineup})); }
 function push(){ hist.push(JSON.stringify(lineup)); if (hist.length > 30) hist.shift(); }
 
 function add(id, asC){
@@ -849,7 +856,7 @@ document.addEventListener('keydown', e => {
 async function refresh(manual){
   const btn = $('#brefresh'); if (manual){ btn.disabled = true; $('#updt').textContent = 'Checking for new data…'; }
   try {
-    const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    const r = await fetch(encodeURIComponent(BUILT.game.id) + '.json?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error(r.status);
     const d = await r.json();
     const newer = d.game.id !== BUILT.game.id || (d.built || '') > (BUILT.built || '');
@@ -862,12 +869,6 @@ refresh(false);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(false); });
 }
 
-// theme toggle: Auto follows the phone, Light/Dark stick on this device
-function applyTheme(t){ if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
-  document.querySelectorAll('#themeseg [data-th]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === (t||'')))); }
-applyTheme(localStorage.getItem('sd-theme') || '');
-document.addEventListener('click', e => { const b = e.target.closest('#themeseg [data-th]'); if (!b) return;
-  const t = b.dataset.th; try { t ? localStorage.setItem('sd-theme', t) : localStorage.removeItem('sd-theme'); } catch(_){} applyTheme(t); });
 </script>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shn">
   <h3 id="shn"></h3>
