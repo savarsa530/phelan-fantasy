@@ -139,7 +139,18 @@ h1,h2,h3{font-family:"Stardos Stencil",Georgia,serif;font-weight:700;letter-spac
 .slot .lab{font:800 14px/1 'Public Sans',sans-serif;letter-spacing:.04em}.slot .lab small{display:block;font:600 11px 'Public Sans',sans-serif;opacity:.8;margin-top:3px;letter-spacing:.06em}
 .slot.c{background:var(--cpt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .25' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#c)'/%3E%3C/svg%3E");color:#fff}
 .slot .num,.slot button.num{font:700 17px/1.2 'Public Sans',sans-serif;font-variant-numeric:tabular-nums;box-shadow:none;background:transparent;text-decoration:none}.slot .num small{font-weight:500;font-size:14px}
-.tot{background:rgba(6,16,30,.62);border-radius:6px;padding:10px 12px;gap:10px}@media(max-width:520px){.tot{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}}.tot div{font:800 21px/1.15 'Public Sans',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.tot small{font:600 13px 'Public Sans',sans-serif;opacity:.85;margin-top:2px}
+.tot{background:rgba(6,16,30,.62);border-radius:6px;padding:10px 12px;gap:10px}
+.posseg{margin:12px 0 0;width:100%;overflow-x:auto}.posseg button{flex:1;min-width:48px;font-weight:700}
+.filt{margin:2px 0 0}.filt summary{min-height:40px}.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}
+.frow label{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}.frow input[type=checkbox]{width:20px;height:20px;accent-color:var(--turf)}
+.frow select{min-height:40px}
+.plist .pc{grid-template-columns:26px minmax(0,1fr) auto;align-items:center;padding:8px 10px;margin-bottom:6px}
+.pc .rk{font-size:18px}.pc .nm{font-size:16px}.pc .nm .tag{font-size:11px;padding:0 5px;margin-left:2px}
+.pc .cl{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-variant-numeric:tabular-nums}.pc .cl b{color:var(--ink)}
+.pc .salb{min-height:28px;padding:0 2px;margin:0;border:0;background:transparent;font-size:14px;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px}
+.pc .bt{flex-direction:row;gap:5px}.pc .bt button{min-height:40px;min-width:40px;padding:0}
+.sortl{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:520px){.tot{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}}.tot div{font:800 21px/1.15 'Public Sans',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.tot small{font:600 13px 'Public Sans',sans-serif;opacity:.85;margin-top:2px}
 .meter{background:rgba(0,0,0,.35);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
 .warn{background:rgba(0,0,0,.45)}
 button{background-color:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.12);border-radius:6px}
@@ -200,19 +211,35 @@ dialog.help:before{margin:0 -20px 12px}
     <h2>Ranked picks</h2>
     <p class="note" style="margin:4px 0 0">Tap <b>C</b> to make a player your alpha (captain) or <b>+</b> to add him as a flex.</p>
     <div class="key note"><div><span class="tag t-c">Trophy buck</span>biggest ceiling, captain material</div><div><span class="tag t-w">Lone wolf</span>underdog with upside, few people will pick him</div><div><span class="tag t-v">Bargain tag</span>most points per $1,000</div><div><b>Runs with the pack</b> in a suggested lineup: a QB stacked with his own receivers</div></div>
+    <div class="seg posseg" id="posseg" role="group" aria-label="Position filter"></div>
     <div class="tools">
-      <label class="note" for="sort" style="align-self:center">Sort</label>
+      <div class="seg" id="teamseg" role="group" aria-label="Team filter"></div>
+      <span class="sortl"><label class="note" for="sort">Sort</label>
       <select id="sort">
         <option value="value">Value (pts per $1k)</option>
         <option value="ceil">Ceiling</option>
         <option value="proj">Projection</option>
         <option value="sal">Salary</option>
-      </select>
-      <div class="seg" id="teamseg" role="group" aria-label="Team filter"></div>
-      <select id="pos" aria-label="Position filter">
-        <option value="">All positions</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>K</option><option>DST</option>
-      </select>
+      </select></span>
+      <div class="seg" id="viewseg" role="group" aria-label="List view">
+        <button type="button" data-view="compact" aria-pressed="false">Compact</button><button type="button" data-view="full" aria-pressed="true">Detailed</button>
+      </div>
     </div>
+    <details class="filt">
+      <summary>More filters <span class="note" id="fcount"></span></summary>
+      <div class="frow" role="group" aria-label="Show only these tags">
+        <label><input type="checkbox" data-ftag="c"> <span class="tag t-c">Trophy buck</span></label>
+        <label><input type="checkbox" data-ftag="w"> <span class="tag t-w">Lone wolf</span></label>
+        <label><input type="checkbox" data-ftag="v"> <span class="tag t-v">Bargain tag</span></label>
+      </div>
+      <div class="frow">
+        <label for="fmax">Max salary</label>
+        <select id="fmax"><option value="">Any</option><option value="10000">$10,000</option><option value="8000">$8,000</option><option value="6000">$6,000</option><option value="4000">$4,000</option></select>
+        <label><input type="checkbox" id="fout" checked> Hide players who are out</label>
+      </div>
+      <button type="button" id="freset" class="howto">Clear filters</button>
+    </details>
+    <p class="note" id="lcount" aria-live="polite" style="margin:4px 0 8px"></p>
     <ul class="plist" id="plist"></ul>
 
     <details class="card load">
@@ -340,18 +367,43 @@ function teamSeg(){
 function salHtml(p, mult = 1){ return money(p.sal * mult) + (p.est ? ' <span class="est">est.</span>' : p.set ? ' <span class="mine">yours</span>' : ''); }
 const tagHtml = p => (p.wolf && !p.out ? '<span class="tag t-w">Lone wolf</span>' : '') + (p.tag === 'c' ? '<span class="tag t-c">Trophy buck</span>' : p.tag === 'v' ? '<span class="tag t-v">Bargain tag</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '');
 
+const VIEW = Object.assign({view: 'full', pos: '', tags: [], max: '', hideOut: true}, store.get('sd-view') || {});
+function viewUI(){
+  $('#posseg').innerHTML = [['', 'All'], ['QB'], ['RB'], ['WR'], ['TE'], ['K'], ['DST']].map(([v, l]) => `<button type="button" data-pos="${v}" aria-pressed="${VIEW.pos === v}">${l || v}</button>`).join('');
+  for (const b of document.querySelectorAll('#viewseg button')) b.setAttribute('aria-pressed', b.dataset.view === VIEW.view);
+  for (const c of document.querySelectorAll('[data-ftag]')) c.checked = VIEW.tags.includes(c.dataset.ftag);
+  $('#fmax').value = VIEW.max; $('#fout').checked = VIEW.hideOut;
+  const n = VIEW.tags.length + (VIEW.max ? 1 : 0) + (VIEW.hideOut ? 0 : 1);
+  $('#fcount').textContent = n ? `(${n} on)` : '';
+  $('#plist').classList.toggle('compact', VIEW.view === 'compact');
+}
+function setView(patch){ Object.assign(VIEW, patch); store.set('sd-view', VIEW); viewUI(); renderList(); }
 function renderList(){
-  const key = $('#sort').value, pos = $('#pos').value;
-  const rows = P.filter(p => (!team || p.t === team) && (!pos || p.pos === pos)).sort((a, b) => b[key] - a[key] || b.proj - a.proj);
+  const key = $('#sort').value, pos = VIEW.pos;
+  const tagOk = p => !VIEW.tags.length || VIEW.tags.some(t => t === 'w' ? p.wolf : p.tag === t);
+  const rows = P.filter(p => (!team || p.t === team) && (!pos || p.pos === pos) && tagOk(p) && (!VIEW.max || p.sal <= +VIEW.max) && !(VIEW.hideOut && p.out && !lineup.f.includes(p.id) && lineup.c !== p.id)).sort((a, b) => b[key] - a[key] || b.proj - a.proj);
+  $('#lcount').textContent = `Showing ${rows.length} of ${P.length} players`;
+  const compact = VIEW.view === 'compact';
   $('#plist').innerHTML = rows.map((p, i) => {
     const isC = lineup.c === p.id, isF = lineup.f.includes(p.id);
+    const btns = `<div class="bt">
+        <button type="button" data-a="c" data-id="${p.id}" class="${isC ? 'on' : ''}" aria-label="Make ${esc(p.n)} captain" aria-pressed="${isC}">C</button>
+        <button type="button" data-a="f" data-id="${p.id}" class="${isF ? 'on' : ''}" aria-label="Add ${esc(p.n)} as flex" aria-pressed="${isF}">+</button>
+      </div>`;
+    if (compact){
+      const sk = $('#sort').value, third = sk === 'ceil' ? `<b>${f1(p.ceil)}</b> ceil` : sk === 'value' ? `<b>${p.value.toFixed(2)}</b> val` : `<b>${f1(p.proj)}</b> proj`;
+      return `<li class="p pc${p.out ? ' out' : ''}"><div class="rk">${i + 1}</div><div>
+        <div class="nm">${esc(p.n)} ${tagHtml(p)}</div>
+        <div class="cl">${esc(p.t)} ${esc(p.pos)}${p.out ? ' · <span class="inj">Out</span>' : ''} · <button type="button" class="salb" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}, now ${money(p.sal)}">${money(p.sal)}${p.est ? '*' : ''}</button> · ${sk === 'proj' || sk === 'sal' ? `<b>${f1(p.proj)}</b> proj` : third}</div>
+      </div>${btns}</li>`;
+    }
     const extra = p.pos === 'QB' ? `${f1(p.pa)} att, ${f1(p.py)} yds` : p.pos === 'RB' ? `${f1(p.car)} car, ${f1(p.tgt)} tgt, ${p.rz ?? 0} RZ` : (p.pos === 'WR' || p.pos === 'TE') ? `${f1(p.tgt)} tgt, ${pct(p.ts)} share, ${p.rz ?? 0} RZ` : '';
     return `<li class="p${p.out ? ' out' : ''}">
       <div class="rk">${i + 1}</div>
       <div>
         <div class="nm">${esc(p.n)} ${tagHtml(p)}</div>
-        <div class="meta">${esc(p.t)} ${esc(p.pos)}${p.inj ? ` · <span class="inj">${esc(p.inj)}</span>` : ''}${p.snap != null && p.snap !== '' && p.pos !== 'K' ? ` · ${pct(p.snap)} snaps` : ''}${extra ? ' · ' + esc(extra) : ''}</div>
-        <div class="stats"><button type="button" class="salb" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}, now ${money(p.sal)}">${salHtml(p)} ✎</button><span>Proj <b>${f1(p.proj)}</b></span><span>Ceiling <b>${f1(p.ceil)}</b></span><span>Value <b>${p.value.toFixed(2)}</b></span></div>
+        <div class="meta">${esc(p.t)} ${esc(p.pos)}${p.inj ? ` · <span class="inj">${esc(p.inj)}</span>` : ''}<span class="x">${p.snap != null && p.snap !== '' && p.pos !== 'K' ? ` · ${pct(p.snap)} snaps` : ''}${extra ? ' · ' + esc(extra) : ''}</span></div>
+        <div class="stats"><button type="button" class="salb" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}, now ${money(p.sal)}">${salHtml(p)} ✎</button><span>Proj <b>${f1(p.proj)}</b></span><span class="cc">Ceiling <b>${f1(p.ceil)}</b></span><span class="vv">Value <b>${p.value.toFixed(2)}</b></span></div>
         <p class="rs">${esc(p.why)}</p>
         ${p.out && !p.mine ? '' : `<button type="button" class="mk" data-mo="${p.id}" aria-pressed="${p.mine}">${p.mine ? 'Undo: he\'s playing' : 'Mark out (late scratch)'}</button>`}
       </div>
@@ -584,6 +636,9 @@ document.addEventListener('click', e => {
   else if (b.dataset.sw) swapTo(+b.dataset.sw);
   else if (b.dataset.use){ const L = SUG[+b.dataset.use].L; push(); lineup = {c: L.c.id, f: L.fl.map(p => p.id)}; save(); renderLineup(); renderList(); flash('Lineup loaded into the builder.'); }
   else if (b.dataset.t != null){ team = b.dataset.t; teamSeg(); renderList(); }
+  else if (b.dataset.pos != null) setView({pos: b.dataset.pos});
+  else if (b.dataset.view) setView({view: b.dataset.view});
+  else if (b.id === 'freset') setView({pos: '', tags: [], max: '', hideOut: true});
   else if (b.id === 'bswap'){ swapOpen = !swapOpen; renderLineup(); }
   else if (b.id === 'bclear'){ push(); lineup = {c: null, f: []}; save(); renderLineup(); renderList(); }
   else if (b.id === 'bundo'){ if (hist.length){ lineup = JSON.parse(hist.pop()); save(); renderLineup(); renderList(); } else flash('Nothing to undo.'); }
@@ -596,7 +651,13 @@ document.addEventListener('click', e => {
   }
 });
 $('#sort').addEventListener('change', renderList);
-$('#pos').addEventListener('change', renderList);
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.ftag) setView({tags: [...document.querySelectorAll('[data-ftag]:checked')].map(c => c.dataset.ftag)});
+  else if (t.id === 'fmax') setView({max: t.value});
+  else if (t.id === 'fout') setView({hideOut: t.checked});
+});
+viewUI();
 $('#fcsv').addEventListener('change', onLoad);
 $('#fdk').addEventListener('change', onLoad);
 
