@@ -21,3 +21,10 @@ Mid-game snapshot (late 2nd quarter, 9:28 PM ET, PIT 6 @ JAX 10), from Steph's D
 - Steph's entry: 21.22 pts, 47,669th of 59,453 (Lawrence CPT only 0.90 so far).
 - Tournament leader (53.05 pts): CPT J.K. Dobbins (JAX RB), Jaylen Warren, DK Metcalf, Jakobi Meyers, Jaguars DST, Chris Boswell. A run-and-defense build, in line with the rain.
 - Model gap: Dobbins ($4,600) was only in the DK price file, not the depth-chart pool, so the model gave him no projection at all.
+
+Halftime snapshot (PIT 6 @ JAX 17), from Steph's DK screens:
+- Steph's entry: 40.32 pts, 15,698th, in the money ($1.50).
+- 1st Beta86 (62.50): CPT Jaguars DST; Tuten, Warren, Meyers, Freiermuth, Dobbins.
+- 2nd jocamac (60.25): CPT Tuten; Warren, Jaguars DST, Meyers, Boswell, Dobbins.
+- Real % drafted for Steph's players (DK, halftime screen): Lawrence 80.95, Meyers 60.77, Tuten 44.22, Rudolph 34.27, Freiermuth 22.82, Hurleman 6.11. Saved in ownership.csv; still need the rest (Dobbins, Warren, DST, Boswell...).
+- Grade against the FINAL standings and the final winner's lineup, not these.

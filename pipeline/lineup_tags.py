@@ -6,7 +6,7 @@ how many picks were "chalk" (obvious) vs contrarian.
 Real ownership is not available for free, so chalk uses a stand-in: a player counts as chalk if
 he is in the model's top 6 projected players for the game. If practice/<game>/ownership.csv
 exists (player,own_pct from the DraftKings contest results page), real ownership is used instead:
-chalk = 20%+ owned, contrarian = under 5%.
+chalk = 20%+ drafted, contrarian = under 10%. Players missing from it fall back to the stand-in.
 """
 import csv
 from pathlib import Path
@@ -62,15 +62,20 @@ def tag(cpt, flex, g):
     sal = [_num(i.get("dk_salary_flex")) for i in info]
     used = None if any(s is None for s in sal) else int(1.5 * sal[0] + sum(sal[1:]))
     pos = [i.get("pos", "?") for i in info]
-    if g["own"]:
-        own = [g["own"].get(n) for n in names]
-        chalk = sum(1 for o in own if o is not None and o >= 20)
-        contra = sum(1 for o in own if o is not None and o < 5)
-        basis = "real ownership"
-    else:
-        chalk = sum(1 for n in names if n in g["top6"])
-        contra = len(names) - chalk
-        basis = "model top 6 (stand-in)"
+    # real ownership where we have it (chalk 20%+, contrarian under 10%), model top 6 stand-in otherwise
+    chalk = contra = real = 0
+    for n in names:
+        o = g["own"].get(n)
+        if o is not None:
+            real += 1
+            chalk += o >= 20
+            contra += o < 10
+        elif n in g["top6"]:
+            chalk += 1
+        else:
+            contra += 1
+    basis = ("real ownership" if real == len(names) else
+             f"real ownership for {real} of 6, model top 6 for the rest" if real else "model top 6 (stand-in)")
     split = None
     if fav:
         nf = sum(1 for t in teams if t == fav)
