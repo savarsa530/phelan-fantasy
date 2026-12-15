@@ -688,19 +688,18 @@ function suggest(){
   const skipped = posted ? P.filter(p => p.est && !p.out && p.proj >= 1) : [];
   const pool = P.filter(p => !p.out && p.proj >= 1 && !(posted && p.est)).sort((a, b) => b.ceil - a.ceil).slice(0, 24);
   const out = [];
-  const best = optimize(pool, pool);
-  if (best) out.push({title: 'Best tournament lineup', L: best});
-  const used = new Set(out.map(o => o.L.c.id));
-  const alt = optimize(pool, pool.filter(p => !used.has(p.id)));
-  if (alt){ out.push({title: 'Alternate: different captain', L: alt}); used.add(alt.c.id); }
-  const dog = G.homeImp >= G.awayImp ? G.away : G.home;
-  if (!out.some(o => o.L.c.t === dog)){
-    const dl = optimize(pool, pool.filter(p => p.t === dog && !used.has(p.id) && p.pos !== 'K' && p.pos !== 'DST'));
-    if (dl) out.push({title: `Lone wolf: ${dog} captain, the contrarian pick`, L: dl});
-  } else {
-    const st = optimize(pool, pool.filter(p => !used.has(p.id)), 'proj');
-    if (st) out.push({title: 'Alternate: steadier, highest projection', L: st});
-  }
+  // Winners so far took their Captain from the favored team (5 of 5 logged games, a small sample),
+  // so lineups 1 and 2 do too. One underdog-Captain lineup stays as the contrarian hedge.
+  const even = G.homeImp === G.awayImp, fav = G.homeImp > G.awayImp ? G.home : G.away, dog = fav === G.home ? G.away : G.home;
+  const capOK = p => p.pos !== 'K' && p.pos !== 'DST';
+  const favCaps = used => pool.filter(p => (even || p.t === fav) && capOK(p) && !used.has(p.id));
+  const used = new Set();
+  const best = optimize(pool, favCaps(used)) || optimize(pool, pool);
+  if (best){ out.push({title: even ? 'Best tournament lineup' : `Best tournament lineup: ${fav} captain (favored)`, L: best}); used.add(best.c.id); }
+  const alt = optimize(pool, favCaps(used));
+  if (alt){ out.push({title: even ? 'Alternate: different captain' : `Alternate: a different ${fav} captain`, L: alt}); used.add(alt.c.id); }
+  const dl = optimize(pool, pool.filter(p => p.t === dog && !used.has(p.id) && capOK(p)));
+  if (dl) out.push({title: `Lone wolf: ${dog} captain, the contrarian pick`, L: dl});
   SUG = out;
   $('#sugg').innerHTML = out.map((o, i) => {
     const d = describe(o.L);
