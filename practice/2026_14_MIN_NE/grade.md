@@ -27,3 +27,5 @@ Salaries: **no DK salaries saved, so cap is ignored** (points-only comparison)
 |---|---|---|---|---|
 | Hindsight best | Justin Jefferson | NE DST, Andy Borregales, MIN DST, Jordan Mason, Jordan Addison | 78.95 | 100% |
 | Top-projection lineup | Justin Jefferson | Kirk Cousins, Aaron Jones Sr., T.J. Hockenson, Rhamondre Stevenson, Will Reichard | 63.49 | 80% |
+| Nicole (Phelan) | Kirk Cousins | Rhamondre Stevenson, Tommy DeVito, Jordan Addison, Romeo Doubs, Eli Raridon | 43.03 | 55% |
+| Leader (from Nicole's compare screen) | Justin Jefferson | T.J. Hockenson, Andy Borregales, Jordan Addison, MIN DST, NE DST | 77.75 | 98% |
