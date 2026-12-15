@@ -93,6 +93,8 @@ def winners(gdir):
     out = []
     for r in _rows(gdir / "lineups.csv"):
         lab = r["label"].lower()
+        if lab.startswith("winners' pattern"):  # our own test lineup, not a real winner
+            continue
         if "winner" in lab or "leader" in lab:
             out.append(r)
     return out

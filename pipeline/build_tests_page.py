@@ -146,6 +146,8 @@ def scoreboard(gid, grade, lus, graded):
 def is_ref(label):
     """Other players' lineups we log for comparison, not ours."""
     lab = label.lower()
+    if lab.startswith("winners' pattern"):  # our own test lineup built from winners' rules
+        return False
     return any(w in lab for w in ("winner", "leader", "place"))
 
 

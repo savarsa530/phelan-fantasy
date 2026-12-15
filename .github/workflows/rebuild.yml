@@ -49,12 +49,16 @@ jobs:
           # One game failing (say, nflverse hasn't posted it yet) must not stop the others.
           grep -v '^[[:space:]]*#' games.txt | sed 's/#.*//' | tr -d ' \t\r' | grep . | while read -r GAME; do
             echo "::group::$GAME"
+            # Grade finished games the morning after (does nothing until stats are posted).
+            python grade_game.py --auto "$GAME" || true
             # Once a game kicks off its page is frozen, so the picks stay what they were at lock.
             if python build_hub.py --started "$GAME"; then echo "$GAME has kicked off; leaving it as is"; echo "::endgroup::"; continue; fi
             # Free DK salaries from FullTime Fantasy once DK posts the Showdown. Never fails the build.
             python fetch_salaries.py --game "$GAME" || true
             if python build_slate.py --game "$GAME" && python build_page.py --game "$GAME"; then
               echo "built $GAME"
+              # Within 90 minutes of kickoff: lock the projections and the Winners' pattern lineup.
+              python grade_game.py --auto "$GAME" || true
             else
               echo "::warning::Could not build $GAME; its page keeps the last good version."
             fi
@@ -65,8 +69,8 @@ jobs:
 
       - name: Commit if the page changed
         run: |
-          git add index.html games tests.html pipeline/output
-          if git diff --cached --quiet -- games tests.html index.html; then
+          git add index.html games tests.html pipeline/output practice
+          if git diff --cached --quiet -- games tests.html index.html practice; then
             echo "Page unchanged; nothing to publish."
             exit 0
           fi
