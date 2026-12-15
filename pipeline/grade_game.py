@@ -93,6 +93,10 @@ def best_lineup(df, pts_col, use_salary):
 def grade(game_id, proj, max_age, note=""):
     act, final, line, total_pts, total_line = actual_points(game_id, max_age)
     df = proj.merge(act[["gsis_id", "actual"]], on="gsis_id", how="left")
+    # players added from the DK export have no gsis id: fall back to name + team
+    by_name = dict(zip(act.player.map(bs.norm_name) + "|" + act.team, act.actual))
+    miss = df.actual.isna()
+    df.loc[miss, "actual"] = (df.player[miss].map(bs.norm_name) + "|" + df.team[miss]).map(by_name)
     # players who did not record a stat line scored 0 (inactive or no touches)
     df["actual"] = df.actual.fillna(0)
     graded = df[(df.proj_used > 0) | (df.actual > 0)].copy()
