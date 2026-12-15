@@ -72,7 +72,7 @@ def lineup_block(lu, graded):
     """One lineup: label, total, and its six players."""
     rows = []
     for p in lu["players"]:
-        role = '<span class="cp">ALPHA</span>' if p["cpt"] else ""
+        role = '<span class="cp">CPT</span>' if p["cpt"] else ""
         mult = 1.5 if p["cpt"] else 1
         pts = f'{p["actual"] * mult:.1f}' if graded else f'{p["proj"] * mult:.1f}'
         rows.append(f'<li><span class="nm">{role}{e(p["name"])}</span><span class="pt">{pts}</span></li>')
@@ -217,9 +217,11 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Test runs</title>
 <meta name="theme-color" content="#050505">
+<script>try{var t=localStorage.getItem("sd-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&family=Share+Tech+Mono&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root{color-scheme:light dark;
 --bg:light-dark(#e9ebe5,#0a1120);--card:light-dark(#fbfbf8,#111b2c);--ink:light-dark(#101c2e,#e8ecf2);--mute:light-dark(#545e52,#a4aebe);
 --line:light-dark(#cfd4ca,#26344a);--navy:#0b2141;--navy2:#071731;--turf:light-dark(#0b2141,#3a63a8);--field:#2f6b36;--chalk:#ffffff;--acc:#c8102e;--cpt:#c8102e;--silver:#b0b7bc;--good:light-dark(#17723f,#7fdc9f)}

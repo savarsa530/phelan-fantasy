@@ -37,7 +37,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 @media(min-width:980px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .board{background:var(--field) repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.12) 46px 48px);border:3px solid #fff;outline:3px solid var(--acc);outline-offset:3px;border-radius:16px;padding:14px;margin-top:18px}
 .board h2{color:var(--chalk);font-size:24px;margin-bottom:10px}
-.slot{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--chalk);color:#0f1d16;border-radius:10px;padding:6px 8px;margin-bottom:6px;min-height:52px}
+.slot{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--chalk);color:#0f1d16;border-radius:10px;padding:6px 8px;margin-bottom:6px;min-height:52px}
 .slot.c{background:var(--cpt);color:#fff}
 .slot.c button{color:#fff;border-color:rgba(255,255,255,.6)}
 .slot .lab{font:800 15px "Stardos Stencil",Georgia,serif;text-align:center}
@@ -171,6 +171,22 @@ dialog.help:before{margin:0 -20px 12px}
 .sugg .acts button{background-color:var(--card);color:var(--ink);border-color:var(--line)}
 .key{display:grid;gap:4px;margin:6px 0 2px;font-size:15px}.key .tag{margin:0 6px 0 0}
 
+
+/* ---- lineup heading, play-diagram meter, theme toggle ---- */
+.lbhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:8px;margin-bottom:12px}
+.board .lbhead h2{font-size:clamp(34px,9vw,44px);line-height:1;margin:0;letter-spacing:.01em}
+.lbhead span{font:600 14px 'Public Sans',sans-serif;color:#fff;opacity:.9;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.slot .lab{font-size:12.5px;letter-spacing:.02em}
+.board .meter{position:relative;height:34px;margin:14px 0 2px;border-radius:0;overflow:visible;box-shadow:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='34'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M9 10l8 8M17 10l-8 8'/%3E%3Ccircle cx='45' cy='14' r='5'/%3E%3C/g%3E%3Cpath d='M0 28h64' stroke='%23ffffff' stroke-opacity='.45' stroke-width='2' stroke-dasharray='5 5'/%3E%3C/svg%3E") left center/64px 34px repeat-x}
+.board .meter i{position:absolute;left:0;max-width:calc(100% - 11px);bottom:4px;height:4px;background:#fff;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.board .meter i:after{content:"";position:absolute;right:-9px;top:-6px;border:8px solid transparent;border-left:11px solid #fff;border-right:0}
+.board .meter.over i,.board .meter.over i:after{background:var(--acc);box-shadow:none}
+.board .meter.over i:after{background:none;border-left-color:var(--acc)}
+.mlab{display:flex;justify-content:space-between;font:600 12px 'Public Sans',sans-serif;color:#fff;opacity:.85;margin-bottom:10px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.themeseg{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:8px;overflow:hidden}
+.upd .themeseg button{border:0;border-radius:0;min-height:36px;padding:0 10px;font-size:14px;background:transparent}
+.upd .themeseg button[aria-pressed=true]{background:#fff;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -180,13 +196,13 @@ dialog.help:before{margin:0 -20px 12px}
     <h1 id="title">Showdown picks</h1>
     <div class="sub" id="sub"></div>
     <div class="chips" id="chips"></div>
-    <div class="upd"><span id="updt" aria-live="polite"></span><button type="button" id="brefresh">Refresh data</button> <a class="testlink" href="tests.html">Test runs &rarr;</a></div>
+    <div class="upd"><span id="updt" aria-live="polite"></span><button type="button" id="brefresh">Refresh data</button> <span class="seg themeseg" id="themeseg" role="group" aria-label="Light or dark"><button type="button" data-th="">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></span> <a class="testlink" href="tests.html">Test runs &rarr;</a></div>
     <div class="estbar" id="estbar" hidden></div>
     <div class="grid">
       <section class="board" aria-labelledby="lbh">
-        <h2 id="lbh">Your lineup</h2>
+        <div class="lbhead"><h2 id="lbh">Your lineup</h2><span>1 captain + 5 flex &middot; $50,000 cap</span></div>
         <div id="slots"></div>
-        <div class="meter" id="meter"><i></i></div>
+        <div class="meter" id="meter" role="img" aria-label="Salary used"><i></i></div><div class="mlab"><span>$0</span><span>Salary cap $50,000</span></div>
         <div class="tot" id="tot"></div>
         <div id="warns"></div>
         <div class="acts">
@@ -209,7 +225,7 @@ dialog.help:before{margin:0 -20px 12px}
 <main class="band">
   <div class="wrap">
     <h2>Ranked picks</h2>
-    <p class="note" style="margin:4px 0 0">Tap <b>C</b> to make a player your alpha (captain) or <b>+</b> to add him as a flex.</p>
+    <p class="note" style="margin:4px 0 0">Tap <b>C</b> to make a player your captain or <b>+</b> to add him as a flex.</p>
     <div class="key note"><div><span class="tag t-c">Trophy buck</span>biggest ceiling, captain material</div><div><span class="tag t-w">Lone wolf</span>underdog with upside, few people will pick him</div><div><span class="tag t-v">Bargain tag</span>most points per $1,000</div><div><b>Runs with the pack</b> in a suggested lineup: a QB stacked with his own receivers</div></div>
     <div class="seg posseg" id="posseg" role="group" aria-label="Position filter"></div>
     <div class="tools">
@@ -451,11 +467,11 @@ function flash(t){ const m = $('#copymsg'); m.textContent = t; clearTimeout(flas
 function renderLineup(){
   const c = byId[lineup.c], f = lineup.f.map(id => byId[id]);
   const slot = (p, isC, i) => p ? `<div class="slot${isC ? ' c' : ''}">
-      <div class="lab">${isC ? 'ALPHA<small>CPT</small>' : 'FLEX'}</div>
+      <div class="lab">${isC ? 'CAPTAIN<small>1.5x pts</small>' : 'FLEX'}</div>
       <div class="nm">${esc(p.n)}<small>${esc(p.t)} ${esc(p.pos)}${p.out ? ' · Out' : ''}</small></div>
       <button type="button" class="num" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}">${money(p.sal * (isC ? MULT : 1))}${p.est ? '*' : ''}<small>${f1(p.proj * (isC ? MULT : 1))} pts</small></button>
       <button type="button" data-rm="${p.id}" aria-label="Remove ${esc(p.n)}">✕</button></div>`
-    : `<div class="slot${isC ? ' c' : ''}"><div class="lab">${isC ? 'ALPHA<small>CPT</small>' : 'FLEX'}</div><div class="empty">${isC ? 'Tap C on a player' : 'Tap + on a player'}</div><div></div><div></div></div>`;
+    : `<div class="slot${isC ? ' c' : ''}"><div class="lab">${isC ? 'CAPTAIN<small>1.5x pts</small>' : 'FLEX'}</div><div class="empty">${isC ? 'Tap C on a player' : 'Tap + on a player'}</div><div></div><div></div></div>`;
   $('#slots').innerHTML = slot(c, true) + [0, 1, 2, 3, 4].map(i => slot(f[i], false, i)).join('');
   const s = stats(c, f), left = CAP - s.sal;
   const m = $('#meter'); m.classList.toggle('over', left < 0); m.firstElementChild.style.width = Math.min(100, s.sal / CAP * 100) + '%';
@@ -542,7 +558,7 @@ function suggest(){
   const dog = G.homeImp >= G.awayImp ? G.away : G.home;
   if (!out.some(o => o.L.c.t === dog)){
     const dl = optimize(pool, pool.filter(p => p.t === dog && !used.has(p.id) && p.pos !== 'K' && p.pos !== 'DST'));
-    if (dl) out.push({title: `Lone wolf: ${dog} alpha, the contrarian pick`, L: dl});
+    if (dl) out.push({title: `Lone wolf: ${dog} captain, the contrarian pick`, L: dl});
   } else {
     const st = optimize(pool, pool.filter(p => !used.has(p.id)), 'proj');
     if (st) out.push({title: 'Alternate: steadier, highest projection', L: st});
@@ -551,7 +567,7 @@ function suggest(){
   $('#sugg').innerHTML = out.map((o, i) => {
     const d = describe(o.L);
     return `<div class="card"><h3>${esc(o.title)}</h3>
-      <ol>${[o.L.c, ...o.L.fl].map((p, j) => `<li><span>${j === 0 ? '<span class="cbadge">ALPHA</span>' : ''}<b>${esc(p.n)}</b> ${esc(p.t)} ${esc(p.pos)}</span><span>${money(p.sal * (j === 0 ? MULT : 1))}${p.est ? '*' : ''}</span></li>`).join('')}</ol>
+      <ol>${[o.L.c, ...o.L.fl].map((p, j) => `<li><span>${j === 0 ? '<span class="cbadge">CPT</span>' : ''}<b>${esc(p.n)}</b> ${esc(p.t)} ${esc(p.pos)}</span><span>${money(p.sal * (j === 0 ? MULT : 1))}${p.est ? '*' : ''}</span></li>`).join('')}</ol>
       <p class="why">${esc(d.text)}</p>
       <div class="nums"><span>${money(d.sal)} used</span><span>${money(CAP - d.sal)} left</span><span>Proj ${f1(d.proj)}</span><span>Ceiling ${f1(d.ceil)}</span></div>
       <div class="acts"><button type="button" data-use="${i}" style="color:var(--ink);border-color:var(--line)">Use this lineup</button></div></div>`;
@@ -714,6 +730,13 @@ async function refresh(manual){
 refresh(false);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(false); });
 }
+
+// theme toggle: Auto follows the phone, Light/Dark stick on this device
+function applyTheme(t){ if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  document.querySelectorAll('#themeseg [data-th]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === (t||'')))); }
+applyTheme(localStorage.getItem('sd-theme') || '');
+document.addEventListener('click', e => { const b = e.target.closest('#themeseg [data-th]'); if (!b) return;
+  const t = b.dataset.th; try { t ? localStorage.setItem('sd-theme', t) : localStorage.removeItem('sd-theme'); } catch(_){} applyTheme(t); });
 </script>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shn">
   <h3 id="shn"></h3>
