@@ -12,3 +12,7 @@ Grading check: do rain (passing down, rushing up, kicking down) and Tuten's retu
 
 Final entry: locked in DraftKings 7:14 PM ET, $1 entry, same contest as Nicole. Unchanged from the final model pick.
 Considered and rejected: a Tuten-captain rain tweak (dropped because of his injury) and swapping in the JAX DST.
+
+Nicole's entry (human judgment), screenshot at 6:47 PM ET, before kickoff: NFL Showdown $50K First Down [20 Entry Max], $1, 59,453 entries.
+CPT Trevor Lawrence $15,600; FLEX Jaguars DST $5,800, Chris Boswell $5,000, Jakobi Meyers $8,800, Brenton Strange $5,200, Jaylen Warren $9,600. $50,000 used, $0 left.
+After the game: add her score/place, the winning score and cash line to contest.csv.
