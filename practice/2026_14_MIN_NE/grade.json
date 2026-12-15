@@ -1,0 +1,260 @@
+{
+ "game_id": "2026_14_MIN_NE",
+ "final": "MIN 10 @ NE 9",
+ "line": "spread -4.5 (home), total 39.5",
+ "total_pts": 19,
+ "note": "Backtest: rebuilt after the fact with stats from before this week, but today's depth chart and injury table, so it is a little optimistic.",
+ "salaries": false,
+ "mae": 3.76,
+ "bias": -1.74,
+ "spearman": 0.615,
+ "naive_mae": 4.01,
+ "naive_spearman": 0.55,
+ "top6_overlap": 1,
+ "top_proj": "Justin Jefferson",
+ "top_proj_finish": 1,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Justin Jefferson",
+   "flex": [
+    "NE DST",
+    "Andy Borregales",
+    "MIN DST",
+    "Jordan Mason",
+    "Jordan Addison"
+   ],
+   "points": 78.95,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Justin Jefferson",
+     "cpt": true,
+     "proj": 22.01,
+     "actual": 15.3
+    },
+    {
+     "name": "NE DST",
+     "cpt": false,
+     "proj": 4.75,
+     "actual": 12.0
+    },
+    {
+     "name": "Andy Borregales",
+     "cpt": false,
+     "proj": 5.32,
+     "actual": 12.0
+    },
+    {
+     "name": "MIN DST",
+     "cpt": false,
+     "proj": 9.33,
+     "actual": 11.0
+    },
+    {
+     "name": "Jordan Mason",
+     "cpt": false,
+     "proj": 9.17,
+     "actual": 11.0
+    },
+    {
+     "name": "Jordan Addison",
+     "cpt": false,
+     "proj": 7.22,
+     "actual": 10.0
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Justin Jefferson",
+   "flex": [
+    "Kirk Cousins",
+    "Aaron Jones Sr.",
+    "T.J. Hockenson",
+    "Rhamondre Stevenson",
+    "Will Reichard"
+   ],
+   "points": 63.49,
+   "pct": 0.804,
+   "players": [
+    {
+     "name": "Justin Jefferson",
+     "cpt": true,
+     "proj": 22.01,
+     "actual": 15.3
+    },
+    {
+     "name": "Kirk Cousins",
+     "cpt": false,
+     "proj": 16.45,
+     "actual": 7.54
+    },
+    {
+     "name": "Aaron Jones Sr.",
+     "cpt": false,
+     "proj": 14.1,
+     "actual": 9.7
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 13.9,
+     "actual": 9.8
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "cpt": false,
+     "proj": 13.11,
+     "actual": 7.5
+    },
+    {
+     "name": "Will Reichard",
+     "cpt": false,
+     "proj": 10.24,
+     "actual": 6.0
+    }
+   ]
+  },
+  {
+   "label": "Nicole (Phelan)",
+   "cpt": "Kirk Cousins",
+   "flex": [
+    "Rhamondre Stevenson",
+    "Tommy DeVito",
+    "Jordan Addison",
+    "Romeo Doubs",
+    "Eli Raridon"
+   ],
+   "points": 43.03,
+   "pct": 0.545,
+   "players": [
+    {
+     "name": "Kirk Cousins",
+     "cpt": true,
+     "proj": 16.45,
+     "actual": 7.54
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "cpt": false,
+     "proj": 13.11,
+     "actual": 7.5
+    },
+    {
+     "name": "Tommy DeVito",
+     "cpt": false,
+     "proj": 8.03,
+     "actual": 4.82
+    },
+    {
+     "name": "Jordan Addison",
+     "cpt": false,
+     "proj": 7.22,
+     "actual": 10.0
+    },
+    {
+     "name": "Romeo Doubs",
+     "cpt": false,
+     "proj": 4.38,
+     "actual": 9.4
+    },
+    {
+     "name": "Eli Raridon",
+     "cpt": false,
+     "proj": 5.84,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Leader (from Nicole's compare screen)",
+   "cpt": "Justin Jefferson",
+   "flex": [
+    "T.J. Hockenson",
+    "Andy Borregales",
+    "Jordan Addison",
+    "MIN DST",
+    "NE DST"
+   ],
+   "points": 77.75,
+   "pct": 0.985,
+   "players": [
+    {
+     "name": "Justin Jefferson",
+     "cpt": true,
+     "proj": 22.01,
+     "actual": 15.3
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 13.9,
+     "actual": 9.8
+    },
+    {
+     "name": "Andy Borregales",
+     "cpt": false,
+     "proj": 5.32,
+     "actual": 12.0
+    },
+    {
+     "name": "Jordan Addison",
+     "cpt": false,
+     "proj": 7.22,
+     "actual": 10.0
+    },
+    {
+     "name": "MIN DST",
+     "cpt": false,
+     "proj": 9.33,
+     "actual": 11.0
+    },
+    {
+     "name": "NE DST",
+     "cpt": false,
+     "proj": 4.75,
+     "actual": 12.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Kirk Cousins",
+   "team": "MIN",
+   "pos": "QB",
+   "proj": 16.45,
+   "actual": 7.54
+  },
+  {
+   "player": "NE DST",
+   "team": "NE",
+   "pos": "DST",
+   "proj": 4.75,
+   "actual": 12.0
+  },
+  {
+   "player": "Kyler Murray",
+   "team": "MIN",
+   "pos": "QB",
+   "proj": 6.91,
+   "actual": 0.0
+  },
+  {
+   "player": "Justin Jefferson",
+   "team": "MIN",
+   "pos": "WR",
+   "proj": 22.01,
+   "actual": 15.3
+  },
+  {
+   "player": "Andy Borregales",
+   "team": "NE",
+   "pos": "K",
+   "proj": 5.32,
+   "actual": 12.0
+  }
+ ],
+ "contest": {}
+}
