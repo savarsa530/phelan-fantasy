@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 import build_slate as bs
+import winners_pattern as wp
 
 HERE = Path(__file__).resolve().parent
 PRACTICE = HERE.parent / "practice"
@@ -201,13 +202,61 @@ def grade(game_id, proj, max_age, note=""):
     print(report)
 
 
+def lock_pattern_lineup(game_id, df):
+    """Write the Winners' pattern lineup into lineups.csv at freeze time, as its own graded entry."""
+    pat = wp.derive(exclude_game=game_id)
+    if not pat["rules"]:
+        print(f"No winners' pattern yet ({pat['n']} winning lineups logged); nothing to lock.")
+        return
+    L = wp.build_lineup(wp.players_from_csv(df), pat, wp.favorite(df))
+    if not L:
+        print("Winners' pattern: no lineup fits the rules under the cap (needs DK salaries).")
+        return
+    lf = PRACTICE / game_id / "lineups.csv"
+    old = pd.read_csv(lf) if lf.exists() else pd.DataFrame(columns=["label", "cpt"] + [f"flex{i}" for i in range(1, 6)])
+    old = old[~old.label.astype(str).str.startswith(wp.LABEL)]
+    row = {"label": f"{wp.LABEL} (rules from {pat['n']} winners: " + "; ".join(r["text"] for r in pat["rules"]) + ")",
+           "cpt": L[0]["n"], **{f"flex{i + 1}": p["n"] for i, p in enumerate(L[1])}}
+    pd.concat([old, pd.DataFrame([row])], ignore_index=True).to_csv(lf, index=False)
+    print(f"Locked {row['label']}: CPT {row['cpt']}")
+
+
+def auto(game_id, max_age):
+    """Lock picks shortly before kickoff and grade the next day, so every game is tracked."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    src = bs.OUT / f"{game_id}_players.csv"
+    if not src.exists():
+        return
+    df = pd.read_csv(src)
+    kick = datetime.fromisoformat(str(df.kickoff_et.iloc[0])).replace(tzinfo=ZoneInfo("America/New_York"))
+    now = datetime.now(ZoneInfo("America/New_York"))
+    gdir = PRACTICE / game_id
+    frozen = (gdir / "projections_frozen.csv").exists()
+    if not frozen and timedelta(0) < kick - now <= timedelta(minutes=90):
+        gdir.mkdir(parents=True, exist_ok=True)
+        (gdir / "projections_frozen.csv").write_bytes(src.read_bytes())
+        print(f"auto: froze {game_id} ({int((kick - now).total_seconds() // 60)} min before kickoff)")
+        lock_pattern_lineup(game_id, df)
+    elif frozen and not (gdir / "grade.json").exists() and now - kick >= timedelta(hours=10):
+        try:
+            grade(game_id, pd.read_csv(gdir / "projections_frozen.csv"), max_age)
+            print(f"auto: graded {game_id}")
+        except SystemExit as e:
+            print(f"auto: {game_id} not gradable yet ({e})")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--freeze", metavar="GAME_ID", help="copy current projections into practice/ before kickoff")
     ap.add_argument("--grade", metavar="GAME_ID", help="grade a frozen game after it finishes")
     ap.add_argument("--backtest", metavar="GAME_ID", help="rebuild and grade a finished game")
     ap.add_argument("--max-age-hours", type=float, default=6)
+    ap.add_argument("--auto", metavar="GAME_ID", help="hourly job: freeze within 90 min of kickoff, "
+                    "grade once the game is 10+ hours old; does nothing otherwise")
     a = ap.parse_args()
+    if a.auto:
+        return auto(a.auto, a.max_age_hours)
     if a.freeze:
         src = bs.OUT / f"{a.freeze}_players.csv"
         if not src.exists():
@@ -216,6 +265,7 @@ def main():
         dst.mkdir(parents=True, exist_ok=True)
         (dst / "projections_frozen.csv").write_bytes(src.read_bytes())
         print(f"Frozen {src.name} -> {dst / 'projections_frozen.csv'}")
+        lock_pattern_lineup(a.freeze, pd.read_csv(src))
     elif a.grade:
         f = PRACTICE / a.grade / "projections_frozen.csv"
         if not f.exists():

@@ -62,3 +62,17 @@ DraftKings "% drafted" numbers as `practice/<game>/ownership.csv` (`player,own_p
 instead (obvious = 20%+ drafted, off-the-radar = under 10%; players not in the file use the stand-in).
 
 Treat the summary as hints until there are a good number of games behind it.
+
+## Winners' pattern lineup (a test running next to the model)
+
+`pipeline/winners_pattern.py` reads every logged winner (label contains "winner" or "leader") and turns
+what most of them share into rules: Captain position, Captain from the favored team, kicker, defense. A
+rule switches on when at least 60% of winners share it, and only once 3 or more winners are logged. Inside
+the rules it takes the highest projection under the cap. The rules are re-derived on every rebuild, so
+logging more winners (aim for the top 5 of each contest) updates them with no code change.
+
+- Every game page shows it as "Test lineup: winners' pattern", apart from the model's suggested lineups.
+- The hourly rebuild freezes each game about an hour before kickoff (`grade_game.py --auto`) and writes
+  this lineup into `lineups.csv` as its own entry, then grades the game once stats post the next day.
+  Its points sit next to "Top-projection lineup" in `grade.md` and on the Test runs page.
+- The game being graded never feeds its own rules (`derive(exclude_game=...)`).

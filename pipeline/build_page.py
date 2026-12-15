@@ -15,6 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
 
+import winners_pattern as wp
+
 HERE = Path(__file__).resolve().parent
 GAMES = HERE.parent / "games"
 TEAMS = {"ARI":"Cardinals","ATL":"Falcons","BAL":"Ravens","BUF":"Bills","CAR":"Panthers","CHI":"Bears","CIN":"Bengals",
@@ -47,7 +49,7 @@ def main():
                           awayName=TEAMS.get(away.team, away.team), when=when, kickoff=ts.tz_localize("America/New_York").isoformat(), spread=v(home.spread), total=v(home.total),
                           homeImp=v(home.team_implied_total), awayImp=v(home.opp_implied_total),
                           asof=f"Data through week {int(home.data_through_week)}, depth chart as of {str(home.depth_chart_as_of)[:10]}."),
-                players=players, reasons=reasons)
+                players=players, reasons=reasons, pattern=wp.derive())
     # "built" is when the data last actually changed, so reruns with nothing new don't republish.
     GAMES.mkdir(exist_ok=True)
     dpath = GAMES / f"{a.game}.json"
