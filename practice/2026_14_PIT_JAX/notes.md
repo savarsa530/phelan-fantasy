@@ -16,3 +16,7 @@ Considered and rejected: a Tuten-captain rain tweak (dropped because of his inju
 Nicole's entry (human judgment), screenshot at 6:47 PM ET, before kickoff: NFL Showdown $50K First Down [20 Entry Max], $1, 59,453 entries.
 CPT Trevor Lawrence $15,600; FLEX Jaguars DST $5,800, Chris Boswell $5,000, Jakobi Meyers $8,800, Brenton Strange $5,200, Jaylen Warren $9,600. $50,000 used, $0 left.
 After the game: add her score/place, the winning score and cash line to contest.csv.
+
+Mid-game snapshot (late 2nd quarter, 9:28 PM ET, PIT 6 @ JAX 10), from Steph's DK screen:
+- Steph's entry: 21.22 pts, 47,669th of 59,453 (Lawrence CPT only 0.90 so far).
+- Tournament leader (53.05 pts): CPT J.K. Dobbins (JAX RB), Jaylen Warren, DK Metcalf, Jakobi Meyers, Jaguars DST, Chris Boswell. A run-and-defense build, in line with the rain.
