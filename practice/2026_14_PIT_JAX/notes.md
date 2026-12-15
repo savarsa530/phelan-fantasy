@@ -33,3 +33,7 @@ Halftime snapshot (PIT 6 @ JAX 17), from Steph's DK screens:
 - Steph's entry: 48.90 pts, ~13,520th, in the money ($1.50).
 - Tied 1st at 70.14 (Alial19393313 and BigPlayTae, identical lineups): CPT Jakobi Meyers; Tuten, Rudolph, DK Metcalf, Freiermuth, Boswell.
 - That lineup shares 4 players with Steph's (Meyers, Tuten, Rudolph, Freiermuth). The differences: Meyers instead of Lawrence as captain, and Metcalf + Boswell instead of Lawrence + Hurleman.
+
+FINAL: PIT 9, JAX 27. Steph's entry 69.54 pts, 19,093rd of 59,453, won $0 (dropped out of the money in the 4th quarter).
+Top 4 all had Jakobi Meyers as captain (35.70 pts at CPT). 1st Dawgs16 92.40; 2nd pigskinmaster 91.60; 3rd scullen10 90.90; 4th mrbearhere 90.74. All four used both kickers or Boswell; all had Tuten and (3 of 4) Metcalf.
+Nicole's score not yet known.
