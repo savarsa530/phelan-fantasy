@@ -37,3 +37,4 @@ Halftime snapshot (PIT 6 @ JAX 17), from Steph's DK screens:
 FINAL: PIT 9, JAX 27. Steph's entry 69.54 pts, 19,093rd of 59,453, won $0 (dropped out of the money in the 4th quarter).
 Top 4 all had Jakobi Meyers as captain (35.70 pts at CPT). 1st Dawgs16 92.40; 2nd pigskinmaster 91.60; 3rd scullen10 90.90; 4th mrbearhere 90.74. All four used both kickers or Boswell; all had Tuten and (3 of 4) Metcalf.
 Nicole's score not yet known.
+Nicole's final (DK screen, 8:31 AM 12/15): 67.00 pts, matching our graded 67.0. Her comparison screen showed the 1st-place lineup (Meyers CPT, Tuten, Metcalf, Little, Dobbins, Boswell, 92.40), so she finished 25.4 behind the winner. Her place wasn't visible on the screen.
