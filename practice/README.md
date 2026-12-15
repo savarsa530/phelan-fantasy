@@ -59,6 +59,6 @@ page sums the winners up next to the research priors and next to our own lineups
 
 Real ownership isn't free, so "obvious" means in the model's top 6 projected players. If you save the
 DraftKings "% drafted" numbers as `practice/<game>/ownership.csv` (`player,own_pct`), real ownership is used
-instead (obvious = 20%+ drafted, off-the-radar = under 5%).
+instead (obvious = 20%+ drafted, off-the-radar = under 10%; players not in the file use the stand-in).
 
 Treat the summary as hints until there are a good number of games behind it.
