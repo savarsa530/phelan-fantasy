@@ -107,6 +107,13 @@ details{margin-top:8px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .load label{display:block;font-weight:600;margin:10px 0 4px}
 .load input[type=file]{font-size:16px;max-width:100%}
+.load .hint{margin:0 0 6px}
+.howto{display:block;margin:6px 0 4px;min-height:40px;background:transparent;border-style:dashed}
+dialog.help{max-width:min(520px,92vw);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;background:var(--card);color:var(--ink);padding:18px 20px}
+dialog.help::backdrop{background:rgba(0,0,0,.55)}
+dialog.help h3{margin:0 0 8px;font-size:22px}
+dialog.help ol{padding-left:22px;margin:8px 0}dialog.help li{margin:4px 0}
+dialog.help a{color:inherit;font-weight:600}
 .note{color:var(--mute);font-size:15px}
 .foot{color:var(--mute);font-size:15px}
 .foot p{max-width:70ch}
@@ -165,13 +172,17 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <ul class="plist" id="plist"></ul>
 
     <details class="card load">
-      <summary>Load another game</summary>
-      <p class="note">Each week, run the pipeline for the game you want (<code>python build_slate.py --game &lt;game id&gt;</code>) and pick its output CSV here. Add the DraftKings salary export too, if it's out, to replace the placeholder salaries. Reasons for a loaded game are written automatically from its numbers. The page remembers the last game you loaded on this device.</p>
-      <label for="fcsv">Pipeline CSV (output/&lt;game id&gt;_players.csv)</label>
+      <summary>Switch to a different game</summary>
+      <p class="note">This page already shows this week's game and updates itself every hour. You only need this section to look at a <b>different</b> game, or to drop in the real DraftKings prices all at once.</p>
+      <label for="fcsv">1. Game file <span class="note">(its name ends in <code>_players.csv</code>)</span></label>
+      <p class="note hint">Swaps this page to that game: its players, projections and Vegas lines. Your lineup for the current game is kept and comes back when you switch back.</p>
       <input type="file" id="fcsv" accept=".csv,text/csv">
-      <label for="fdk">DraftKings salary export (DKSalaries.csv), optional</label>
+      <button type="button" class="howto" data-help="hgame">Where do I get this?</button>
+      <label for="fdk">2. DraftKings prices <span class="note">(optional, named <code>DKSalaries.csv</code>)</span></label>
+      <p class="note hint">Replaces the estimated prices with the real ones from DraftKings, so the $50,000 cap math and the suggested lineups are exact. If you skip it, you can still tap any price on the page and type it in.</p>
       <input type="file" id="fdk" accept=".csv,text/csv">
-      <div class="acts" style="margin-top:12px"><button type="button" id="breset" style="color:var(--ink);border-color:var(--line)">Back to the built-in game</button></div>
+      <button type="button" class="howto" data-help="hdk">How do I get this?</button>
+      <div class="acts" style="margin-top:12px"><button type="button" id="breset" style="color:var(--ink);border-color:var(--line)">Back to this week's game</button></div>
       <p class="note" id="loadmsg" aria-live="polite"></p>
     </details>
   </div>
@@ -505,6 +516,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.mo){ const p = byId[+b.dataset.mo], k = 'sd-out-' + G.id, set = new Set(store.get(k) || []);
     if (set.has(p.n)) set.delete(p.n); else { set.add(p.n); if (lineup.c === p.id) lineup.c = null; lineup.f = lineup.f.filter(x => x !== p.id); save(); }
     store.set(k, [...set]); const y = scrollY; setup(DATA); scrollTo(0, y); flash(set.has(p.n) ? `${p.n} marked out and taken out of your lineup.` : `${p.n} is back in.`); }
+  else if (b.dataset.help) document.getElementById(b.dataset.help).showModal();
   else if (b.id === 'brefresh') refresh(true);
   else if (b.dataset.ed) openSheet(+b.dataset.ed);
   else if (b.dataset.kind){ shKind = b.dataset.kind; sheetKind(); $('#shin').focus(); }
@@ -518,7 +530,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'bswap'){ swapOpen = !swapOpen; renderLineup(); }
   else if (b.id === 'bclear'){ push(); lineup = {c: null, f: []}; save(); renderLineup(); renderList(); }
   else if (b.id === 'bundo'){ if (hist.length){ lineup = JSON.parse(hist.pop()); save(); renderLineup(); renderList(); } else flash('Nothing to undo.'); }
-  else if (b.id === 'breset'){ store.del('sd-game'); $('#fcsv').value = ''; $('#fdk').value = ''; setup(BUILT); $('#loadmsg').textContent = 'Back to the built-in game.'; }
+  else if (b.id === 'breset'){ store.del('sd-game'); $('#fcsv').value = ''; $('#fdk').value = ''; setup(BUILT); $('#loadmsg').textContent = "Back to this week's game."; }
   else if (b.id === 'bcopy'){
     const c = byId[lineup.c], f = lineup.f.map(id => byId[id]), s = stats(c, f);
     const txt = [c ? `CPT ${c.n} (${c.t} ${c.pos}) ${money(c.sal * MULT)}` : 'CPT (empty)', ...f.map(p => `FLEX ${p.n} (${p.t} ${p.pos}) ${money(p.sal)}`), `Total ${money(s.sal)}, projected ${f1(s.proj)}`].join('\n');
@@ -596,5 +608,29 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
   <div class="note" id="shmsg" aria-live="polite"></div>
   <div class="row"><button type="button" class="go" id="shsave">Save</button><button type="button" id="shreset">Use estimate</button><button type="button" id="shcancel">Cancel</button></div>
 </div>
+<dialog class="help" id="hgame" aria-labelledby="hgt">
+  <h3 id="hgt">Getting a game file</h3>
+  <p>Each game file is made by Steph's toolkit, one per NFL game. The easiest way is to <b>ask Steph to send it</b>. To get it yourself:</p>
+  <ol>
+    <li>Open the <a href="https://github.com/savarsa530/phelan-fantasy/tree/main/pipeline/output" target="_blank" rel="noopener">game files list</a>.</li>
+    <li>Find the game. Names read season, week, away team, home team: <code>2026_15_NE_KC_players.csv</code> is Week 15, Patriots at Chiefs.</li>
+    <li>Open it and tap the download button (the arrow at the top right of the file).</li>
+    <li>Come back here, tap <b>Choose File</b> under "Game file" and pick it from Downloads.</li>
+  </ol>
+  <p class="note">Don't see your game? It hasn't been made yet. Ask Steph.</p>
+  <form method="dialog"><button type="submit">Got it</button></form>
+</dialog>
+<dialog class="help" id="hdk" aria-labelledby="hdt">
+  <h3 id="hdt">Getting the DraftKings prices</h3>
+  <p>DraftKings only offers this file on its website on a computer, not in the phone app.</p>
+  <ol>
+    <li>On a computer, sign in at draftkings.com and open the Showdown contest for your game.</li>
+    <li>Go to the lineup page (where you draft players).</li>
+    <li>Click <b>Export to CSV</b> above the player list. A file called <code>DKSalaries.csv</code> downloads.</li>
+    <li>Get it to your phone (email it to yourself, or save it to iCloud Drive), then tap <b>Choose File</b> under "DraftKings prices".</li>
+  </ol>
+  <p class="note">Short on time? Skip the file and just tap any price on this page to type in the real one.</p>
+  <form method="dialog"><button type="submit">Got it</button></form>
+</dialog>
 </body>
 </html>
