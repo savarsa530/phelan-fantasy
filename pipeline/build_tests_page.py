@@ -198,13 +198,30 @@ def live_card(gdir):
     return "".join(parts)
 
 
+POS_NAME = {"WR": "wide receiver", "RB": "running back", "QB": "quarterback", "TE": "tight end",
+            "DST": "defense", "K": "kicker"}
+
+
+def _count(k, n):
+    """'All 5', 'None of the 5', '3 of 5'."""
+    if n == 0:
+        return "None"
+    return f"All {n}" if k == n else ("None of the " + str(n) if k == 0 else f"{k} of {n}")
+
+
+def _ours(k, n, what):
+    return f"Our lineups: {k} of {n} {what}." if n else "Our lineups: none logged yet."
+
+
 def patterns(dirs):
-    """Running summary of winning/leading lineups vs research priors and vs our own lineups."""
+    """Running summary of winning/leading lineups vs research priors and vs our own lineups, in plain sentences."""
     win, ours = [], []
     for d in dirs:
         g = lt.load_game(d)
+        game = game_title(d.name)[0]
         for r in read_csv(d / "lineups.csv"):
             t = lt.tag(r["cpt"], [r[f"flex{i}"] for i in range(1, 6)], g)
+            t["game"] = game
             lab = r["label"].lower()
             if "winner" in lab or "leader" in lab:
                 win.append(t)
@@ -213,33 +230,71 @@ def patterns(dirs):
     if not win:
         return "<p>No winning lineups logged yet.</p>"
     P = lt.PRIORS
+    n, no = len(win), len(ours)
+    items = []
 
-    def share(ts, f):
-        v = [f(t) for t in ts]
-        v = [x for x in v if x is not None]
-        return f"{sum(v)} of {len(v)}" if v else "-"
+    # Captain position
+    from collections import Counter
+    cp = Counter(t["cpt_pos"] for t in win)
+    pos_txt = "; ".join(f"{_count(c, n) if c == n else f'{c} of {n}'} had a {POS_NAME.get(k, k)}" for k, c in cp.most_common())
+    if len(cp) == 1:
+        k = next(iter(cp))
+        head = f"{_count(n, n)} winners had a {POS_NAME.get(k, k)} as Captain."
+    else:
+        head = f"Captain position: {pos_txt}."
+    oc = Counter(t["cpt_pos"] for t in ours)
+    ours_txt = ("Our lineups: " + ", ".join(f"{_count(c, no).lower() if c == no else c} had a {POS_NAME.get(k, k)}" for k, c in oc.most_common()) + " as Captain."
+                if ours else "Our lineups: none logged yet.")
+    items.append((head, "In the research, a wide receiver was the winning Captain 33% of the time, a running back 28%, "
+                  "a quarterback 21%, a tight end 9%, a defense 6% and a kicker 3%.", ours_txt))
 
-    def med_left(ts):
-        v = sorted(t["salary_left"] for t in ts if t["salary_left"] is not None)
-        return f"${v[len(v) // 2]:,}" if v else "-"
+    k = sum(bool(t["cpt_favorite"]) for t in win)
+    items.append((f"{_count(k, n)} winners picked their Captain from the team that was favored to win.",
+                  f"Research: {P['cpt_favorite']}% of winners did this.",
+                  _ours(sum(bool(t["cpt_favorite"]) for t in ours), no, "did")))
 
-    cpos = lambda ts: ", ".join(f"{k} {sum(t['cpt_pos'] == k for t in ts)}" for k in
-                                sorted({t["cpt_pos"] for t in ts})) or "-"
-    rows = [
-        ("Captain position", cpos(win), "WR 33%, RB 28%, QB 21%, TE 9%, DST 6%, K 3%", cpos(ours)),
-        ("Captain from the betting favorite", share(win, lambda t: t["cpt_favorite"]), f'{P["cpt_favorite"]}%', share(ours, lambda t: t["cpt_favorite"])),
-        ("Has a kicker", share(win, lambda t: t["has_k"]), f'{P["has_k"]}%', share(ours, lambda t: t["has_k"])),
-        ("Has a defense", share(win, lambda t: t["has_dst"]), f'{P["has_dst"]}%', share(ours, lambda t: t["has_dst"])),
-        ("Used the full $50,000", share(win, lambda t: None if t["salary_left"] is None else t["salary_left"] == 0), f'{P["full_cap"]}%', share(ours, lambda t: None if t["salary_left"] is None else t["salary_left"] == 0)),
-        ("Typical salary left", med_left(win), f'${P["median_left"]:,}', med_left(ours)),
-        ("Off-the-radar picks (avg)", f'{sum(t["contrarian"] for t in win) / len(win):.1f}', "at least 1 low-owned player in most winners", f'{sum(t["contrarian"] for t in ours) / len(ours):.1f}' if ours else "-"),
-    ]
-    body = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td></tr>" for a, b, c, d in rows)
-    return (f'<p class="small">Hints, not conclusions: <b>{len(win)} winning lineup{"s" if len(win) != 1 else ""}</b> so far. '
-            'The research column comes from a study of 163 Showdown games (2024 to 2026). '
-            '"Off-the-radar" means outside the model\'s top 6 players until we log real ownership from DraftKings.</p>'
-            '<div class="tw"><table><thead><tr><th>Pattern</th><th>Winners so far</th><th>Research</th><th>Our lineups</th></tr></thead>'
-            f'<tbody>{body}</tbody></table></div>')
+    k = sum(t["has_k"] for t in win)
+    items.append((f"{_count(k, n)} winners used a kicker.",
+                  f"Research: {P['has_k']}% of winners had one.",
+                  _ours(sum(t["has_k"] for t in ours), no, "had one")))
+
+    dw = [t for t in win if t["has_dst"]]
+    who = ""
+    if dw:
+        who = " (" + ", ".join(f"{t['game']}, " + ("both defenses" if t["k_dst"] - t["has_k"] >= 2 else "one defense") for t in dw) + ")"
+    items.append((f"{_count(len(dw), n)} winners used a defense{who}.",
+                  f"Research: {P['has_dst']}% of winners had one. This counts lineups, not defenses: "
+                  "a lineup with two defenses counts once.",
+                  _ours(sum(t["has_dst"] for t in ours), no, "had one")))
+
+    ws = [t for t in win if t["salary_left"] is not None]
+    miss = sorted({t["game"] for t in win if t["salary_left"] is None})
+    note = (f" We don't have the prices for {', '.join(miss)}, so " + ("those lineups are" if len(miss) > 1 else "that lineup is")
+            + f" left out of the two salary lines, which is why this is out of {len(ws)}, not {n}.") if miss else ""
+    os_ = [t for t in ours if t["salary_left"] is not None]
+    if ws:
+        k = sum(t["salary_left"] == 0 for t in ws)
+        items.append((f"{_count(k, len(ws))} winners with known prices spent the full $50,000.",
+                      f"Research: only {P['full_cap']}% of winners spent every dollar.{note}",
+                      _ours(sum(t["salary_left"] == 0 for t in os_), len(os_), "did")))
+        v = sorted(t["salary_left"] for t in ws)
+        ov = sorted(t["salary_left"] for t in os_)
+        items.append((f"Winners usually left about ${v[len(v) // 2]:,} of the $50,000 unspent.",
+                      f"Research: about ${P['median_left']:,}.",
+                      f"Our lineups: about ${ov[len(ov) // 2]:,}." if ov else "Our lineups: no prices yet."))
+
+    avg = sum(t["contrarian"] for t in win) / n
+    items.append((f"Winners had {avg:.1f} of their 6 players from outside the model's top 6, on average.",
+                  "Research: most winners had at least one player few people picked. Until we log real "
+                  "pick rates from DraftKings, \"outside the model's top 6\" stands in for \"few people picked\".",
+                  f"Our lineups: {sum(t['contrarian'] for t in ours) / no:.1f} on average." if ours else "Our lineups: none logged yet."))
+
+    body = "".join(f'<li><b>{e(h)}</b><span class="small mute">{e(r)}</span><span class="small">{e(o)}</span></li>'
+                   for h, r, o in items)
+    return (f'<p class="small">Hints, not conclusions: this is based on <b>{n} winning lineup{"s" if n != 1 else ""}</b> so far, '
+            'which is far too few to trust. Each line compares them with a study of 163 Showdown games (2024 to 2026) '
+            'and with our own lineups.</p>'
+            f'<ul class="pat">{body}</ul>')
 
 
 def main():
@@ -332,6 +387,7 @@ summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offse
 .contest{margin:10px 0 0}
 .tags{font-size:13px;color:var(--mute);margin:6px 0 0}
 .tw{overflow-x:auto}
+.pat{list-style:none;padding:0;margin:0}.pat li{padding:12px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.3))}.pat li span{display:block;margin-top:4px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{font-weight:700}
