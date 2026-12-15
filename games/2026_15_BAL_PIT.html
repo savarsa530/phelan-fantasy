@@ -6,7 +6,7 @@
 <title>Showdown picks</title>
 <meta name="theme-color" content="#0b1220">
 <script src="../site.js" data-home="../"></script>
-<meta name="claude:search" content="A phone-friendly DraftKings Showdown Captain Mode helper for one NFL game. It ranks players with a short reason each, suggests a best tournament lineup and two alternates, and has a lineup builder that tracks the $50,000 cap, the 1.5x captain and a captain-swap helper. Football-field green with chalk lines; also called a DFS lineup optimizer or pick sheet.">
+<meta name="claude:search" content="A phone-friendly DraftKings Showdown Captain Mode helper for one NFL game. It ranks players with a short reason each, suggests three model lineups plus a winners-pattern test lineup, and has a lineup builder that tracks the $50,000 cap, the 1.5x captain and a captain-swap helper. Football-field green with chalk lines; also called a DFS lineup optimizer or pick sheet.">
 <link rel="preload" href="../fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Kanit-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -214,6 +214,7 @@ h3{font-size:19px}
 .sheet h3,.swap h3{text-transform:none;letter-spacing:.01em;font-size:20px}
 .kicker{display:block;font:700 12px/1.2 var(--font-heading);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:4px}
 .card .kicker{color:var(--mute)}
+.card .pitch{margin:-2px 0 10px;font-weight:600;line-height:1.35}
 button,.btnbase,.sheet,dialog.help{background-image:none}
 button{box-shadow:var(--shadow-button);font-family:var(--font-sans)}
 .p .bt button.on,.seg button[aria-pressed=true],.sheet .row .go{box-shadow:var(--shadow-button-on)}
@@ -734,11 +735,14 @@ function suggest(){
   const favCaps = used => pool.filter(p => (even || p.t === fav) && capOK(p) && !used.has(p.id));
   const used = new Set();
   const best = optimize(pool, favCaps(used)) || optimize(pool, pool);
-  if (best){ out.push({title: even ? 'Best tournament lineup' : `Best tournament lineup: ${fav} captain (favored)`, L: best}); used.add(best.c.id); }
+  if (best){ out.push({title: 'Go for first place', L: best,
+    pitch: even ? `The most upside of any lineup here, in a game Vegas sees as a toss-up.` : `The most upside of any lineup here, betting ${fav} has the big night Vegas expects.`}); used.add(best.c.id); }
   const alt = optimize(pool, favCaps(used));
-  if (alt){ out.push({title: even ? 'Alternate: different captain' : `Alternate: a different ${fav} captain`, L: alt}); used.add(alt.c.id); }
+  if (alt){ out.push({title: 'Same bet, different star', L: alt,
+    pitch: `Pick this if you think ${alt.c.n} has the bigger night than ${best.c.n}.`}); used.add(alt.c.id); }
   const dl = optimize(pool, pool.filter(p => p.t === dog && !used.has(p.id) && capOK(p)));
-  if (dl) out.push({title: `Lone wolf: ${dog} captain, the contrarian pick`, L: dl});
+  if (dl) out.push({title: 'Win if the underdog surprises', L: dl,
+    pitch: `Few people will captain ${dog}. If ${dog} outplays expectations, this lineup jumps past most of the field.`});
   // Winners' pattern: only the rules learned from logged winning lineups (see pipeline/winners_pattern.py),
   // then the highest projection under the cap. Kept apart from the model's lineups so the two can be compared.
   const pat = DATA.pattern;
@@ -749,13 +753,15 @@ function suggest(){
     const need = [['K', 'has_k'], ['DST', 'has_dst']].filter(([, k]) => k in R).map(([x]) => x);
     const wl = optimize(pp, caps, 'proj', need);
     const why = pat.rules.map(r => `${r.text} (${r.hit} of ${r.of})`).join(' · ');
-    if (wl) out.push({title: `Winners' pattern (from ${pat.n} winning lineups in ${pat.games} game${pat.games === 1 ? '' : 's'})`, L: wl, pattern: true,
+    if (wl) out.push({title: 'Copy what\u2019s won so far', L: wl, pattern: true,
+      pitch: `Built only from what ${pat.n} winning lineups in ${pat.games} game${pat.games === 1 ? '' : 's'} had in common. Pick it to test whether their habits repeat.`,
       note: `Built only from what past winners had in common: ${why}. Inside those rules it takes the highest projection that fits the cap. It's a test running next to the model's picks, graded after each game, and the rules update as more winners are logged.`});
   }
   SUG = out;
   $('#sugg').innerHTML = out.map((o, i) => {
     const d = describe(o.L);
-    return `<div class="card"><span class="kicker">${o.pattern ? 'Test lineup: winners\u2019 pattern' : `Suggested lineup ${i + 1} of ${out.filter(x => !x.pattern).length}`}</span><h3>${esc(o.title)}</h3>
+    return `<div class="card"><span class="kicker">${o.pattern ? 'Test lineup: winners\u2019 pattern' : `Model pick ${i + 1} of ${out.filter(x => !x.pattern).length}`}</span><h3>${esc(o.title)}</h3>
+      ${o.pitch ? `<p class="pitch">${esc(o.pitch)}</p>` : ''}
       <ol>${[o.L.c, ...o.L.fl].map((p, j) => `<li><span>${j === 0 ? '<span class="cbadge">CPT</span>' : ''}<b>${esc(p.n)}</b> ${esc(p.t)} ${esc(p.pos)}</span><span>${money(p.sal * (j === 0 ? MULT : 1))}${p.est ? '*' : ''}</span></li>`).join('')}</ol>
       <p class="why">${esc(o.note || d.text)}</p>
       <div class="nums"><span>${money(d.sal)} used</span><span>${money(CAP - d.sal)} left</span><span>Proj ${f1(d.proj)}</span><span>Ceiling ${f1(d.ceil)}</span></div>
