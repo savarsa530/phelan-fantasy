@@ -4,15 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Showdown picks</title>
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0b1220">
 <meta name="claude:search" content="A phone-friendly DraftKings Showdown Captain Mode helper for one NFL game. It ranks players with a short reason each, suggests a best tournament lineup and two alternates, and has a lineup builder that tracks the $50,000 cap, the 1.5x captain and a captain-swap helper. Football-field green with chalk lines; also called a DFS lineup optimizer or pick sheet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&family=Share+Tech+Mono&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Kanit-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Night Game 2.0 fonts, self-hosted (all SIL Open Font License). */
+@font-face{font-family:"Kanit";src:url(fonts/Kanit-BlackItalic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"Urbanist";src:url(fonts/Urbanist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(fonts/MonaSans-Variable.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Share Tech Mono";src:url(fonts/ShareTechMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+</style>
+<style>
+/* Design tokens: Night Game 2.0 design system (Phelan's Phantasy Phootball). Dark is the primary theme. */
 :root{color-scheme:light dark;
---bg:light-dark(#e9ebe5,#0a1120);--card:light-dark(#fbfbf8,#111b2c);--ink:light-dark(#101c2e,#e8ecf2);--mute:light-dark(#545e52,#a4aebe);
---line:light-dark(#cfd4ca,#26344a);--navy:#0b2141;--navy2:#071731;--turf:light-dark(#0b2141,#3a63a8);--field:#2f6b36;--chalk:#ffffff;--acc:#c8102e;--cpt:#c8102e;--silver:#b0b7bc;
---est:light-dark(#fff0dc,#3a2913);--estink:light-dark(#8d4300,#ffb470);--bad:light-dark(#b3261e,#ff8a80);--good:light-dark(#17723f,#7fdc9f)}
+--bg:light-dark(#e9ebe5,#0b1220);--card:light-dark(#fbfbf8,#131c2e);--raised:light-dark(#ffffff,#1a2540);--ink:light-dark(#101c2e,#e8ecf2);--mute:light-dark(#545e52,#a4aebe);
+--line:light-dark(#cfd4ca,rgba(255,255,255,.09));--navy:#0b2141;--navy2:#071731;--turf:light-dark(#0b2141,#3a63a8);--field:light-dark(#2f6b36,#0f3b2a);--chalk:#ffffff;
+--acc:#c8102e;--acc-ink:light-dark(#c8102e,#ff3b4e);--cpt:#c8102e;--silver:#b0b7bc;--live:#b6ff3b;
+--est:light-dark(#fff0dc,#3a2913);--estink:light-dark(#8d4300,#ffb470);--bad:light-dark(#b3261e,#ff8a80);--good:light-dark(#17723f,#2bd47d);
+--inj-q:#ca470b;--inj-out:#b81427;
+--pos-qb:light-dark(#a3237f,#e255c1);--pos-rb:light-dark(#00727b,#0bccd7);--pos-wr:light-dark(#1f5ad1,#4d8dff);--pos-te:light-dark(#6c3fd1,#a472ff);--pos-k:light-dark(#556070,#94a3b8);--pos-dst:light-dark(#7d5a22,#c49a5a);
+--font-display:Kanit,"Arial Black",sans-serif;--font-heading:Urbanist,"Mona Sans",system-ui,sans-serif;--font-sans:"Mona Sans",system-ui,sans-serif;--font-mono:"Share Tech Mono",ui-monospace,monospace;
+--radius-chip:3px;--radius-tag:3px;--radius-slot:5px;--radius-button:6px;--radius-card:8px;--radius-control:10px;--radius-dialog:14px;--radius-sheet:16px;
+--shadow-card:0 1px 0 rgba(0,0,0,.04),0 6px 18px -10px rgba(16,28,46,.35);--shadow-button:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.12);--shadow-button-on:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.25);--shadow-slot:0 2px 6px rgba(0,0,0,.3);--shadow-board:0 10px 30px rgba(0,0,0,.35);--shadow-overlay:0 -8px 30px rgba(0,0,0,.3);--glow-captain:0 0 0 2px #ffffff,0 0 0 4px #c8102e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--shadow-card:0 0 0 1px rgba(255,255,255,.06);--shadow-button:inset 0 1px 0 rgba(255,255,255,.08);--shadow-button-on:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.12);--shadow-slot:0 1px 0 rgba(0,0,0,.4);--shadow-board:0 0 0 1px rgba(255,255,255,.1);--shadow-overlay:0 0 0 1px rgba(255,255,255,.1),0 -8px 40px rgba(0,0,0,.6);--glow-captain:0 0 0 1px #ff3b4e,0 0 22px rgba(255,59,78,.45)}}
+:root[data-theme=dark]{--shadow-card:0 0 0 1px rgba(255,255,255,.06);--shadow-button:inset 0 1px 0 rgba(255,255,255,.08);--shadow-button-on:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.12);--shadow-slot:0 1px 0 rgba(0,0,0,.4);--shadow-board:0 0 0 1px rgba(255,255,255,.1);--shadow-overlay:0 0 0 1px rgba(255,255,255,.1),0 -8px 40px rgba(0,0,0,.6);--glow-captain:0 0 0 1px #ff3b4e,0 0 22px rgba(255,59,78,.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -187,6 +203,103 @@ dialog.help:before{margin:0 -20px 12px}
 .themeseg{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:8px;overflow:hidden}
 .upd .themeseg button{border:0;border-radius:0;min-height:36px;padding:0 10px;font-size:14px;background:transparent}
 .upd .themeseg button[aria-pressed=true]{background:#fff;color:var(--navy)}
+/* ===================== NIGHT GAME 2.0 (from the design system) =====================
+   Fonts: Kanit Black Italic (the matchup only) + Urbanist (subheaders and labels) + Mona Sans (body, tabular numbers) + Share Tech Mono (cam strip only).
+   Depth: dark-first, lighter surfaces instead of shadows; grain only on the hero; one glow (captain). */
+body{font-family:var(--font-sans);background-image:none}
+h1,.p .rk{font-family:var(--font-display);font-style:italic;font-weight:900}
+h1{font-size:clamp(30px,8.5vw,46px);line-height:1;text-transform:uppercase;letter-spacing:0}
+h2,h3,.slot .lab{font-family:var(--font-heading);font-style:normal;font-weight:800}
+h2,h3{text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+h2{font-size:26px}
+h3{font-size:19px}
+.sheet h3,.swap h3{text-transform:none;letter-spacing:.01em;font-size:20px}
+.kicker{display:block;font:700 12px/1.2 var(--font-heading);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:4px}
+.card .kicker{color:var(--mute)}
+button,.btnbase,.sheet,dialog.help{background-image:none}
+button{box-shadow:var(--shadow-button);font-family:var(--font-sans)}
+.p .bt button.on,.seg button[aria-pressed=true],.sheet .row .go{box-shadow:var(--shadow-button-on)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--acc-ink)}
+/* numbers: tabular, and condensed where they are big */
+.tot div,.slot .num,.slot button.num,.salb,.p .stats,.sugg .nums,.sugg li>span:last-child,.cl,.mlab,.sheet input{font-variant-numeric:tabular-nums}
+.tot div{font:800 26px/1.05 var(--font-sans);font-variation-settings:"wdth" 78;letter-spacing:-.01em}
+.slot .num,.slot button.num{font-family:var(--font-sans);font-variation-settings:"wdth" 85}
+.tot small,.mlab,.lbhead span,.slot .lab small{font-family:var(--font-sans)}
+/* surfaces */
+.card,.p{background:var(--card);border-color:var(--line);box-shadow:var(--shadow-card)}
+.sheet,dialog.help{background-color:var(--raised);box-shadow:var(--shadow-overlay)}
+.p .rk{font-weight:900;font-size:26px;color:var(--acc-ink)}
+.pc .rk{font-size:20px}
+.sugg .card:first-child{border-top-color:var(--acc)}
+/* board */
+.board{background-color:var(--field);box-shadow:var(--shadow-board)}
+.board .lbhead h2{font-size:28px;letter-spacing:.02em}
+.slot .lab{font-weight:800;font-size:13px;letter-spacing:.06em}
+.slot.c{background-image:none;box-shadow:var(--glow-captain);position:relative}
+.slot.c .lab{font-size:13px}
+.xmult{display:inline-block;margin-top:3px;background:#fff;color:var(--cpt);border-radius:var(--radius-chip);padding:2px 4px;font:800 10px/1 var(--font-sans);letter-spacing:.04em}
+.slot .nm .base{display:block;font-weight:500;font-size:12px;opacity:.7}
+/* chips: three tiers that never look alike */
+.st{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 4px;border-radius:var(--radius-chip);background:var(--inj-out);color:#fff;font:800 12px/1 var(--font-sans);letter-spacing:.03em;vertical-align:2px;margin-left:5px}
+.st.q{background:var(--inj-q)}
+.pos{display:inline-block;border-radius:999px;padding:3px 7px;font:750 11px/1 var(--font-sans);letter-spacing:.04em;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);margin-right:6px;vertical-align:1px}
+.pos.qb{--c:var(--pos-qb)}.pos.rb{--c:var(--pos-rb)}.pos.wr{--c:var(--pos-wr)}.pos.te{--c:var(--pos-te)}.pos.k{--c:var(--pos-k)}.pos.dst{--c:var(--pos-dst)}
+.slot .pos{--c:#3a4352;background:#e6e8e2}
+.slot.c .pos{color:#fff;background:rgba(255,255,255,.18)}
+.slot.c .st{box-shadow:0 0 0 1.5px #fff}
+[data-theme=dark] .board{background-blend-mode:normal,normal,normal,multiply}
+.tag{display:inline-flex;align-items:center;gap:5px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:1px 8px 1px 6px;font:700 12px/1.5 var(--font-sans);letter-spacing:.02em}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--d,var(--mute))}
+.t-c{--d:var(--acc-ink)}.t-w{--d:var(--pos-wr)}.t-v{--d:var(--good)}
+.t-c,.t-v,.t-w{background:transparent;color:var(--ink)}
+/* cam strip: IR phosphor */
+.cam .rec{color:var(--live)}.cam .rec:before{background:var(--live);box-shadow:0 0 8px var(--live)}
+.sheet:before,dialog.help:before{color:var(--live)}
+/* bottom sheet */
+.sheet{border-radius:var(--radius-sheet) var(--radius-sheet) 0 0}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--mute);opacity:.5;margin:0 auto 10px}
+.sheet .close,.dlg-x{position:absolute;right:10px;top:34px;min-height:40px;min-width:40px;padding:0;background:transparent;box-shadow:none;border-color:var(--line);font-size:18px}
+.sheet input{border-color:var(--turf);background:var(--bg)}
+.sheet .step{display:flex;gap:6px;flex-wrap:wrap}.sheet .step button{min-height:40px;padding:0 10px;font-variant-numeric:tabular-nums}
+.sheet .impact{font-weight:700;font-variant-numeric:tabular-nums}
+/* Key popover (DraftKings-style legend) */
+.keybtn{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.keypop{width:min(300px,92vw);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-overlay);padding:6px 0;margin:6px 0 0}
+.keypop h4{margin:6px 14px 4px;font:700 11px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.keypop dl{margin:0;display:grid;grid-template-columns:52px 1fr}
+.keypop dt,.keypop dd{margin:0;padding:6px 0;border-top:1px solid var(--line);display:flex;align-items:center;min-height:32px}
+.keypop dt{justify-content:center;font:600 12px var(--font-sans);color:var(--mute)}
+.keypop dt .st{margin:0}.keypop dt .pos{margin:0}
+.keypop dd{padding-right:14px;font-size:14px}
+.keypop dl.picks{grid-template-columns:1fr}.keypop dl.picks dd{display:block;padding:8px 14px;line-height:1.5}
+.keypop dl.picks .tag,.keypop dl.picks .cbadge,.keypop dl.picks .est{margin:0 8px 0 0}
+/* Scoring dialog */
+dialog.help.scoring{max-width:min(560px,94vw);padding-top:0}
+.scoring .x15{display:inline-block;background:var(--cpt);color:#fff;border-radius:var(--radius-chip);padding:2px 6px;font:800 12px/1.3 var(--font-sans)}
+.scoring table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.scoring th{text-align:left;font:700 11px/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px 0 4px}
+.scoring td{padding:5px 0;border-top:1px solid var(--line)}.scoring td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.scoring .neg{color:var(--acc-ink)}
+.scoring details summary{font:800 15px var(--font-heading);letter-spacing:.06em;text-transform:uppercase}
+/* Toast */
+.toast{display:flex;align-items:center;gap:12px;width:min(420px,92vw);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--c,var(--good));border-radius:var(--radius-card);box-shadow:var(--shadow-overlay);padding:8px 8px 8px 14px;font-size:15px}
+.toast.warn{--c:var(--inj-q)}
+.toast p{margin:0;flex:1}.toast button{min-height:40px;background:transparent;box-shadow:none;color:var(--acc-ink);border-color:transparent;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.toast{animation:toastin .2s ease-out}@keyframes toastin{from{transform:translateY(8px);opacity:0}}}
+.scoring details summary{justify-content:space-between;border-top:1px solid var(--line)}
+.scoring details summary::-webkit-details-marker{display:none}
+.scoring details summary:after{content:"+";font:700 22px/1 var(--font-sans);color:var(--mute)}
+.scoring details[open] summary:after{content:"−"}
+
+/* page wiring for the Night Game 2.0 parts */
+.slot .nm small .pos{margin-right:6px;vertical-align:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .board{background-blend-mode:normal,normal,normal,multiply}}
+.p .nm .st{margin-right:4px}
+.tools .keywrap{position:relative;display:inline-flex;gap:8px}
+.keypop[popover]{position:fixed;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);margin:0}
+.keypop .x{font-weight:600;color:var(--mute)}
+#toasts{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:grid;gap:8px;pointer-events:none}
+#toasts .toast{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -211,11 +324,10 @@ dialog.help:before{margin:0 -20px 12px}
           <button id="bundo" type="button">Undo</button>
           <button id="bclear" type="button">Clear</button>
         </div>
-        <div id="copymsg" class="note" style="color:var(--chalk)" aria-live="polite"></div>
-        <div id="swap"></div>
+                <div id="swap"></div>
       </section>
       <section aria-labelledby="sgh">
-        <h2 id="sgh" style="color:var(--chalk);margin:18px 0 10px">Suggested tournament lineups</h2>
+        <span class="kicker" style="margin-top:18px;color:var(--chalk);opacity:.8">Built for big tournaments</span><h2 id="sgh" style="color:var(--chalk);margin:0 0 10px">Suggested lineups</h2>
         <div class="sugg" id="sugg"><div class="card">Working out the best lineups…</div></div>
       </section>
     </div>
@@ -224,9 +336,9 @@ dialog.help:before{margin:0 -20px 12px}
 
 <main class="band">
   <div class="wrap">
-    <h2>Ranked picks</h2>
+    <span class="kicker">Every player in this game</span><h2>Ranked picks</h2>
     <p class="note" style="margin:4px 0 0">Tap <b>C</b> to make a player your captain or <b>+</b> to add him as a flex.</p>
-    <div class="key note"><div><span class="tag t-c">Trophy buck</span>biggest ceiling, captain material</div><div><span class="tag t-w">Lone wolf</span>underdog with upside, few people will pick him</div><div><span class="tag t-v">Bargain tag</span>most points per $1,000</div><div><b>Runs with the pack</b> in a suggested lineup: a QB stacked with his own receivers</div></div>
+    <div class="tools" style="margin-top:8px"><span class="keywrap"><button type="button" class="keybtn" popovertarget="key" aria-controls="key">Key</button><button type="button" class="keybtn" data-help="hscore">How scoring works</button></span></div>
     <div class="seg posseg" id="posseg" role="group" aria-label="Position filter"></div>
     <div class="tools">
       <div class="seg" id="teamseg" role="group" aria-label="Team filter"></div>
@@ -381,6 +493,17 @@ function teamSeg(){
 }
 
 function salHtml(p, mult = 1){ return money(p.sal * mult) + (p.est ? ' <span class="est">est.</span>' : p.set ? ' <span class="mine">yours</span>' : ''); }
+const POSC = {QB:'qb', RB:'rb', WR:'wr', TE:'te', K:'k', DST:'dst'};
+const posHtml = p => `<span class="pos ${POSC[p.pos] || ''}">${esc(p.pos)}</span>`;
+const ST = [[/^out/i,'OUT','Out'],[/^doubt/i,'D','Doubtful'],[/^quest/i,'Q','Questionable'],[/reserve|^ir\b/i,'IR','Injured reserve'],[/pup|physically/i,'PUP','Physically unable to perform']];
+function stHtml(p){
+  if (p.mine) return '<span class="st" aria-label="Out (you marked him)" title="You marked him out">OUT</span>';
+  if (!p.inj) return '';
+  const hit = ST.find(([re]) => re.test(p.inj));
+  if (!hit) return '';
+  return `<span class="st${hit[1] === 'Q' ? ' q' : ''}" aria-label="${hit[2]}" title="${esc(p.inj)}">${hit[1]}</span>`;
+}
+const injDetail = p => { const m = /\(([^)]+)\)/.exec(p.inj || ''); return m ? m[1] : ''; };
 const tagHtml = p => (p.wolf && !p.out ? '<span class="tag t-w">Lone wolf</span>' : '') + (p.tag === 'c' ? '<span class="tag t-c">Trophy buck</span>' : p.tag === 'v' ? '<span class="tag t-v">Bargain tag</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '');
 
 const VIEW = Object.assign({view: 'full', pos: '', tags: [], max: '', hideOut: true}, store.get('sd-view') || {});
@@ -409,16 +532,16 @@ function renderList(){
     if (compact){
       const sk = $('#sort').value, third = sk === 'ceil' ? `<b>${f1(p.ceil)}</b> ceil` : sk === 'value' ? `<b>${p.value.toFixed(2)}</b> val` : `<b>${f1(p.proj)}</b> proj`;
       return `<li class="p pc${p.out ? ' out' : ''}"><div class="rk">${i + 1}</div><div>
-        <div class="nm">${esc(p.n)} ${tagHtml(p)}</div>
-        <div class="cl">${esc(p.t)} ${esc(p.pos)}${p.out ? ' · <span class="inj">Out</span>' : ''} · <button type="button" class="salb" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}, now ${money(p.sal)}">${money(p.sal)}${p.est ? '*' : ''}</button> · ${sk === 'proj' || sk === 'sal' ? `<b>${f1(p.proj)}</b> proj` : third}</div>
+        <div class="nm">${esc(p.n)}${stHtml(p)} ${tagHtml(p)}</div>
+        <div class="cl">${posHtml(p)}${esc(p.t)} · <button type="button" class="salb" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}, now ${money(p.sal)}">${money(p.sal)}${p.est ? '*' : ''}</button> · ${sk === 'proj' || sk === 'sal' ? `<b>${f1(p.proj)}</b> proj` : third}</div>
       </div>${btns}</li>`;
     }
     const extra = p.pos === 'QB' ? `${f1(p.pa)} att, ${f1(p.py)} yds` : p.pos === 'RB' ? `${f1(p.car)} car, ${f1(p.tgt)} tgt, ${p.rz ?? 0} RZ` : (p.pos === 'WR' || p.pos === 'TE') ? `${f1(p.tgt)} tgt, ${pct(p.ts)} share, ${p.rz ?? 0} RZ` : '';
     return `<li class="p${p.out ? ' out' : ''}">
       <div class="rk">${i + 1}</div>
       <div>
-        <div class="nm">${esc(p.n)} ${tagHtml(p)}</div>
-        <div class="meta">${esc(p.t)} ${esc(p.pos)}${p.inj ? ` · <span class="inj">${esc(p.inj)}</span>` : ''}<span class="x">${p.snap != null && p.snap !== '' && p.pos !== 'K' ? ` · ${pct(p.snap)} snaps` : ''}${extra ? ' · ' + esc(extra) : ''}</span></div>
+        <div class="nm">${esc(p.n)}${stHtml(p)} ${tagHtml(p)}</div>
+        <div class="meta">${posHtml(p)}${esc(p.t)}${injDetail(p) ? ` · ${esc(injDetail(p))}` : ''}<span class="x">${p.snap != null && p.snap !== '' && p.pos !== 'K' ? ` · ${pct(p.snap)} snaps` : ''}${extra ? ' · ' + esc(extra) : ''}</span></div>
         <div class="stats"><button type="button" class="salb" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}, now ${money(p.sal)}">${salHtml(p)} ✎</button><span>Proj <b>${f1(p.proj)}</b></span><span class="cc">Ceiling <b>${f1(p.ceil)}</b></span><span class="vv">Value <b>${p.value.toFixed(2)}</b></span></div>
         <p class="rs">${esc(p.why)}</p>
         ${p.out && !p.mine ? '' : `<button type="button" class="mk" data-mo="${p.id}" aria-pressed="${p.mine}">${p.mine ? 'Undo: he\'s playing' : 'Mark out (late scratch)'}</button>`}
@@ -462,20 +585,28 @@ function add(id, asC){
   save(); renderLineup(); renderList();
 }
 
-function flash(t){ const m = $('#copymsg'); m.textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => m.textContent = '', 3500); }
+/* Toast: brief, polite, one action at most (design system: Toast). */
+function flash(t, act, warn){
+  const box = $('#toasts'); box.innerHTML = '';
+  const el = document.createElement('div'); el.className = 'toast' + (warn ? ' warn' : ''); el.setAttribute('role', 'status');
+  el.innerHTML = `<p>${esc(t)}</p>` + (act ? `<button type="button">${esc(act.label)}</button>` : '');
+  if (act) el.querySelector('button').onclick = () => { box.innerHTML = ''; act.run(); };
+  box.appendChild(el); clearTimeout(flash.t); flash.t = setTimeout(() => { box.innerHTML = ''; }, act ? 6000 : 4000);
+}
+function undo(){ if (hist.length){ lineup = JSON.parse(hist.pop()); save(); renderLineup(); renderList(); return true; } return false; }
 
 function renderLineup(){
   const c = byId[lineup.c], f = lineup.f.map(id => byId[id]);
   const slot = (p, isC, i) => p ? `<div class="slot${isC ? ' c' : ''}">
-      <div class="lab">${isC ? 'CAPTAIN<small>1.5x pts</small>' : 'FLEX'}</div>
-      <div class="nm">${esc(p.n)}<small>${esc(p.t)} ${esc(p.pos)}${p.out ? ' · Out' : ''}</small></div>
+      <div class="lab">${isC ? 'CAPTAIN<br><span class="xmult">×1.5</span>' : 'FLEX'}</div>
+      <div class="nm">${esc(p.n)}${stHtml(p)}${isC ? `<span class="base">${posHtml(p)}${esc(p.t)} · base ${money(p.sal)}</span>` : `<small>${posHtml(p)}${esc(p.t)}</small>`}</div>
       <button type="button" class="num" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}">${money(p.sal * (isC ? MULT : 1))}${p.est ? '*' : ''}<small>${f1(p.proj * (isC ? MULT : 1))} pts</small></button>
       <button type="button" data-rm="${p.id}" aria-label="Remove ${esc(p.n)}">✕</button></div>`
-    : `<div class="slot${isC ? ' c' : ''}"><div class="lab">${isC ? 'CAPTAIN<small>1.5x pts</small>' : 'FLEX'}</div><div class="empty">${isC ? 'Tap C on a player' : 'Tap + on a player'}</div><div></div><div></div></div>`;
+    : `<div class="slot${isC ? ' c' : ''}"><div class="lab">${isC ? 'CAPTAIN<br><span class="xmult">×1.5</span>' : 'FLEX'}</div><div class="empty">${isC ? 'Tap C on a player' : 'Tap + on a player'}</div><div></div><div></div></div>`;
   $('#slots').innerHTML = slot(c, true) + [0, 1, 2, 3, 4].map(i => slot(f[i], false, i)).join('');
   const s = stats(c, f), left = CAP - s.sal;
   const m = $('#meter'); m.classList.toggle('over', left < 0); m.firstElementChild.style.width = Math.min(100, s.sal / CAP * 100) + '%';
-  $('#tot').innerHTML = `<div>${money(s.sal)}<small>salary used</small></div><div style="color:${left < 0 ? 'var(--acc)' : 'inherit'}">${left < 0 ? '-' : ''}${money(Math.abs(left))}<small>${left < 0 ? 'over the cap' : 'left'}</small></div><div>${f1(s.proj)}<small>projected pts</small></div><div>${f1(s.ceil)}<small>ceiling</small></div>`;
+  $('#tot').innerHTML = `<div>${money(s.sal)}<small>salary used</small></div><div style="color:${left < 0 ? 'var(--bad)' : 'inherit'}">${left < 0 ? '-' : ''}${money(Math.abs(left))}<small>${left < 0 ? 'over the cap' : 'left'}</small></div><div>${f1(s.proj)}<small>projected pts</small></div><div>${f1(s.ceil)}<small>ceiling</small></div>`;
   const w = [];
   if (left < 0) w.push(`You're ${money(-left)} over the cap. Try the captain swap options.`);
   if (s.all.length === 6 && new Set(s.all.map(p => p.t)).size < 2) w.push('DraftKings requires at least one player from each team.');
@@ -566,7 +697,7 @@ function suggest(){
   SUG = out;
   $('#sugg').innerHTML = out.map((o, i) => {
     const d = describe(o.L);
-    return `<div class="card"><h3>${esc(o.title)}</h3>
+    return `<div class="card"><span class="kicker">Suggested lineup ${i + 1} of ${out.length}</span><h3>${esc(o.title)}</h3>
       <ol>${[o.L.c, ...o.L.fl].map((p, j) => `<li><span>${j === 0 ? '<span class="cbadge">CPT</span>' : ''}<b>${esc(p.n)}</b> ${esc(p.t)} ${esc(p.pos)}</span><span>${money(p.sal * (j === 0 ? MULT : 1))}${p.est ? '*' : ''}</span></li>`).join('')}</ol>
       <p class="why">${esc(d.text)}</p>
       <div class="nums"><span>${money(d.sal)} used</span><span>${money(CAP - d.sal)} left</span><span>Proj ${f1(d.proj)}</span><span>Ceiling ${f1(d.ceil)}</span></div>
@@ -650,14 +781,14 @@ document.addEventListener('click', e => {
   else if (b.id === 'shcancel') closeSheet();
   else if (b.dataset.rm){ push(); const id = +b.dataset.rm; if (lineup.c === id) lineup.c = null; lineup.f = lineup.f.filter(x => x !== id); save(); renderLineup(); renderList(); }
   else if (b.dataset.sw) swapTo(+b.dataset.sw);
-  else if (b.dataset.use){ const L = SUG[+b.dataset.use].L; push(); lineup = {c: L.c.id, f: L.fl.map(p => p.id)}; save(); renderLineup(); renderList(); flash('Lineup loaded into the builder.'); }
+  else if (b.dataset.use){ const L = SUG[+b.dataset.use].L; push(); lineup = {c: L.c.id, f: L.fl.map(p => p.id)}; save(); renderLineup(); renderList(); flash('Lineup loaded into the builder.', {label: 'Undo', run: undo}); }
   else if (b.dataset.t != null){ team = b.dataset.t; teamSeg(); renderList(); }
   else if (b.dataset.pos != null) setView({pos: b.dataset.pos});
   else if (b.dataset.view) setView({view: b.dataset.view});
   else if (b.id === 'freset') setView({pos: '', tags: [], max: '', hideOut: true});
   else if (b.id === 'bswap'){ swapOpen = !swapOpen; renderLineup(); }
   else if (b.id === 'bclear'){ push(); lineup = {c: null, f: []}; save(); renderLineup(); renderList(); }
-  else if (b.id === 'bundo'){ if (hist.length){ lineup = JSON.parse(hist.pop()); save(); renderLineup(); renderList(); } else flash('Nothing to undo.'); }
+  else if (b.id === 'bundo'){ if (!undo()) flash('Nothing to undo.'); }
   else if (b.id === 'breset'){ store.del('sd-game'); $('#fcsv').value = ''; $('#fdk').value = ''; setup(BUILT); $('#loadmsg').textContent = "Back to this week's game."; }
   else if (b.id === 'bcopy'){
     const c = byId[lineup.c], f = lineup.f.map(id => byId[id]), s = stats(c, f);
@@ -773,5 +904,25 @@ document.addEventListener('click', e => { const b = e.target.closest('#themeseg 
   <p class="note">Short on time? Skip the file and just tap any price on this page to type in the real one.</p>
   <form method="dialog"><button type="submit">Got it</button></form>
 </dialog>
+<div class="keypop" id="key" popover role="dialog" aria-label="Key">
+<h4>Numbers</h4>
+<dl><dt>Proj</dt><dd>Projected DraftKings points</dd><dt>Ceil</dt><dd>Ceiling: a big-night number</dd><dt>Val</dt><dd>Projected points per $1,000 of salary</dd><dt>Snaps</dt><dd>Share of team plays, last 4 games</dd><dt>RZ</dt><dd>Red-zone chances, last 4 games</dd></dl>
+<h4>Status</h4>
+<dl><dt><span class="st q">Q</span></dt><dd>Questionable</dd><dt><span class="st">D</span></dt><dd>Doubtful</dd><dt><span class="st">OUT</span></dt><dd>Out</dd><dt><span class="st">IR</span></dt><dd>Injured reserve</dd><dt><span class="st">PUP</span></dt><dd>Physically unable to perform</dd></dl>
+<h4>Our picks</h4>
+<dl class="picks"><dd><span class="tag t-c">Trophy buck</span>biggest ceiling, captain material</dd><dd><span class="tag t-w">Lone wolf</span>underdog with upside, few will pick him</dd><dd><span class="tag t-v">Bargain tag</span>most points per $1,000</dd><dd><b>Runs with the pack</b>: a QB stacked with his own receivers</dd><dd><span class="cbadge">CPT</span>Captain: 1.5x points, 1.5x salary</dd><dd><span class="est">est.</span>estimated salary, not DraftKings'</dd></dl>
+</div>
+<dialog class="help scoring" id="hscore" aria-labelledby="sct">
+<h3 id="sct">How Showdown scores</h3>
+<form method="dialog"><button type="submit" class="dlg-x" aria-label="Close">✕</button></form>
+<p>Six players from <b>both teams</b>: 1 Captain + 5 FLEX, $50,000 cap. Your Captain earns <span class="x15">1.5x</span> every stat below and costs 1.5x salary. A player can't be your Captain and a FLEX. Each player locks at his team's kickoff.</p>
+<table><thead><tr><th>Offense</th><th></th></tr></thead><tbody>
+<tr><td>Passing TD</td><td>+4</td></tr><tr><td>Rushing or receiving TD</td><td>+6</td></tr><tr><td>Return or fumble-recovery TD</td><td>+6</td></tr><tr><td>Every 25 passing yards</td><td>+1</td></tr><tr><td>Every 10 rushing or receiving yards</td><td>+1</td></tr><tr><td>Reception</td><td>+1</td></tr><tr><td>300+ passing / 100+ rushing / 100+ receiving game</td><td>+3</td></tr><tr><td>2-point conversion</td><td>+2</td></tr><tr><td>Interception thrown, fumble lost</td><td class="neg">−1</td></tr></tbody></table>
+<details><summary>Kicker</summary><table><tbody><tr><td>Extra point</td><td>+1</td></tr><tr><td>FG 0–39 / 40–49 / 50+ yards</td><td>+3 / +4 / +5</td></tr></tbody></table></details>
+<details><summary>Defense / Special teams</summary><table><tbody><tr><td>Sack</td><td>+1</td></tr><tr><td>Interception, fumble recovery, safety, blocked kick</td><td>+2</td></tr><tr><td>Return, interception or fumble TD</td><td>+6</td></tr><tr><td>Points allowed 0 / 1–6 / 7–13 / 14–20</td><td>+10 / +7 / +4 / +1</td></tr><tr><td>Points allowed 21–27 / 28–34 / 35+</td><td>0 / <span class="neg">−1</span> / <span class="neg">−4</span></td></tr></tbody></table></details>
+<p class="note">From DraftKings' NFL Showdown Captain Mode rules. Kickers only score extra points and field goals.</p>
+<form method="dialog"><button type="submit">Got it</button></form>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
 </body>
 </html>
