@@ -3,3 +3,9 @@ Chris Rodriguez Jr. was announced inactive at 6:45 PM. Final pick re-run with hi
 Final overrides (in the frozen projections): Rudolph 13.0; Chris Rodriguez Jr. 0 and CJ Williams 0 (inactive).
 Process lesson: v1 would have carried a zero from an inactive player. Always recheck the 90-minute inactives list before lock.
 Nicole entered her own lineup in the same contest; add it and contest results after the game.
+
+Context at lock (things the model does NOT account for):
+- Weather: heavy rain, flood watch, wind ~10 mph, possible lightning delays. The model ignores weather. Research says rain is a stronger under signal than cold (rain games averaged ~41.8 pts, 58% unders).
+- Bhayshul Tuten returning from an ankle/foot injury after missing 2 games (research: foot/ankle injuries cut pass-catcher/RB output ~15-25%).
+- Chris Rodriguez Jr. inactive.
+Grading check: do rain (passing down, rushing up, kicking down) and Tuten's return explain the biggest misses?
