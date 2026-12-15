@@ -17,6 +17,8 @@ import json
 import re
 from pathlib import Path
 
+import lineup_tags as lt
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 PRACTICE = ROOT / "practice"
@@ -68,7 +70,20 @@ def pct(x):
     return "" if x in (None, "") else f"{float(x):.0%}"
 
 
-def lineup_block(lu, graded):
+def tag_line(t):
+    if not t:
+        return ''
+    bits = [f"Captain: {t['cpt_pos']} ({t['cpt_team']}{', favorite' if t['cpt_favorite'] else ', underdog' if t['cpt_favorite'] is False else ''})"]
+    if t['split_fav_dog']:
+        bits.append(f"split {t['split_fav_dog']} favorite-underdog")
+    bits.append(f"{t['k_dst']} kicker/defense")
+    if t['salary_left'] is not None:
+        bits.append(f"${t['salary_left']:,} left")
+    bits.append(f"{t['chalk']} obvious, {t['contrarian']} off-the-radar picks")
+    return '<p class="tags">' + e(' · '.join(bits)) + '</p>'
+
+
+def lineup_block(lu, graded, g=None):
     """One lineup: label, total, and its six players."""
     rows = []
     for p in lu["players"]:
@@ -82,7 +97,9 @@ def lineup_block(lu, graded):
         tot = f'<span class="mute">projected {sum(p["proj"] * (1.5 if p["cpt"] else 1) for p in lu["players"]):.1f}</span>'
     return (f'<div class="lu{" best" if lu["label"] == "Hindsight best" else ""}">'
             f'<div class="luh"><span class="lbl">{e(lu["label"])}</span><span>{tot}</span></div>'
-            f'<ul class="pl">{"".join(rows)}</ul></div>')
+            f'<ul class="pl">{"".join(rows)}</ul>'
+            + (tag_line(lt.tag(lu["players"][0]["name"], [p["name"] for p in lu["players"][1:]], g)) if g else "")
+            + '</div>')
 
 
 def frozen_proj(gdir):
@@ -132,6 +149,7 @@ def live_card(gdir):
     grade = json.loads((gdir / "grade.json").read_text()) if (gdir / "grade.json").exists() else None
     notes = (gdir / "notes.md").read_text() if (gdir / "notes.md").exists() else ""
     contest = (read_csv(gdir / "contest.csv") or [{}])[0]
+    g = lt.load_game(gdir)
     parts = [f'<article class="card" id="{e(gid)}"><h2 class="sr">{e(matchup)}, {e(wk)}</h2>']
     if grade:
         ours = [l for l in grade["lineups"] if l["label"] not in ("Hindsight best", "Top-projection lineup")]
@@ -140,7 +158,7 @@ def live_card(gdir):
             top = max(ours, key=lambda l: l["points"])
             parts.append(f'<p class="win">Best of our lineups: <b>{e(top["label"])}</b> with {top["points"]:.1f} points.</p>')
         lus = ours + [l for l in grade["lineups"] if l["label"] == "Hindsight best"]
-        parts.append('<details class="lud"><summary>Show the lineups</summary><div class="lus">' + "".join(lineup_block(l, True) for l in lus) + "</div></details>")
+        parts.append('<details class="lud"><summary>Show the lineups</summary><div class="lus">' + "".join(lineup_block(l, True, g) for l in lus) + "</div></details>")
         if not grade["salaries"]:
             parts.append('<p class="mute small">No DraftKings prices were saved, so "best possible" ignores the salary cap.</p>')
         better = "better" if grade["mae"] < grade["naive_mae"] else "worse"
@@ -162,7 +180,7 @@ def live_card(gdir):
             lus.append(dict(label=r["label"], players=[dict(name=n, cpt=i == 0, proj=proj.get(n, 0), actual=0)
                                                         for i, n in enumerate(names)]))
         parts.append(scoreboard(gid, None, lus, False))
-        parts.append('<details class="lud"><summary>Show the lineups</summary><div class="lus">' + "".join(lineup_block(l, False) for l in lus) + "</div></details>")
+        parts.append('<details class="lud"><summary>Show the lineups</summary><div class="lus">' + "".join(lineup_block(l, False, g) for l in lus) + "</div></details>")
         parts.append('<p class="mute small">Numbers are the model\'s projections. Real points appear the morning after the game.</p>')
     if contest:
         bits = [f"{k.replace('_', ' ')}: {v}" for k, v in contest.items() if v]
@@ -171,6 +189,50 @@ def live_card(gdir):
         parts.append(f'<details><summary>Notes at lock</summary><div class="notes">{notes_html(notes)}</div></details>')
     parts.append("</article>")
     return "".join(parts)
+
+
+def patterns(dirs):
+    """Running summary of winning/leading lineups vs research priors and vs our own lineups."""
+    win, ours = [], []
+    for d in dirs:
+        g = lt.load_game(d)
+        for r in read_csv(d / "lineups.csv"):
+            t = lt.tag(r["cpt"], [r[f"flex{i}"] for i in range(1, 6)], g)
+            lab = r["label"].lower()
+            if "winner" in lab or "leader" in lab:
+                win.append(t)
+            elif "v1" not in lab:
+                ours.append(t)
+    if not win:
+        return "<p>No winning lineups logged yet.</p>"
+    P = lt.PRIORS
+
+    def share(ts, f):
+        v = [f(t) for t in ts]
+        v = [x for x in v if x is not None]
+        return f"{sum(v)} of {len(v)}" if v else "-"
+
+    def med_left(ts):
+        v = sorted(t["salary_left"] for t in ts if t["salary_left"] is not None)
+        return f"${v[len(v) // 2]:,}" if v else "-"
+
+    cpos = lambda ts: ", ".join(f"{k} {sum(t['cpt_pos'] == k for t in ts)}" for k in
+                                sorted({t["cpt_pos"] for t in ts})) or "-"
+    rows = [
+        ("Captain position", cpos(win), "WR 33%, RB 28%, QB 21%, TE 9%, DST 6%, K 3%", cpos(ours)),
+        ("Captain from the betting favorite", share(win, lambda t: t["cpt_favorite"]), f'{P["cpt_favorite"]}%', share(ours, lambda t: t["cpt_favorite"])),
+        ("Has a kicker", share(win, lambda t: t["has_k"]), f'{P["has_k"]}%', share(ours, lambda t: t["has_k"])),
+        ("Has a defense", share(win, lambda t: t["has_dst"]), f'{P["has_dst"]}%', share(ours, lambda t: t["has_dst"])),
+        ("Used the full $50,000", share(win, lambda t: None if t["salary_left"] is None else t["salary_left"] == 0), f'{P["full_cap"]}%', share(ours, lambda t: None if t["salary_left"] is None else t["salary_left"] == 0)),
+        ("Typical salary left", med_left(win), f'${P["median_left"]:,}', med_left(ours)),
+        ("Off-the-radar picks (avg)", f'{sum(t["contrarian"] for t in win) / len(win):.1f}', "at least 1 low-owned player in most winners", f'{sum(t["contrarian"] for t in ours) / len(ours):.1f}' if ours else "-"),
+    ]
+    body = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td></tr>" for a, b, c, d in rows)
+    return (f'<p class="small">Hints, not conclusions: <b>{len(win)} winning lineup{"s" if len(win) != 1 else ""}</b> so far. '
+            'The research column comes from a study of 163 Showdown games (2024 to 2026). '
+            '"Off-the-radar" means outside the model\'s top 6 players until we log real ownership from DraftKings.</p>'
+            '<div class="tw"><table><thead><tr><th>Pattern</th><th>Winners so far</th><th>Research</th><th>Our lineups</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>')
 
 
 def main():
@@ -204,7 +266,7 @@ def main():
                     f'the model was closer in {wins} of {len(bt)} games.</p>'
                     '<div class="tw"><table><thead><tr><th>Final</th><th>Model miss</th><th>Season avg miss</th>'
                     f'<th>Top 6 right</th><th>Model\'s #1 finished</th></tr></thead><tbody>{bt_rows}</tbody></table></div></details>')
-    page = TEMPLATE.replace("{{CARDS}}", cards).replace("{{SUMMARY}}", summary).replace(
+    page = TEMPLATE.replace("{{PATTERNS}}", patterns(dirs)).replace("{{CARDS}}", cards).replace("{{SUMMARY}}", summary).replace(
         "{{BACKTEST}}", bt_block)
     OUT.write_text(page, encoding="utf-8")
     print(f"Wrote {OUT} ({len(dirs)} practice games)")
@@ -257,6 +319,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .notes p,.notes ul{margin:6px 0}
 .contest{margin:10px 0 0}
+.tags{font-size:13px;color:var(--mute);margin:6px 0 0}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -317,6 +380,7 @@ th{font-size:14px}
 <section aria-labelledby="sc"><h2 id="sc" class="sec" style="margin-top:0">Scorecard</h2>{{SUMMARY}}
 <p class="small mute">One game tells us very little. Football swings a lot from week to week, so look for patterns after six or more games.</p>
 {{BACKTEST}}</section>
+<section aria-labelledby="pt"><h2 id="pt" class="sec">What winning lineups have in common</h2>{{PATTERNS}}</section>
 <h2 class="sec">Games</h2>
 {{CARDS}}
 <footer>Real points come from free nflverse stats, scored with DraftKings Showdown rules.</footer>
