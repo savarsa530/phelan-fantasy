@@ -14,6 +14,7 @@ Usage: python build_tests_page.py            -> writes ../tests.html
 import csv
 import html
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -89,23 +90,57 @@ def frozen_proj(gdir):
     return {r["player"]: float(r["proj_used"] or 0) for r in rows}
 
 
+def short_label(label):
+    """'Steph final (after inactives)' -> 'Steph final'; 'Nicole (Phelan)' -> 'Nicole'."""
+    return label.split("(")[0].strip() or label
+
+
+def scoreboard(gid, grade, lus, graded):
+    """Scoreboard header: teams and final score, then each locked lineup's points."""
+    season, week, away, home = gid.split("_")
+    a_sc = h_sc = "--"
+    if graded:
+        m = re.match(r"\s*(\w+)\s+(\d+)\s*@\s*(\w+)\s+(\d+)", grade.get("final", ""))
+        if m:
+            away, a_sc, home, h_sc = m.groups()
+    status = "Final" if graded else "Locked"
+    entries = []
+    for lu in lus:
+        if graded:
+            pts = lu["points"]
+        else:
+            pts = sum(p["proj"] * (1.5 if p["cpt"] else 1) for p in lu["players"])
+        name = "Best possible" if lu["label"] == "Hindsight best" else short_label(lu["label"])
+        entries.append((name, pts, lu["label"] == "Hindsight best"))
+    ours = [x for x in entries if not x[2]]
+    top = max((x[1] for x in ours), default=None)
+    cells = "".join(
+        f'<div class="sbe{" lead" if graded and pts == top and not best else ""}{" ghost" if best else ""}">'
+        f'<span class="sbn">{e(name)}</span><span class="sbp">{pts:.1f}</span></div>'
+        for name, pts, best in entries)
+    lead = "" if graded else '<span class="sbk">Projected points</span>'
+    return (f'<div class="sb" role="group" aria-label="{e(away)} at {e(home)} scoreboard">'
+            f'<div class="sbt"><span>Week {int(week)} · {e(season)}</span><span class="sbs{" live" if not graded else ""}">{status}</span></div>'
+            f'<div class="sbg"><span class="sbteam">{e(away)}</span><span class="sbsc">{e(a_sc)}</span>'
+            f'<span class="sbat">@</span><span class="sbsc">{e(h_sc)}</span><span class="sbteam">{e(home)}</span></div>'
+            f'{lead}<div class="sbes">{cells}</div></div>')
+
+
 def live_card(gdir):
     gid = gdir.name
     matchup, wk = game_title(gid)
     grade = json.loads((gdir / "grade.json").read_text()) if (gdir / "grade.json").exists() else None
     notes = (gdir / "notes.md").read_text() if (gdir / "notes.md").exists() else ""
     contest = (read_csv(gdir / "contest.csv") or [{}])[0]
-    parts = [f'<article class="card" id="{e(gid)}"><div class="ch"><div><h2>{e(matchup)}</h2>'
-             f'<div class="mute">{e(wk)}</div></div>']
+    parts = [f'<article class="card" id="{e(gid)}"><h2 class="sr">{e(matchup)}, {e(wk)}</h2>']
     if grade:
-        parts.append(f'<span class="pill done">Graded</span></div>')
-        parts.append(f'<p class="final">Final: <b>{e(grade["final"])}</b></p>')
         ours = [l for l in grade["lineups"] if l["label"] not in ("Hindsight best", "Top-projection lineup")]
+        parts.append(scoreboard(gid, grade, ours + [l for l in grade["lineups"] if l["label"] == "Hindsight best"], True))
         if len(ours) > 1:
             top = max(ours, key=lambda l: l["points"])
             parts.append(f'<p class="win">Best of our lineups: <b>{e(top["label"])}</b> with {top["points"]:.1f} points.</p>')
         lus = ours + [l for l in grade["lineups"] if l["label"] == "Hindsight best"]
-        parts.append('<div class="lus">' + "".join(lineup_block(l, True) for l in lus) + "</div>")
+        parts.append('<details class="lud"><summary>Show the lineups</summary><div class="lus">' + "".join(lineup_block(l, True) for l in lus) + "</div></details>")
         if not grade["salaries"]:
             parts.append('<p class="mute small">No DraftKings prices were saved, so "best possible" ignores the salary cap.</p>')
         better = "better" if grade["mae"] < grade["naive_mae"] else "worse"
@@ -120,14 +155,14 @@ def live_card(gdir):
             + "".join(f'<li>{e(m["player"])} ({e(m["team"])} {e(m["pos"])}): expected {m["proj"]:.1f}, scored {m["actual"]:.1f}</li>'
                       for m in grade["misses"]) + "</ul></details>")
     else:
-        parts.append('<span class="pill lock">Locked, waiting for results</span></div>')
         proj = frozen_proj(gdir)
         lus = []
         for r in read_csv(gdir / "lineups.csv"):
             names = [r["cpt"]] + [r[f"flex{i}"] for i in range(1, 6)]
             lus.append(dict(label=r["label"], players=[dict(name=n, cpt=i == 0, proj=proj.get(n, 0), actual=0)
                                                         for i, n in enumerate(names)]))
-        parts.append('<div class="lus">' + "".join(lineup_block(l, False) for l in lus) + "</div>")
+        parts.append(scoreboard(gid, None, lus, False))
+        parts.append('<details class="lud"><summary>Show the lineups</summary><div class="lus">' + "".join(lineup_block(l, False) for l in lus) + "</div></details>")
         parts.append('<p class="mute small">Numbers are the model\'s projections. Real points appear the morning after the game.</p>')
     if contest:
         bits = [f"{k.replace('_', ' ')}: {v}" for k, v in contest.items() if v]
@@ -246,6 +281,26 @@ h1,h2,h3{font-family:"Stardos Stencil",Georgia,serif;font-weight:700;letter-spac
 .cp{font:800 11px 'Public Sans',sans-serif;letter-spacing:.05em;border-radius:3px}
 .pill{border-radius:3px;font-size:13px}
 th{font-size:14px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card{position:relative}
+.sb{margin:-16px -16px 14px;border-radius:7px 7px 0 0;color:#fff;padding:10px 14px 12px;
+  background:#0a0d12 radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/6px 6px;
+  border-bottom:4px solid var(--acc);box-shadow:inset 0 0 0 3px #1d2533,inset 0 0 0 4px #000}
+.sbt{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#c9d1dc;letter-spacing:.04em;text-transform:uppercase}
+.sbs{background:#1f2836;border-radius:3px;padding:1px 8px;color:#fff}.sbs.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b4d;margin-right:6px;vertical-align:1px;box-shadow:0 0 6px #ff3b4d}
+.sbg{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:10px;margin:8px 0 6px}
+.sbteam{font:800 22px/1 "Public Sans",sans-serif;letter-spacing:.04em}.sbteam:last-child{text-align:right}
+.sbsc{min-width:62px;text-align:center;background:#000;border:1px solid #2a3343;border-radius:4px;padding:4px 6px;font:800 34px/1 "Public Sans",sans-serif;font-variant-numeric:tabular-nums;color:#ffb21a;text-shadow:0 0 10px rgba(255,178,26,.55)}
+.sbat{color:#8995a6;font-weight:700}
+.sbk{display:block;font-size:12px;color:#9aa6b6;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 4px}
+.sbes{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+.sbe{background:#000;border:1px solid #2a3343;border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;gap:2px}
+.sbn{font-size:13px;font-weight:600;color:#d6dde7;line-height:1.2}
+.sbp{font:800 24px/1 "Public Sans",sans-serif;font-variant-numeric:tabular-nums;color:#ff5466;text-shadow:0 0 8px rgba(255,84,102,.5)}
+.sbe.lead{border-color:#ffb21a}.sbe.lead .sbp{color:#ffb21a;text-shadow:0 0 8px rgba(255,178,26,.55)}
+.sbe.ghost .sbp{color:#9aa6b6;text-shadow:none}
+.lud{margin-top:0;border-top:0;padding-top:0}
 </style>
 </head>
 <body>
