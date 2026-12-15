@@ -1,0 +1,575 @@
+{
+ "game_id": "2026_14_PIT_JAX",
+ "final": "PIT 9 @ JAX 27",
+ "line": "spread +5.5 (home), total 37.5",
+ "total_pts": 36,
+ "note": "",
+ "salaries": true,
+ "mae": 2.68,
+ "bias": -0.16,
+ "spearman": 0.804,
+ "naive_mae": 3.64,
+ "naive_spearman": 0.642,
+ "top6_overlap": 2,
+ "top_proj": "Trevor Lawrence",
+ "top_proj_finish": 8,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Jakobi Meyers",
+   "flex": [
+    "Bhayshul Tuten",
+    "DK Metcalf",
+    "Chris Boswell",
+    "J.K. Dobbins",
+    "Josh Cameron"
+   ],
+   "points": 93.3,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Jakobi Meyers",
+     "cpt": true,
+     "proj": 8.78,
+     "actual": 23.8
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 11.55,
+     "actual": 13.9
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 7.45,
+     "actual": 12.1
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 11.0
+    },
+    {
+     "name": "J.K. Dobbins",
+     "cpt": false,
+     "proj": NaN,
+     "actual": 10.7
+    },
+    {
+     "name": "Josh Cameron",
+     "cpt": false,
+     "proj": 6.16,
+     "actual": 9.9
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Trevor Lawrence",
+   "flex": [
+    "Mason Rudolph",
+    "Bhayshul Tuten",
+    "Cam Little",
+    "Chris Boswell",
+    "Pat Freiermuth"
+   ],
+   "points": 65.74,
+   "pct": 0.705,
+   "players": [
+    {
+     "name": "Trevor Lawrence",
+     "cpt": true,
+     "proj": 15.2,
+     "actual": 9.2
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 13.0,
+     "actual": 8.84
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 11.55,
+     "actual": 13.9
+    },
+    {
+     "name": "Cam Little",
+     "cpt": false,
+     "proj": 9.15,
+     "actual": 9.0
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 11.0
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 6.75,
+     "actual": 9.2
+    }
+   ]
+  },
+  {
+   "label": "Steph final (after inactives)",
+   "cpt": "Trevor Lawrence",
+   "flex": [
+    "Mason Rudolph",
+    "Bhayshul Tuten",
+    "Jakobi Meyers",
+    "Pat Freiermuth",
+    "Max Hurleman"
+   ],
+   "points": 69.54,
+   "pct": 0.745,
+   "players": [
+    {
+     "name": "Trevor Lawrence",
+     "cpt": true,
+     "proj": 15.2,
+     "actual": 9.2
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 13.0,
+     "actual": 8.84
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 11.55,
+     "actual": 13.9
+    },
+    {
+     "name": "Jakobi Meyers",
+     "cpt": false,
+     "proj": 8.78,
+     "actual": 23.8
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 6.75,
+     "actual": 9.2
+    },
+    {
+     "name": "Max Hurleman",
+     "cpt": false,
+     "proj": 6.47,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Steph v1 (before inactives; had Rodriguez)",
+   "cpt": "Trevor Lawrence",
+   "flex": [
+    "Mason Rudolph",
+    "Bhayshul Tuten",
+    "Cam Little",
+    "Chris Rodriguez Jr.",
+    "Max Hurleman"
+   ],
+   "points": 45.54,
+   "pct": 0.488,
+   "players": [
+    {
+     "name": "Trevor Lawrence",
+     "cpt": true,
+     "proj": 15.2,
+     "actual": 9.2
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 13.0,
+     "actual": 8.84
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 11.55,
+     "actual": 13.9
+    },
+    {
+     "name": "Cam Little",
+     "cpt": false,
+     "proj": 9.15,
+     "actual": 9.0
+    },
+    {
+     "name": "Chris Rodriguez Jr.",
+     "cpt": false,
+     "proj": 0.0,
+     "actual": 0.0
+    },
+    {
+     "name": "Max Hurleman",
+     "cpt": false,
+     "proj": 6.47,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Nicole (Phelan)",
+   "cpt": "Trevor Lawrence",
+   "flex": [
+    "JAX DST",
+    "Chris Boswell",
+    "Jakobi Meyers",
+    "Brenton Strange",
+    "Jaylen Warren"
+   ],
+   "points": 67.0,
+   "pct": 0.718,
+   "players": [
+    {
+     "name": "Trevor Lawrence",
+     "cpt": true,
+     "proj": 15.2,
+     "actual": 9.2
+    },
+    {
+     "name": "JAX DST",
+     "cpt": false,
+     "proj": 6.08,
+     "actual": 9.0
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 11.0
+    },
+    {
+     "name": "Jakobi Meyers",
+     "cpt": false,
+     "proj": 8.78,
+     "actual": 23.8
+    },
+    {
+     "name": "Brenton Strange",
+     "cpt": false,
+     "proj": 6.46,
+     "actual": 0.0
+    },
+    {
+     "name": "Jaylen Warren",
+     "cpt": false,
+     "proj": 8.2,
+     "actual": 9.4
+    }
+   ]
+  },
+  {
+   "label": "Mid-game 1st place (Dobbins CPT)",
+   "cpt": "J.K. Dobbins",
+   "flex": [
+    "Jaylen Warren",
+    "DK Metcalf",
+    "Jakobi Meyers",
+    "JAX DST",
+    "Chris Boswell"
+   ],
+   "points": 81.35,
+   "pct": 0.872,
+   "players": [
+    {
+     "name": "J.K. Dobbins",
+     "cpt": true,
+     "proj": NaN,
+     "actual": 10.7
+    },
+    {
+     "name": "Jaylen Warren",
+     "cpt": false,
+     "proj": 8.2,
+     "actual": 9.4
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 7.45,
+     "actual": 12.1
+    },
+    {
+     "name": "Jakobi Meyers",
+     "cpt": false,
+     "proj": 8.78,
+     "actual": 23.8
+    },
+    {
+     "name": "JAX DST",
+     "cpt": false,
+     "proj": 6.08,
+     "actual": 9.0
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 11.0
+    }
+   ]
+  },
+  {
+   "label": "Tournament winner (1st Dawgs16)",
+   "cpt": "Jakobi Meyers",
+   "flex": [
+    "Bhayshul Tuten",
+    "DK Metcalf",
+    "Cam Little",
+    "Chris Boswell",
+    "J.K. Dobbins"
+   ],
+   "points": 92.4,
+   "pct": 0.99,
+   "players": [
+    {
+     "name": "Jakobi Meyers",
+     "cpt": true,
+     "proj": 8.78,
+     "actual": 23.8
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 11.55,
+     "actual": 13.9
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 7.45,
+     "actual": 12.1
+    },
+    {
+     "name": "Cam Little",
+     "cpt": false,
+     "proj": 9.15,
+     "actual": 9.0
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 11.0
+    },
+    {
+     "name": "J.K. Dobbins",
+     "cpt": false,
+     "proj": NaN,
+     "actual": 10.7
+    }
+   ]
+  },
+  {
+   "label": "Top-4 leader (2nd pigskinmaster)",
+   "cpt": "Jakobi Meyers",
+   "flex": [
+    "Bhayshul Tuten",
+    "DK Metcalf",
+    "Josh Cameron",
+    "Cam Little",
+    "Chris Boswell"
+   ],
+   "points": 91.6,
+   "pct": 0.982,
+   "players": [
+    {
+     "name": "Jakobi Meyers",
+     "cpt": true,
+     "proj": 8.78,
+     "actual": 23.8
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 11.55,
+     "actual": 13.9
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 7.45,
+     "actual": 12.1
+    },
+    {
+     "name": "Josh Cameron",
+     "cpt": false,
+     "proj": 6.16,
+     "actual": 9.9
+    },
+    {
+     "name": "Cam Little",
+     "cpt": false,
+     "proj": 9.15,
+     "actual": 9.0
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 11.0
+    }
+   ]
+  },
+  {
+   "label": "Top-4 leader (3rd scullen10)",
+   "cpt": "Jakobi Meyers",
+   "flex": [
+    "Bhayshul Tuten",
+    "DK Metcalf",
+    "Cam Little",
+    "Pat Freiermuth",
+    "Chris Boswell"
+   ],
+   "points": 90.9,
+   "pct": 0.974,
+   "players": [
+    {
+     "name": "Jakobi Meyers",
+     "cpt": true,
+     "proj": 8.78,
+     "actual": 23.8
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 11.55,
+     "actual": 13.9
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 7.45,
+     "actual": 12.1
+    },
+    {
+     "name": "Cam Little",
+     "cpt": false,
+     "proj": 9.15,
+     "actual": 9.0
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 6.75,
+     "actual": 9.2
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 11.0
+    }
+   ]
+  },
+  {
+   "label": "Top-4 leader (4th mrbearhere)",
+   "cpt": "Jakobi Meyers",
+   "flex": [
+    "Bhayshul Tuten",
+    "Mason Rudolph",
+    "DK Metcalf",
+    "Pat Freiermuth",
+    "Chris Boswell"
+   ],
+   "points": 90.74,
+   "pct": 0.973,
+   "players": [
+    {
+     "name": "Jakobi Meyers",
+     "cpt": true,
+     "proj": 8.78,
+     "actual": 23.8
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 11.55,
+     "actual": 13.9
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 13.0,
+     "actual": 8.84
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 7.45,
+     "actual": 12.1
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 6.75,
+     "actual": 9.2
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 11.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Jakobi Meyers",
+   "team": "JAX",
+   "pos": "WR",
+   "proj": 8.78,
+   "actual": 23.8
+  },
+  {
+   "player": "Max Hurleman",
+   "team": "PIT",
+   "pos": "WR",
+   "proj": 6.47,
+   "actual": 0.0
+  },
+  {
+   "player": "Brenton Strange",
+   "team": "JAX",
+   "pos": "TE",
+   "proj": 6.46,
+   "actual": 0.0
+  },
+  {
+   "player": "Trevor Lawrence",
+   "team": "JAX",
+   "pos": "QB",
+   "proj": 15.2,
+   "actual": 9.2
+  },
+  {
+   "player": "DK Metcalf",
+   "team": "PIT",
+   "pos": "WR",
+   "proj": 7.45,
+   "actual": 12.1
+  }
+ ],
+ "contest": {
+  "contest": "NFL Showdown $50K First Down [20 Entry Max]",
+  "entries": 59453,
+  "entry_fee": 1,
+  "winning_score": 92.4,
+  "steph_score": 69.54,
+  "steph_place": 19093,
+  "steph_won": 0,
+  "nicole_score": null
+ }
+}

@@ -143,6 +143,12 @@ def scoreboard(gid, grade, lus, graded):
             f'{lead}<div class="sbes">{cells}</div></div>')
 
 
+def is_ref(label):
+    """Other players' lineups we log for comparison, not ours."""
+    lab = label.lower()
+    return any(w in lab for w in ("winner", "leader", "place"))
+
+
 def live_card(gdir):
     gid = gdir.name
     matchup, wk = game_title(gid)
@@ -152,7 +158,8 @@ def live_card(gdir):
     g = lt.load_game(gdir)
     parts = [f'<article class="card" id="{e(gid)}"><h2 class="sr">{e(matchup)}, {e(wk)}</h2>']
     if grade:
-        ours = [l for l in grade["lineups"] if l["label"] not in ("Hindsight best", "Top-projection lineup")]
+        ours = [l for l in grade["lineups"] if l["label"] not in ("Hindsight best", "Top-projection lineup")
+                and not is_ref(l["label"])]
         parts.append(scoreboard(gid, grade, ours + [l for l in grade["lineups"] if l["label"] == "Hindsight best"], True))
         if len(ours) > 1:
             top = max(ours, key=lambda l: l["points"])
@@ -201,7 +208,7 @@ def patterns(dirs):
             lab = r["label"].lower()
             if "winner" in lab or "leader" in lab:
                 win.append(t)
-            elif "v1" not in lab:
+            elif "v1" not in lab and not is_ref(lab):
                 ours.append(t)
     if not win:
         return "<p>No winning lineups logged yet.</p>"

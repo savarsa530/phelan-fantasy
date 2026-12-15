@@ -13,3 +13,4 @@ game_id,mode,final,total_pts,total_line,players,mae,bias,spearman,naive_mae,naiv
 2026_14_NYG_SEA,backtest,NYG 10 @ SEA 38,48,39.5,31,4.2,0.05,0.724,4.79,0.682,4,1,0.886,False,,
 2026_14_LA_SF,backtest,LA 12 @ SF 27,39,46.5,32,3.71,-1.11,0.679,4.84,0.545,4,1,0.916,False,,
 2026_14_BUF_GB,backtest,BUF 40 @ GB 37,77,51.5,33,4.25,0.75,0.682,4.28,0.687,5,2,0.955,False,,
+2026_14_PIT_JAX,live,PIT 9 @ JAX 27,36,37.5,32,2.68,-0.16,0.804,3.64,0.642,2,8,0.705,True,92.4,
