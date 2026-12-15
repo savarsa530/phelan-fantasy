@@ -289,12 +289,37 @@ def patterns(dirs):
                   "pick rates from DraftKings, \"outside the model's top 6\" stands in for \"few people picked\".",
                   f"Our lineups: {sum(t['contrarian'] for t in ours) / no:.1f} on average." if ours else "Our lineups: none logged yet."))
 
+    def frac(k, m):
+        return f"{k} of {m}" if m else "-"
+
+    def med(v):
+        v = sorted(v)
+        return f"${v[len(v) // 2]:,}" if v else "-"
+
+    top = cp.most_common(1)[0][0]
+    tw = [t for t in win if t["salary_left"] is not None]
+    trows = [
+        (f"{POS_NAME.get(top, top).capitalize()} as Captain", frac(cp[top], n), f'{P["cpt_pos"].get(top, 0):.0f}%', frac(oc.get(top, 0), no)),
+        ("Captain from the favored team", frac(sum(bool(t["cpt_favorite"]) for t in win), n), f'{P["cpt_favorite"]}%', frac(sum(bool(t["cpt_favorite"]) for t in ours), no)),
+        ("Used a kicker", frac(sum(t["has_k"] for t in win), n), f'{P["has_k"]}%', frac(sum(t["has_k"] for t in ours), no)),
+        ("Used a defense", frac(len(dw), n), f'{P["has_dst"]}%', frac(sum(t["has_dst"] for t in ours), no)),
+        ("Spent the full $50,000", frac(sum(t["salary_left"] == 0 for t in tw), len(tw)), f'{P["full_cap"]}%', frac(sum(t["salary_left"] == 0 for t in os_), len(os_))),
+        ("Salary left unspent (middle value)", med([t["salary_left"] for t in tw]), f'${P["median_left"]:,}', med([t["salary_left"] for t in os_])),
+        ("Players outside the model's top 6 (average)", f"{avg:.1f}", "at least 1 rarely picked", f"{sum(t['contrarian'] for t in ours) / no:.1f}" if ours else "-"),
+    ]
+    table = ('<div class="tw"><table><thead><tr><th>What we checked</th><th>Winners</th><th>Research</th>'
+             '<th>Our lineups</th></tr></thead><tbody>'
+             + "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td></tr>" for a, b, c, d in trows)
+             + '</tbody></table></div>'
+             f'<p class="small mute">Updates by itself each time a game is logged. Winners: {n} lineups from '
+             f'{len({t["game"] for t in win})} games. Our lineups: {no} (Steph\'s and Nicole\'s final entries).</p>')
+
     body = "".join(f'<li><b>{e(h)}</b><span class="small mute">{e(r)}</span><span class="small">{e(o)}</span></li>'
                    for h, r, o in items)
     return (f'<p class="small">Hints, not conclusions: this is based on <b>{n} winning lineup{"s" if n != 1 else ""}</b> so far, '
             'which is far too few to trust. Each line compares them with a study of 163 Showdown games (2024 to 2026) '
             'and with our own lineups.</p>'
-            f'<ul class="pat">{body}</ul>')
+            f'{table}<ul class="pat">{body}</ul>')
 
 
 def main():
