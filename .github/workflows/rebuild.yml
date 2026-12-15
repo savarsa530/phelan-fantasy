@@ -57,7 +57,7 @@ jobs:
       - name: Commit if the page changed
         run: |
           git add index.html data.json tests.html pipeline/web/data.json pipeline/output
-          if git diff --cached --quiet -- data.json tests.html; then
+          if git diff --cached --quiet -- data.json tests.html index.html; then
             echo "Page unchanged; nothing to publish."
             exit 0
           fi
