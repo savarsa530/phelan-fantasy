@@ -20,3 +20,4 @@ After the game: add her score/place, the winning score and cash line to contest.
 Mid-game snapshot (late 2nd quarter, 9:28 PM ET, PIT 6 @ JAX 10), from Steph's DK screen:
 - Steph's entry: 21.22 pts, 47,669th of 59,453 (Lawrence CPT only 0.90 so far).
 - Tournament leader (53.05 pts): CPT J.K. Dobbins (JAX RB), Jaylen Warren, DK Metcalf, Jakobi Meyers, Jaguars DST, Chris Boswell. A run-and-defense build, in line with the rain.
+- Model gap: Dobbins ($4,600) was only in the DK price file, not the depth-chart pool, so the model gave him no projection at all.
