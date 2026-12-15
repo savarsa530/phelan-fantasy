@@ -114,6 +114,7 @@ th{font-size:14px}
 .roster span{border:1px solid var(--line);border-radius:4px;text-align:center;padding:8px 2px;font-weight:800;font-size:14px}
 .roster span.c{background:var(--acc);color:#fff;border-color:var(--acc)}
 .ref{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:4px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none}.ref:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h3.opt{font-size:19px;margin:22px 0 10px;padding:6px 10px;border-left:4px solid var(--acc);background:light-dark(#fff,#0d1626)}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:4px;background:rgba(0,0,0,.25);border:1px solid var(--silver);text-decoration:none;font-weight:600}
 @media (max-width:420px){.roster{grid-template-columns:repeat(3,1fr)}}
@@ -125,7 +126,7 @@ th{font-size:14px}
 <a class="back" href="./">&larr; Showdown picks</a>
 <h1>New player guide</h1>
 <p>Never played DraftKings? Start here. This walks you from zero to a lineup entered in the Thursday night game, about 20 minutes start to finish.</p>
-<nav class="toc" aria-label="Sections"><a href="#account">1. Account &amp; app</a><a href="#game">2. The game</a><a href="#enter">3. Enter a lineup</a><a href="#picks">4. Use our picks</a></nav>
+<nav class="toc" aria-label="Sections"><a href="#account">1. Account &amp; app</a><a href="#game">2. The game</a><a href="#enter">3. Find the contest</a><a href="#pick6">4. Choose players</a><a href="#lock">5. Enter</a></nav>
 </div></header>
 <div class="turfband" aria-hidden="true"></div>
 <main class="band"><div class="wrap">
@@ -174,40 +175,53 @@ th{font-size:14px}
 </section>
 
 <section class="card" id="enter">
-<h2>3. Find the contest and enter</h2>
+<h2>3. Find the contest</h2>
 <ol class="steps">
 <li><h3>Go to the lobby and pick NFL</h3>
 <p>Open the app and tap <span class="tap">Lobby</span> (the home tab), then <span class="tap">NFL</span>.</p></li>
 <li><h3>Choose Showdown for Thursday's game</h3>
 <p>Near the top you'll see the game sets (DraftKings calls them slates). Tap the one that says <strong>Showdown</strong> and <strong>SF @ LAC</strong> with Thursday's date. Don't pick "Classic" or a multi-game slate.</p></li>
-<li><h3>Filter to $1</h3>
-<p>Tap <span class="tap">Filter</span> or the entry fee option and set it to <strong>$1</strong>. Look for the contest with the <strong>$50K</strong> prize. Tap it to see the prizes and how many people are in it, then <span class="tap">Draft Team</span> (or Enter).</p></li>
+<li><h3>Filter to $1 and open the contest</h3>
+<p>Tap <span class="tap">Filter</span> or the entry fee option and set it to <strong>$1</strong>. Look for the contest with the <strong>$50K</strong> prize. Tap it to see the prizes and how many people are in it, then <span class="tap">Draft Team</span> (or Enter). You'll land on an empty lineup: one CPT slot and five FLEX.</p></li>
+</ol>
+</section>
+
+<section class="card" id="pick6">
+<h2>4. Choose your 6 players</h2>
+<p>You have two ways to fill the lineup. Pick whichever you like.</p>
+
+<h3 class="opt">Option A: use our pick sheet</h3>
+<ol class="steps">
+<li><h3>Open the picks page</h3>
+<p>Go to <a href="./">the Showdown picks page</a> in your browser. On your phone, tap Share &rarr; <strong>Add to Home Screen</strong> so it's one tap away next week.</p></li>
+<li><h3>Grab a suggested lineup or tweak one</h3>
+<p>Tap <span class="tap">Use this lineup</span> on one of the suggested lineups. Or build your own from the ranked picks; each player has a one-line reason. The page keeps you under $50k, and if you end up a few hundred over, <span class="tap">Captain swap options</span> shows who to make Captain instead.</p></li>
+<li><h3>Copy it into DraftKings</h3>
+<p>Tap <span class="tap">Copy lineup</span>, go back to the DraftKings app, and add the same six players. Put the Captain in the <strong>CPT</strong> slot first, then the other five in FLEX. Each player shows up twice in the app's list (Captain price and Flex price), so tap the CPT slot before adding your Captain.</p></li>
+</ol>
+
+<h3 class="opt">Option B: pick them yourself</h3>
+<ol class="steps">
 <li><h3>Pick your Captain first</h3>
 <p>The top slot is <strong>CPT</strong>. Tap it, then tap <span class="tap">+</span> next to a player. Each player shows up twice in the list, once at Captain price and once at Flex price, so make sure you're adding him to the right slot.</p></li>
 <li><h3>Fill the 5 Flex spots</h3>
 <p>Tap <span class="tap">+</span> on five more players. Watch "Rem. Salary" (what's left of your $50k). If it goes negative, swap someone cheaper in. You can sort and filter the list by position or team.</p></li>
+</ol>
+</section>
+
+<section class="card" id="lock">
+<h2>5. Enter and lock it in</h2>
+<ol class="steps">
 <li><h3>Enter it</h3>
 <p>Tap <span class="tap">Enter</span> or <span class="tap">Submit</span>, then confirm the $1. You'll see it under <span class="tap">My Contests</span> &rarr; Upcoming.</p></li>
+<li><h3>Tell the group</h3>
+<p>Send your lineup to the group before kickoff. We grade the picks the next morning on the <a href="tests.html">Test runs</a> page to see if the data actually helps.</p></li>
 <li><h3>Check again before kickoff</h3>
 <p>About 90 minutes before the game, teams post who's sitting out. If one of your players is listed out, open My Contests, tap your lineup, tap <span class="tap">Edit</span> and swap him. You can change anything right up until 8:15 PM ET. After kickoff it's locked.</p></li>
 <li><h3>Watch it live</h3>
 <p>During the game, My Contests &rarr; Live shows your points and your place in real time.</p></li>
 </ol>
 <p class="small mute">App buttons move around now and then. If a label looks different, the steps still go in this order.</p>
-</section>
-
-<section class="card" id="picks">
-<h2>4. Use our pick sheet</h2>
-<ol class="steps">
-<li><h3>Open the picks page</h3>
-<p>Go to <a href="./">the Showdown picks page</a>. On your phone, tap Share &rarr; <strong>Add to Home Screen</strong> so it's one tap away.</p></li>
-<li><h3>Grab a lineup or build one</h3>
-<p>Tap <span class="tap">Use this lineup</span> on a suggested lineup, or build your own from the ranked picks. Each player has a one-line reason why. The page keeps you under $50k and doubles as a Captain-swap helper if you end up a few hundred over.</p></li>
-<li><h3>Copy it into DraftKings</h3>
-<p>Tap <span class="tap">Copy lineup</span> and enter the same six players in the app. Captain goes in the CPT slot.</p></li>
-<li><h3>Tell the group</h3>
-<p>Send your lineup to the group before kickoff. We grade the picks the next morning on the <a href="tests.html">Test runs</a> page to see if the data actually helps.</p></li>
-</ol>
 </section>
 
 <footer>Rules and limits come from DraftKings and can change; the app always has the final word. Must be of age and in an eligible state. Gambling problem? Call 1-800-GAMBLER.</footer>
