@@ -218,6 +218,12 @@ def build(args):
         for _, p in roster[roster.team == team].iterrows():
             ps = ts[ts.player_id == p.gsis_id]
             pw = ps[ps.week.isin(win)]
+            moved_from = ""
+            if ps.empty:
+                # newcomer (trade or signing): use his own games for his old team instead of nothing
+                ps = stats[stats.player_id == p.gsis_id].sort_values("week")
+                pw = ps.tail(args.lookback)
+                moved_from = "/".join(sorted(ps.team.dropna().unique()))
             n = len(pw)
             pg = lambda c: round(pw[c].sum() / n, 2) if n else np.nan
             rows.append(dict(
@@ -231,8 +237,8 @@ def build(args):
                 targets_pg=pg("targets"),
                 rec_pg=pg("receptions"),
                 rec_yds_pg=pg("receiving_yards"),
-                target_share_lN=round(pw.targets.sum() / team_tgts, 3) if team_tgts else np.nan,
-                rush_share_lN=round(pw.carries.sum() / team_carries, 3) if team_carries else np.nan,
+                target_share_lN=round(pw.targets.sum() / team_tgts, 3) if team_tgts and not moved_from else np.nan,
+                rush_share_lN=round(pw.carries.sum() / team_carries, 3) if team_carries and not moved_from else np.nan,
                 air_yards_share_lN=round(pw.air_yards_share.mean(), 3) if n else np.nan,
                 tds_lN=int(pw[["passing_tds", "rushing_tds", "receiving_tds"]].sum().sum()) if n else 0,
                 dk_pts_season_avg=round(ps.dk_pts.mean(), 2) if len(ps) else np.nan,
@@ -241,6 +247,7 @@ def build(args):
                 dk_pts_lN_min=round(pw.dk_pts.min(), 2) if n else np.nan,
                 last_week_played=int(ps.week.max()) if len(ps) else np.nan,
                 _win=tuple(win),
+                moved_from=moved_from,
             ))
     use = pd.DataFrame(rows)
     df = roster.merge(use, on="gsis_id", how="left")
@@ -346,6 +353,8 @@ def build(args):
             f.append(f"no games in last {args.lookback} team games - projection halved")
         elif r.pos != "DST" and r.games_lN < min(args.lookback, 2):
             f.append(f"only {int(r.games_lN)} recent games")
+        if r.get("moved_from"):
+            f.append(f"new to team - stats are from {r.moved_from}")
         if r.get("inj_status") in ("Out", "Doubtful", "Questionable"):
             f.append(f"{r.inj_status} ({r.inj_detail}) wk{int(r.inj_report_week)}")
         if r.pos == "QB" and r.depth_rank == 1 and r.games_lN < args.lookback:
