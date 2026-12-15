@@ -1,0 +1,7 @@
+# Games on the home page, one nflverse game id per line (find ids with: python build_slate.py --list-week 15).
+# Add a line to add a game; delete a line to take it off. Finished games can stay: they move to "Finished games".
+2026_15_SF_LAC
+2026_15_SEA_PHI
+2026_15_CHI_BUF
+2026_15_DET_MIN
+2026_15_NE_KC

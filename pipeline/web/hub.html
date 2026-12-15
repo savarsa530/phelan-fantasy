@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Showdown games · Phelan's Phantasy Phootball</title>
+<meta name="theme-color" content="#0b1220">
+<script src="site.js"></script>
+<link rel="preload" href="fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Kanit-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Kanit";src:url(fonts/Kanit-BlackItalic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"Urbanist";src:url(fonts/Urbanist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(fonts/MonaSans-Variable.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Share Tech Mono";src:url(fonts/ShareTechMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#e9ebe5,#0b1220);--card:light-dark(#fbfbf8,#131c2e);--raised:light-dark(#ffffff,#1a2540);--ink:light-dark(#101c2e,#e8ecf2);--mute:light-dark(#545e52,#a4aebe);
+--line:light-dark(#cfd4ca,rgba(255,255,255,.1));--navy:#0b2141;--chalk:#fff;--acc:#c8102e;--acc-ink:light-dark(#c8102e,#ff3b4e);--silver:#b0b7bc;
+--good:light-dark(#17723f,#2bd47d);--estink:light-dark(#8d4300,#ffb470);--est:light-dark(#fff0dc,#3a2913);
+--font-display:Kanit,"Arial Black",sans-serif;--font-heading:Urbanist,"Mona Sans",system-ui,sans-serif;--font-sans:"Mona Sans",system-ui,sans-serif;--font-mono:"Share Tech Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-sans);overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(20px,4vw,40px) max(4vw,16px)}
+.wrap{max-width:880px;margin:0 auto}
+.hero{background:var(--navy) repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(255,255,255,.06) calc(10% - 2px) 10%);color:var(--chalk);border-bottom:8px solid var(--acc);box-shadow:inset 0 -11px 0 #fff}
+.kicker{font:700 13px/1 var(--font-heading);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+h1{font:900 italic clamp(34px,7vw,52px)/1.02 var(--font-display);margin:8px 0 6px;letter-spacing:-.01em}
+.hero p{margin:0;opacity:.9;max-width:56ch}
+h2{font:800 20px/1.2 var(--font-heading);margin:0 0 12px}
+.list{display:grid;gap:14px}
+.game{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px -12px rgba(16,28,46,.4)}
+.game:hover{border-color:var(--silver)}
+.game:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.game .cam{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:#05080f;color:#e9f0e4;font:14px/1 var(--font-mono);padding:8px 14px;letter-spacing:.04em}
+.game .cam span{white-space:nowrap}.game .cam .st{color:#b6ff3b}
+.game .cam .st.soon{color:#ffb470}
+.game .cam .st.live{color:#ff6b78}
+.game .cam .st.done{color:#a4aebe}
+.game .body{padding:12px 14px 14px;display:grid;gap:10px}
+.mu{font:900 italic clamp(24px,5.4vw,34px)/1.05 var(--font-display);letter-spacing:-.005em}
+.mu small{display:block;font:600 14px/1.3 var(--font-sans);color:var(--mute);letter-spacing:0;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;background:var(--raised)}
+.chip.low{border-color:var(--acc-ink);color:var(--acc-ink)}
+.chip.est{background:var(--est);color:var(--estink);border-color:transparent}
+.chip.ok{color:var(--good);border-color:currentColor}
+.mine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;border-top:1px solid var(--line);padding-top:10px}
+.mine .lu{font-weight:600}
+.mine .lu b{font-family:var(--font-heading);font-weight:800}
+.mine .lu .none{color:var(--mute);font-weight:500}
+.mine .go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--acc);color:#fff;font:800 15px var(--font-heading);white-space:nowrap}
+.past summary{cursor:pointer;font:800 18px var(--font-heading);min-height:44px;display:flex;align-items:center}
+.past .list{margin-top:8px}
+.past .game .body{padding:10px 14px}
+.past .mu{font-size:22px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:18px}
+.more{display:flex;flex-wrap:wrap;gap:10px}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);text-decoration:none;font-weight:600}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+section+section{margin-top:28px}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <span class="kicker">DraftKings Showdown &middot; Captain Mode</span>
+  <h1>Pick your game</h1>
+  <p>Each game has its own picks and its own lineup. Your lineups save on this phone, so you can start one, leave, and come back.</p>
+</div></header>
+<main class="band"><div class="wrap">
+  <section aria-labelledby="h-next"><h2 id="h-next">Up next</h2><div class="list" id="next"></div></section>
+  <section class="past" id="pastwrap" hidden><details><summary id="h-past">Finished games</summary><div class="list" id="past"></div></details></section>
+  <section aria-labelledby="h-more"><h2 id="h-more">More</h2>
+    <div class="more"><a href="tests.html">Test runs &rarr;</a><a href="guide.html">New player guide &rarr;</a><a href="https://github.com/savarsa530/phelan-fantasy#add-a-game" target="_blank" rel="noopener">How to add a game &rarr;</a></div>
+    <p class="note" id="built"></p>
+  </section>
+</div></main>
+<script>
+const HUB = /*HUB*/null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const GAME_MS = 3.5 * 36e5;   // a game is "in progress" for about 3.5 hours after kickoff
+
+function status(g, now){
+  const t = Date.parse(g.kickoff), d = t - now;
+  if (isNaN(t)) return {k: 'next', txt: ''};
+  if (d <= 0) return now - t < GAME_MS ? {k: 'live', txt: 'IN PROGRESS · LOCKED'} : {k: 'done', txt: 'FINAL'};
+  const h = Math.floor(d / 36e5), m = Math.floor(d % 36e5 / 6e4), days = Math.floor(h / 24);
+  if (h < 2) return {k: 'soon', txt: `LOCKS IN ${h ? h + 'H ' : ''}${m}M · CHECK INACTIVES`};
+  return {k: 'next', txt: days ? `KICKOFF IN ${days}D ${h % 24}H` : `KICKOFF IN ${h}H ${m}M`};
+}
+function shortWhen(w){ const m = /^(\w{3})\w*, ([\d/]+), (.+)$/.exec(w || ''); return (m ? `${m[1]} ${m[2]} · ${m[3]}` : w || '').toUpperCase(); }
+function line(g){
+  if (g.spread == null) return '';
+  const s = +g.spread; if (!s) return 'Pick’em';
+  return s < 0 ? `${g.home} −${Math.abs(s)}` : `${g.away} −${s}`;
+}
+function card(g, st){
+  const sum = get('sd-lsum-' + g.id);
+  const chips = [];
+  if (g.spread != null) chips.push(`<span class="chip">${esc(line(g))}</span>`);
+  if (g.total != null) chips.push(`<span class="chip${g.total <= 41.5 ? ' low' : ''}">Total ${g.total}${g.total <= 41.5 ? ' · low' : ''}</span>`);
+  if (st.k !== 'done') chips.push(g.priced ? `<span class="chip ok">DK salaries in</span>` : `<span class="chip est">Salaries are estimates</span>`);
+  if (g.out) chips.push(`<span class="chip">${g.out} out</span>`);
+  const lu = sum && sum.n
+    ? `<span class="lu">Your lineup: <b>${sum.n}/6</b>${sum.cpt ? ` · CPT ${esc(sum.cpt)}` : ''} · ${money(sum.sal)}${sum.sal > 50000 ? ' (over cap)' : ''}</span>`
+    : `<span class="lu"><span class="none">No lineup yet</span></span>`;
+  const go = st.k === 'done' ? 'Review' : sum && sum.n ? 'Keep building' : 'Open picks';
+  return `<a class="game" href="games/${encodeURIComponent(g.id)}.html">
+    <div class="cam"><span>${esc(shortWhen(g.when))}</span><span class="st ${st.k}">${esc(st.txt)}</span></div>
+    <div class="body">
+      <div class="mu">${esc(g.awayName)} @ ${esc(g.homeName)}<small>${esc(g.away)} at ${esc(g.home)} &middot; Week ${esc(g.week)}</small></div>
+      ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
+      <div class="mine">${lu}<span class="go">${go} &rarr;</span></div>
+    </div></a>`;
+}
+function render(){
+  const now = Date.now(), games = (HUB && HUB.games) || [];
+  const rows = games.map(g => ({g, st: status(g, now)}));
+  const next = rows.filter(r => r.st.k !== 'done').sort((a, b) => Date.parse(a.g.kickoff) - Date.parse(b.g.kickoff));
+  const past = rows.filter(r => r.st.k === 'done').sort((a, b) => Date.parse(b.g.kickoff) - Date.parse(a.g.kickoff));
+  document.getElementById('next').innerHTML = next.length ? next.map(r => card(r.g, r.st)).join('')
+    : '<div class="empty">No upcoming games are set up yet. Add one with the steps under <a href="https://github.com/savarsa530/phelan-fantasy#add-a-game">How to add a game</a>.</div>';
+  document.getElementById('pastwrap').hidden = !past.length;
+  document.getElementById('h-past').textContent = `Finished games (${past.length})`;
+  document.getElementById('past').innerHTML = past.map(r => card(r.g, r.st)).join('');
+  if (HUB && HUB.built) document.getElementById('built').textContent = 'Games list updated ' + new Date(HUB.built).toLocaleString([], {weekday: 'short', hour: 'numeric', minute: '2-digit'}) + '. Picks inside each game refresh every hour.';
+}
+render();
+setInterval(render, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+window.addEventListener('pageshow', render);
+</script>
+</body>
+</html>

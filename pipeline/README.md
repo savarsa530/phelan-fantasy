@@ -68,7 +68,7 @@ Downloads are cached for 6 hours in `~/.cache/showdown-pipeline` (`--max-age-hou
 ## Pick page (step 3)
 
 `python build_page.py --game <game id>` bakes the game's CSV (and optional `output/<game id>_reasons.json`
-of hand-written one-line reasons) into `web/index.html`, the phone-friendly page with ranked picks, the
+of hand-written one-line reasons) into `../games/<game>.html`, the phone-friendly page with ranked picks, the
 lineup builder, the GPP optimizer and the captain-swap helper. Republish that file as the artifact.
 The page can also load a pipeline CSV and a DraftKings salary export directly from its "Load another game"
 section, without rebuilding.

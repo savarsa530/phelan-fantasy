@@ -6,8 +6,8 @@ The page embeds the slate's player list as JSON, so this reads that one page
 once per run (two small requests: list the slates, then open the Showdown one).
 Their robots.txt allows it; they publish no terms of use that we could find.
 
-Output: data/DKSalaries_auto.csv in DraftKings' own export layout (FLEX rows plus
-CPT rows at 1.5x), which build_slate.py reads when no manual data/DKSalaries.csv
+Output: data/auto/<game>.csv in DraftKings' own export layout (FLEX rows plus
+CPT rows at 1.5x), which build_slate.py reads when no manual DKSalaries*.csv in data/
 exists. A manual export always wins, because it is DK's full player pool; this
 source lists only the ~20 fantasy-relevant players for each game.
 
@@ -106,7 +106,7 @@ def to_dk_rows(data: dict, away: str, home: str) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game", required=True, help="nflverse game id, e.g. 2026_14_PIT_JAX")
-    ap.add_argument("--out", default=str(HERE / "data" / "DKSalaries_auto.csv"))
+    ap.add_argument("--out", help="default data/auto/<game>.csv")
     ap.add_argument("--html", help="read a saved page instead of fetching (for tests)")
     args = ap.parse_args()
 
@@ -136,7 +136,7 @@ def main() -> int:
         print(f"fetch_salaries: could not read FullTime Fantasy ({type(e).__name__}: {e}); skipping.")
         return 0
 
-    out = Path(args.out)
+    out = Path(args.out or HERE / "data" / "auto" / f"{args.game}.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
