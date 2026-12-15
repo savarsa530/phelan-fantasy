@@ -12,6 +12,7 @@ on:
       - pipeline/output/*_reasons.json
       - pipeline/web/template.html
       - pipeline/*.py
+      - practice/**
   schedule:
     # Every hour, so injury news and line moves reach the page well before kickoff.
     # GitHub can start scheduled runs a few minutes late.
@@ -51,11 +52,12 @@ jobs:
           python build_page.py --game "$GAME"
           cp web/index.html ../index.html
           cp web/data.json ../data.json
+          python build_tests_page.py
 
       - name: Commit if the page changed
         run: |
-          git add index.html data.json pipeline/web/data.json pipeline/output
-          if git diff --cached --quiet -- data.json; then
+          git add index.html data.json tests.html pipeline/web/data.json pipeline/output
+          if git diff --cached --quiet -- data.json tests.html; then
             echo "Page unchanged; nothing to publish."
             exit 0
           fi

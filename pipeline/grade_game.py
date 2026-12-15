@@ -16,6 +16,7 @@ and injury table, so it is slightly optimistic):
                       python grade_game.py --backtest <id>
 """
 import argparse
+import json
 import itertools
 import sys
 from pathlib import Path
@@ -170,6 +171,22 @@ def grade(game_id, proj, max_age, note=""):
     out = PRACTICE / game_id
     out.mkdir(parents=True, exist_ok=True)
     (out / "grade.md").write_text(report + "\n")
+    proj_of = dict(zip(df.player, df.proj_used))
+    misses = graded.reindex(graded.err.abs().sort_values(ascending=False).index).head(5)
+    (out / "grade.json").write_text(json.dumps(dict(
+        game_id=game_id, final=final, line=line, total_pts=total_pts, note=note, salaries=bool(has_sal),
+        mae=round(mae, 2), bias=round(bias, 2), spearman=round(rho, 3),
+        naive_mae=round(naive_mae, 2), naive_spearman=round(naive_rho, 3),
+        top6_overlap=overlap, top_proj=cpt_pick, top_proj_finish=cpt_rank,
+        lineups=[dict(label=l, cpt=c, flex=f, points=p, pct=round(p / best_pts, 3) if best_pts else None,
+                      players=[dict(name=n, cpt=(i == 0), proj=round(float(proj_of.get(n, 0) or 0), 2),
+                                    actual=round(float(pts_of.get(n, 0) or 0), 2))
+                               for i, n in enumerate([c, *f])])
+                 for l, c, f, p in rows],
+        misses=[dict(player=r.player, team=r.team, pos=r.pos, proj=round(r.proj_used, 2), actual=round(r.actual, 2))
+                for _, r in misses.iterrows()],
+        contest={k: (None if pd.isna(v) else v) for k, v in contest.items()},
+    ), indent=1, default=str) + "\n")
     sc = PRACTICE / "scorecard.csv"
     rec = dict(game_id=game_id, mode="backtest" if note else "live", final=final, total_pts=total_pts,
                total_line=total_line, players=len(graded), mae=round(mae, 2), bias=round(bias, 2),
