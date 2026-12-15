@@ -1,5 +1,4 @@
 game_id,mode,final,total_pts,total_line,players,mae,bias,spearman,naive_mae,naive_spearman,top6_overlap,top_proj_finish,top_proj_lineup_pct,salaries,winning_score,nicole_score
-2026_14_BUF_GB,backtest,BUF 40 @ GB 37,77,51.5,33,4.25,0.75,0.682,4.28,0.687,5,2,0.955,False,,
 2026_14_MIN_NE,backtest,MIN 10 @ NE 9,19,39.5,32,3.76,-1.74,0.615,4.01,0.55,1,1,0.804,False,,
 2026_14_TB_BAL,backtest,TB 33 @ BAL 32,65,43.5,33,5.74,1.28,0.44,6.48,0.305,3,10,0.72,False,,
 2026_14_NO_CAR,backtest,NO 35 @ CAR 52,87,45.5,29,6.5,2.79,0.71,6.62,0.689,4,1,0.812,False,,
@@ -13,3 +12,4 @@ game_id,mode,final,total_pts,total_line,players,mae,bias,spearman,naive_mae,naiv
 2026_14_KC_CIN,backtest,KC 20 @ CIN 30,50,49.5,33,4.48,-1.91,0.718,5.11,0.685,3,3,0.603,False,,
 2026_14_NYG_SEA,backtest,NYG 10 @ SEA 38,48,39.5,31,4.2,0.05,0.724,4.79,0.682,4,1,0.886,False,,
 2026_14_LA_SF,backtest,LA 12 @ SF 27,39,46.5,32,3.71,-1.11,0.679,4.84,0.545,4,1,0.916,False,,
+2026_14_BUF_GB,backtest,BUF 40 @ GB 37,77,51.5,33,4.25,0.75,0.682,4.28,0.687,5,2,0.955,False,,
