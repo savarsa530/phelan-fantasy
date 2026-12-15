@@ -37,8 +37,11 @@ h2{font:800 20px/1.2 var(--font-heading);margin:0 0 12px}
 .game a:focus-visible,.chip:focus-visible,.how summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.chip{font:inherit;font-weight:600;font-size:14px;color:inherit;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
 button.chip .i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;font:700 italic 11px/1 Georgia,serif;opacity:.8}
-.how{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:4px 16px;margin-bottom:24px}
-.how summary{cursor:pointer;font:800 18px/1.2 var(--font-heading);min-height:48px;display:flex;align-items:center}
+.how{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:0 14px;margin-bottom:20px}
+.how summary{cursor:pointer;font:800 17px/1.2 var(--font-heading);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:'Tap to read \25BE';font:600 14px var(--font-sans);color:var(--mute);white-space:nowrap}
+.how[open] summary::after{content:'Hide \25B4'}
 .how ol{margin:4px 0 8px;padding-left:22px}.how li{margin:8px 0}
 .how p{margin:8px 0 14px}
 dialog.help{max-width:min(520px,92vw);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;background:var(--card);color:var(--ink);padding:18px 20px}
@@ -184,10 +187,6 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button[data-k]'); if (!b) return;
   const g = ((HUB && HUB.games) || []).find(x => x.id === b.dataset.g); if (g) explain(b.dataset.k, g);
 });
-// The intro starts open on a first visit and remembers if you close it.
-const how = document.getElementById('how');
-try { how.open = localStorage.getItem('sd-how-closed') !== '1'; } catch (e) { how.open = true; }
-how.addEventListener('toggle', () => { try { localStorage.setItem('sd-how-closed', how.open ? '0' : '1'); } catch (e) {} });
 function render(){
   const now = Date.now(), games = (HUB && HUB.games) || [];
   const rows = games.map(g => ({g, st: status(g, now)}));
