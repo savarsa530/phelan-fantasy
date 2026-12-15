@@ -49,3 +49,16 @@ injury table, so they are a little flattering. No DK salaries, so the lineup col
 
 So the simple baseline is a real but small improvement over "just use season averages". It is a floor to
 beat, not a finished model.
+
+## Learning from winning lineups
+
+For each game, add the contest winner's (or leader's) lineup to `lineups.csv` with a label containing
+"winner" or "leader". `pipeline/lineup_tags.py` tags every lineup with captain position and team, the
+favorite-underdog split, kicker/defense count, salary left, and obvious vs off-the-radar picks. The Test runs
+page sums the winners up next to the research priors and next to our own lineups.
+
+Real ownership isn't free, so "obvious" means in the model's top 6 projected players. If you save the
+DraftKings "% drafted" numbers as `practice/<game>/ownership.csv` (`player,own_pct`), real ownership is used
+instead (obvious = 20%+ drafted, off-the-radar = under 5%).
+
+Treat the summary as hints until there are a good number of games behind it.
