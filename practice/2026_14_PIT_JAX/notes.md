@@ -28,3 +28,8 @@ Halftime snapshot (PIT 6 @ JAX 17), from Steph's DK screens:
 - 2nd jocamac (60.25): CPT Tuten; Warren, Jaguars DST, Meyers, Boswell, Dobbins.
 - Real % drafted for Steph's players (DK, halftime screen): Lawrence 80.95, Meyers 60.77, Tuten 44.22, Rudolph 34.27, Freiermuth 22.82, Hurleman 6.11. Saved in ownership.csv; still need the rest (Dobbins, Warren, DST, Boswell...).
 - Grade against the FINAL standings and the final winner's lineup, not these.
+
+3rd quarter snapshot (7:14 left in 3rd, PIT 9 @ JAX 17), from Steph's DK screens:
+- Steph's entry: 48.90 pts, ~13,520th, in the money ($1.50).
+- Tied 1st at 70.14 (Alial19393313 and BigPlayTae, identical lineups): CPT Jakobi Meyers; Tuten, Rudolph, DK Metcalf, Freiermuth, Boswell.
+- That lineup shares 4 players with Steph's (Meyers, Tuten, Rudolph, Freiermuth). The differences: Meyers instead of Lawrence as captain, and Metcalf + Boswell instead of Lawrence + Hurleman.
