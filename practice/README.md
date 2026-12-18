@@ -19,8 +19,27 @@ same way, so after a few weeks we know whether the sheet helps and where it miss
 **After the game (the next morning, when nflverse posts the stats)**
 4. Grade it: `python pipeline/grade_game.py --grade <id>`. It writes `practice/<id>/grade.md` and adds a row
    to `practice/scorecard.csv`.
-5. If Nicole played the game for real, add `practice/<id>/contest.csv` with
-   `contest,entries,winning_score,cash_line,nicole_score,nicole_place` from her DK results page.
+5. If anyone played the game for real, upload the contest's final standings (next section). That fills in
+   `contest.csv`, real ownership and the winning lineups by itself.
+
+## Uploading the DraftKings contest standings (one file does it all)
+
+On the DraftKings website, open the finished contest and use **Export Lineups to CSV**. You get
+`contest-standings-<number>.csv` (sometimes zipped). Upload it, as is, to `pipeline/data/` (same place as the
+salary files) or to `practice/<game id>/`. The hourly rebuild (`pipeline/contest_standings.py --auto`) then:
+
+- works out which game it is from the players' names and moves it into `practice/<game id>/`
+- writes `ownership.csv` with every player's real % drafted (Captain + FLEX, and each separately) and DK points
+- logs the top 5 different lineups in `lineups.csv` as "Contest winner" / "Top-5 leader" rows (these feed the
+  winners' pattern), replacing any winner rows typed in by hand. Our own rows are kept.
+- adds the field to `contest.csv`: entries, winning score, and the score it took to finish top 1/10/25/50%.
+  If Steph's or Nicole's exact lineup is in the standings, their place is filled in.
+- writes `field.json` and an "Against the real field" section in `grade.md`: each of our lineups (model picks,
+  the winners' pattern test, human picks, listed apart) scored with DK's own points, and where it would have
+  finished among the real entries.
+
+A file saved while the game is still on (anyone with time left) is skipped: only the final standings count.
+Run it by hand with `python pipeline/contest_standings.py <file> [--game <id>]`.
 
 ## What gets measured
 

@@ -1,7 +1,52 @@
-player,own_pct
-Trevor Lawrence,80.95
-Jakobi Meyers,60.77
-Bhayshul Tuten,44.22
-Mason Rudolph,34.27
-Pat Freiermuth,22.82
-Max Hurleman,6.11
+player,own_pct,cpt_pct,flex_pct,fpts
+Trevor Lawrence,80.95,20.55,60.4,9.2
+Jaylen Warren,64.61,14.02,50.59,9.4
+Jakobi Meyers,60.78,15.07,45.71,23.8
+Bhayshul Tuten,44.23,10.91,33.32,13.9
+Brenton Strange,37.91,4.64,33.27,0.0
+Cam Little,36.79,2.97,33.82,9.0
+DK Metcalf,35.19,6.47,28.72,12.1
+Mason Rudolph,34.27,2.95,31.32,8.84
+JAX DST,33.33,6.66,26.67,9.0
+PIT DST,25.01,3.75,21.26,4.0
+Chris Boswell,24.88,1.03,23.85,11.0
+Josh Cameron,24.54,3.82,20.72,9.9
+Pat Freiermuth,22.82,1.72,21.1,9.2
+Germie Bernard,10.76,0.88,9.88,5.6
+Rico Dowdle,8.97,0.57,8.4,4.5
+Travis Hunter,7.75,0.28,7.47,0.0
+Darnell Washington,6.3,0.28,6.02,1.6
+Ameer Abdullah,6.22,0.73,5.49,0.0
+Max Hurleman,6.11,0.26,5.85,0.0
+Brian Thomas Jr.,5.16,0.5,4.66,2.0
+Michael Pittman Jr.,4.81,0.35,4.46,1.7
+J.K. Dobbins,4.52,0.45,4.07,10.7
+Roman Wilson,3.61,0.13,3.48,3.0
+Chris Rodriguez Jr.,2.37,0.33,2.04,0.0
+Nate Boerkircher,2.16,0.04,2.12,2.7
+Tanner Koziol,0.5,0.0,0.5,0.0
+Robert Tonyan,0.42,0.01,0.41,0.0
+LeQuint Allen Jr.,0.4,0.0,0.4,2.1
+Austin Trammell,0.21,0.0,0.21,0.0
+Lew Nichols,0.13,0.0,0.13,0.0
+Travis Homer,0.09,0.0,0.09,0.0
+Quintin Morris,0.08,0.0,0.08,0.0
+Brandon Smith,0.08,0.0,0.08,0.0
+CJ Williams,0.07,0.0,0.07,0.0
+Riley Nowakowski,0.05,0.0,0.05,0.0
+Parker Washington,0.04,0.0,0.04,0.0
+Ben Skowronek,0.04,0.0,0.04,0.0
+Kaden Wetjen,0.04,0.0,0.04,0.0
+Trebor Pena,0.03,0.0,0.03,0.0
+Michael Wortham,0.03,0.0,0.03,0.0
+Brenden Bates,0.03,0.03,0.0,0.0
+Eli Heidenreich,0.02,0.0,0.02,0.0
+Will Howard,0.02,0.0,0.02,0.0
+Quinn Ewers,0.02,0.0,0.02,0.0
+Lake McRee,0.02,0.0,0.02,0.0
+J'Mari Taylor,0.01,0.0,0.01,0.0
+Brandon Johnson,0.01,0.0,0.01,0.0
+Tim Jones,0.01,0.0,0.01,0.0
+Carter Bradley,0.0,0.0,0.0,0.0
+Isaiah Hodgins,0.0,0.0,0.0,0.0
+Drew Allar,0.0,0.0,0.0,0.0

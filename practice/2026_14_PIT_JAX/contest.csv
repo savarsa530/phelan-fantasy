@@ -1,2 +1,2 @@
-contest,entries,entry_fee,winning_score,steph_score,steph_place,steph_won,nicole_score
-NFL Showdown $50K First Down [20 Entry Max],59453,1,92.40,69.54,19093,0,67.00
+contest,entries,entry_fee,winning_score,steph_score,steph_place,steph_won,nicole_score,top1pct_score,top10pct_score,top25pct_score,median_score,standings_file,nicole_place
+NFL Showdown $50K First Down [20 Entry Max],59453,1,92.4,69.54,19093,0,67.00,85.0,77.2,71.74,64.86,contest-standings-198706634.zip,23650
