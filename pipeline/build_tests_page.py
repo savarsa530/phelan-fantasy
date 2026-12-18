@@ -151,6 +151,21 @@ def is_ref(label):
     return any(w in lab for w in ("winner", "leader", "place"))
 
 
+def field_html(f):
+    """Where each logged lineup would have finished among the real DraftKings entries."""
+    n = f["entries"]
+    kinds = ("Model", "Winners' pattern test", "Human pick")
+    rows = "".join(
+        f'<li><b>{e(short_label(l["label"]))}</b> ({e(l["group"].lower())}): {l["points"]:.1f} DK points, '
+        f'would have finished <b>{l["place"]:,}</b> of {n:,} (top {max(l["top_pct"], 0.1):g}%).</li>'
+        for k in kinds for l in f["lineups"] if l["group"] == k)
+    c = f["score_cuts"]
+    return ('<details><summary>Against the real field</summary>'
+            f'<p class="small">Every real entry in the contest, scored by DraftKings. The winner had {f["winning_score"]:.1f}. '
+            f'Top 1% took {c["top1pct_score"]}, top 10% {c["top10pct_score"]}, top 25% {c["top25pct_score"]}.</p>'
+            f'<ul>{rows}</ul></details>')
+
+
 def live_card(gdir):
     gid = gdir.name
     matchup, wk = game_title(gid)
@@ -170,6 +185,8 @@ def live_card(gdir):
         parts.append('<details class="lud"><summary>Show the lineups</summary><div class="lus">' + "".join(lineup_block(l, True, g) for l in lus) + "</div></details>")
         if not grade["salaries"]:
             parts.append('<p class="mute small">No DraftKings prices were saved, so "best possible" ignores the salary cap.</p>')
+        if grade.get("field"):
+            parts.append(field_html(grade["field"]))
         better = "better" if grade["mae"] < grade["naive_mae"] else "worse"
         parts.append(
             '<details><summary>How good were the projections?</summary><ul>'

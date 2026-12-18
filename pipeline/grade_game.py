@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 import build_slate as bs
+import contest_standings as cs
 import winners_pattern as wp
 
 HERE = Path(__file__).resolve().parent
@@ -199,6 +200,8 @@ def grade(game_id, proj, max_age, note=""):
     if len(old):
         old = old[~((old.game_id == game_id) & (old["mode"] == rec["mode"]))]
     pd.concat([old, pd.DataFrame([rec])], ignore_index=True).to_csv(sc, index=False)
+    # a DK standings export imported earlier (contest_standings.py) adds "Against the real field"
+    cs.apply_field(out)
     print(report)
 
 

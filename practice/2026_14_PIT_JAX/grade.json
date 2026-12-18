@@ -571,5 +571,75 @@
   "steph_place": 19093,
   "steph_won": 0,
   "nicole_score": null
+ },
+ "field": {
+  "game_id": "2026_14_PIT_JAX",
+  "entries": 59453,
+  "winning_score": 92.4,
+  "winner": "Contest winner (1st Dawgs16, 92.40)",
+  "score_cuts": {
+   "top1pct_score": 85.0,
+   "top10pct_score": 77.2,
+   "top25pct_score": 71.74,
+   "median_score": 64.86
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 93.3,
+    "place": 1,
+    "top_pct": 0.0,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 65.74,
+    "place": 27293,
+    "top_pct": 45.9,
+    "entered_rank": 27278,
+    "missing": []
+   },
+   {
+    "label": "Steph final (after inactives)",
+    "group": "Human pick",
+    "points": 69.54,
+    "place": 19093,
+    "top_pct": 32.1,
+    "entered_rank": 19093,
+    "missing": []
+   },
+   {
+    "label": "Steph v1 (before inactives; had Rodriguez)",
+    "group": "Human pick",
+    "points": 45.54,
+    "place": 56500,
+    "top_pct": 95.0,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Nicole (Phelan)",
+    "group": "Human pick",
+    "points": 67.0,
+    "place": 23650,
+    "top_pct": 39.8,
+    "entered_rank": 23650,
+    "missing": []
+   },
+   {
+    "label": "Mid-game 1st place (Dobbins CPT)",
+    "group": "Snapshot",
+    "points": 81.35,
+    "place": 2216,
+    "top_pct": 3.7,
+    "entered_rank": 2216,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198706634.zip",
+  "source_bytes": 1070146
  }
 }

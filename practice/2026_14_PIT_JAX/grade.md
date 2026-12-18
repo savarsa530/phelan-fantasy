@@ -44,3 +44,22 @@ Salaries: DK salaries used, $50k cap applied
 - steph_place: 19093
 - steph_won: 0
 - nicole_score: nan
+
+<!-- field:start -->
+
+## Against the real field
+
+Scored with DraftKings' own points from the final standings (59,453 entries). Winning score 92.40. To finish top 1% took 85.0, top 10% 77.2, top 25% 71.74, top half 64.86.
+
+Model picks and human picks are listed apart.
+
+| Lineup | Kind | DK pts | Would have placed | Top % |
+|---|---|---|---|---|
+| Top-projection lineup | Model | 65.74 | 27,293 of 59,453 (this exact lineup was entered) | 45.9% |
+| Steph final (after inactives) | Human pick | 69.54 | 19,093 of 59,453 (this exact lineup was entered) | 32.1% |
+| Steph v1 (before inactives; had Rodriguez) | Human pick | 45.54 | 56,500 of 59,453 | 95.0% |
+| Nicole (Phelan) | Human pick | 67.00 | 23,650 of 59,453 (this exact lineup was entered) | 39.8% |
+| Mid-game 1st place (Dobbins CPT) | Snapshot | 81.35 | 2,216 of 59,453 (this exact lineup was entered) | 3.7% |
+| Hindsight best | Best possible (hindsight) | 93.30 | 1 of 59,453 | under 0.1% |
+
+<!-- field:end -->
