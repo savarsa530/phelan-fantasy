@@ -12,9 +12,9 @@
       "high": {"WR": 1.08}
     },
     "text": {
-      "low": "running back captains were 46% of the best lineups in games totaled 42 or less (163 games studied)",
-      "high": "wide receiver captains were 47% of the best lineups in games totaled 49 or more (163 games studied)",
-      "big_spread": "80% of the best captains came from the favorite when the spread was over 7 (163 games studied)"
+      "low": "running back captains were 46% of the top-scoring lineups in games totaled 42 or less (163 games studied)",
+      "high": "wide receiver captains were 47% of the top-scoring lineups in games totaled 49 or more (163 games studied)",
+      "big_spread": "80% of the top-scoring captains came from the favorite when the spread was over 7 (163 games studied)"
     },
     "favored_pos": {"low": "RB", "high": "WR"}
   },

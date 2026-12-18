@@ -93,6 +93,27 @@ def best_lineup(df, pts_col, use_salary):
                 salary=int(1.5 * sal[c] + sal[list(fl)].sum()) if use_salary else None)
 
 
+def captain_rules_check(df, hind_best, settings=None):
+    """Did the hindsight-best captain fit the research captain rules (settings.json "captain_rules")?
+    Returns total_band, the best captain's position and team, and whether each rule matched."""
+    cfg = (settings if settings is not None else bs.SETTINGS).get("captain_rules", {})
+    lines_ = df.dropna(subset=["total"]) if "total" in df else df.iloc[0:0]
+    if not len(lines_) or not hind_best:
+        return {}
+    total = float(lines_.total.iloc[0])
+    band = ("low" if total <= cfg.get("low_total", 42) else "high" if total >= cfg.get("high_total", 49) else "mid")
+    imp = lines_.groupby("team").team_implied_total.first()
+    fav = imp.idxmax() if imp.nunique() > 1 else None
+    spread = abs(float(lines_.spread.iloc[0])) if pd.notna(lines_.spread.iloc[0]) else 0.0
+    row = df[df.player == hind_best["cpt"]].iloc[0]
+    want = cfg.get("favored_pos", {}).get(band)
+    big = spread > cfg.get("big_spread", 7) and fav is not None
+    return dict(total_band=band, best_cpt=hind_best["cpt"], best_cpt_pos=row.pos, best_cpt_team=row.team,
+                cpt_rule_match=("" if not want else "yes" if row.pos == want else "no"),
+                spread_rule_match=("" if not big else "yes" if row.team == fav else "no"),
+                favored_pos=want or "", favorite=fav or "", big_spread=bool(big))
+
+
 def grade(game_id, proj, max_age, note=""):
     act, final, line, total_pts, total_line = actual_points(game_id, max_age)
     df = proj.merge(act[["gsis_id", "actual"]], on="gsis_id", how="left")
@@ -151,6 +172,17 @@ def grade(game_id, proj, max_age, note=""):
         for _, r in fills.iterrows():
             lines.append(f"- {r.player} ({r.team} {r.pos}) for {r.fill_for}: projected {r.proj_used:.1f} "
                          f"(+{r.bump_pts:.1f} from the bump), scored {r.actual:.1f}")
+    cr = captain_rules_check(df, hind_best)
+    if cr:
+        lines += ["", "## Captain rules (research, 163 slates)", "",
+                  f"- Total band: **{cr['total_band']}**; hindsight-best captain: {cr['best_cpt']} "
+                  f"({cr['best_cpt_team']} {cr['best_cpt_pos']})"]
+        if cr["cpt_rule_match"]:
+            lines.append(f"- Position rule ({cr['favored_pos']} captain in a {cr['total_band']}-total game): "
+                         f"**{'matched' if cr['cpt_rule_match'] == 'yes' else 'missed'}**")
+        if cr["spread_rule_match"]:
+            lines.append(f"- Big-spread rule (captain from {cr['favorite']}): "
+                         f"**{'matched' if cr['spread_rule_match'] == 'yes' else 'missed'}**")
     lines += ["", "## Lineups", ""]
     lines.append("Salaries: " + ("DK salaries used, $50k cap applied" if has_sal
                                  else "**no DK salaries saved, so cap is ignored** (points-only comparison)"))
@@ -195,6 +227,7 @@ def grade(game_id, proj, max_age, note=""):
         misses=[dict(player=r.player, team=r.team, pos=r.pos, proj=round(r.proj_used, 2), actual=round(r.actual, 2))
                 for _, r in misses.iterrows()],
         contest={k: (None if pd.isna(v) else v) for k, v in contest.items()},
+        captain_rules=cr,
         fill_ins=[dict(player=r.player, team=r.team, pos=r.pos, fill_for=r.fill_for, bump=round(r.bump_pts, 2),
                        proj=round(r.proj_used, 2), actual=round(r.actual, 2)) for _, r in fills.iterrows()],
     ), indent=1, default=str) + "\n")
@@ -204,7 +237,9 @@ def grade(game_id, proj, max_age, note=""):
                spearman=round(rho, 3), naive_mae=round(naive_mae, 2), naive_spearman=round(naive_rho, 3), top6_overlap=overlap, top_proj_finish=cpt_rank,
                top_proj_lineup_pct=round(rows[1][3] / best_pts, 3) if len(rows) > 1 and best_pts else np.nan,
                salaries=has_sal, winning_score=contest.get("winning_score", ""),
-               nicole_score=contest.get("nicole_score", ""))
+               nicole_score=contest.get("nicole_score", ""),
+               total_band=cr.get("total_band", ""), best_cpt_pos=cr.get("best_cpt_pos", ""),
+               cpt_rule_match=cr.get("cpt_rule_match", ""), spread_rule_match=cr.get("spread_rule_match", ""))
     old = pd.read_csv(sc) if sc.exists() else pd.DataFrame()
     if len(old):
         old = old[~((old.game_id == game_id) & (old["mode"] == rec["mode"]))]
