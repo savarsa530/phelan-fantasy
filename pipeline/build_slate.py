@@ -19,6 +19,7 @@ Output: output/<game_id>_players.csv  (one row per player + one per DST)
 Requires: pandas, pyarrow  (pip install pandas pyarrow)
 """
 import argparse
+import json
 import os
 import re
 import sys
@@ -35,6 +36,53 @@ CACHE = Path(os.environ.get("SHOWDOWN_CACHE", Path.home() / ".cache" / "showdown
 OUT = HERE / "output"
 
 SKILL_LIMITS = {"QB": 3, "RB": 4, "WR": 7, "TE": 4, "K": 1}
+
+
+def load_settings():
+    """Weights and on/off switches for the research features (pipeline/settings.json)."""
+    f = HERE / "settings.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+SETTINGS = load_settings()
+
+
+def ceiling(proj, best, pos, settings=None):
+    """'Big night' number: max(1.5x projection, midpoint of projection and best recent game), times
+    the position's scale from settings. The game page uses the same formula (template.html)."""
+    cfg = (settings if settings is not None else SETTINGS).get("ceiling", {})
+    base = np.maximum(proj * 1.5, (proj + best.fillna(proj)) / 2)
+    scale = pos.map(cfg.get("scale", {})).fillna(1.0) if cfg.get("on") else 1.0
+    return (base * scale).round(1)
+
+
+def backup_bump(df, pre, out, settings=None):
+    """When a starter is ruled out, give the next healthy player at his position a share of the
+    starter's projection (research: the top backup took a median 63% of vacated production).
+    Returns (points added, name of the starter he is filling in for) per row."""
+    cfg = (settings if settings is not None else SETTINGS).get("backup_bump", {})
+    bump = pd.Series(0.0, index=df.index)
+    who = pd.Series("", index=df.index)
+    if not cfg.get("on"):
+        return bump, who
+    share, min_recent = cfg.get("share", 0.63), cfg.get("min_recent_games", 3)
+    sub = df[df.pos.isin(cfg.get("positions", ["QB", "RB", "WR", "TE"])) & df.depth_rank.notna()]
+    for _, grp in sub.groupby(["team", "pos"]):
+        grp = grp.sort_values("depth_rank")
+        taken = set()
+        for i, s in grp.iterrows():
+            # only a fresh absence: a starter out for weeks is already reflected in the backup's stats
+            if not out.loc[i] or not (pre.loc[i] > 0) or (0 if pd.isna(s.games_lN) else s.games_lN) < min_recent:
+                continue
+            nxt = [j for j, b in grp.iterrows() if b.depth_rank > s.depth_rank and not out.loc[j] and j not in taken]
+            if not nxt:
+                continue
+            j = nxt[0]
+            taken.add(j)
+            cur = (pre.loc[j] if pd.notna(pre.loc[j]) else 0) + bump.loc[j]
+            bump.loc[j] += max(0.0, min(share * pre.loc[i], pre.loc[i] - cur))
+            who.loc[j] = s.player
+    return bump.round(2), who
 
 
 # ---------------------------------------------------------------- download
@@ -383,7 +431,11 @@ def build(args):
     proj = proj.where(~is_dst, df._dst_non_pa_avg + df.opp_implied_total.apply(
         lambda x: pa_points(round(x)) if pd.notna(x) else 0))
     out = df.inj_status.eq("Out") & df.inj_current.eq("yes")
+    pre_out = proj.copy()
     proj = proj.where(~out, 0)
+    # backup bump: the next healthy player behind a freshly ruled-out starter takes most of his work
+    df["bump_pts"], df["fill_for"] = backup_bump(df, pre_out, out)
+    proj = proj + df.bump_pts
     df["proj_baseline"] = proj.round(2)
 
     flags = []
@@ -404,6 +456,10 @@ def build(args):
                      "projected from his recent starts only; models have underrated fill-ins before")
         elif r.pos == "QB" and r.depth_rank == 1 and r.games_lN < args.lookback:
             f.append("QB starter change - projection unreliable")
+        if r.fill_for:
+            share = round(100 * SETTINGS.get("backup_bump", {}).get("share", 0.63))
+            f.append(f"filling in for {r.fill_for} (ruled out) - projection raised {r.bump_pts:.1f} pts, "
+                     f"about {share}% of his projection, the share backups have taken on average")
         flags.append("; ".join(f))
     df["flags"] = flags
 
@@ -418,6 +474,7 @@ def build(args):
         print(f"  outside projections matched: {df.proj_external.notna().sum()} of {len(pj)}")
     df["proj_used"] = df.proj_external.fillna(df.proj_baseline)
     df["proj_cpt"] = (df.proj_used * 1.5).round(2)
+    df["ceil"] = ceiling(df.proj_used, df.dk_pts_lN_max, df.pos)
 
     # --- optional: DraftKings salaries
     for c in ["dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt"]:
@@ -457,7 +514,8 @@ def build(args):
     cols = ["game_id", "kickoff_et", "team", "opp", "is_home", "pos", "depth_rank", "player", "gsis_id",
             "inj_status", "inj_detail", "practice", "inj_report_week", "inj_current",
             "dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt",
-            "proj_baseline", "proj_external", "proj_used", "proj_cpt", "value_flex", "value_cpt",
+            "proj_baseline", "proj_external", "proj_used", "proj_cpt", "ceil", "bump_pts", "fill_for",
+            "value_flex", "value_cpt",
             "spread", "total", "team_implied_total", "opp_implied_total", "moneyline", "team_avg_pts_scored",
             "games_season", "games_lN", "last_week_played", "snap_pct_lN", "snap_pct_last",
             "pass_att_pg", "pass_yds_pg", "carries_pg", "rush_yds_pg", "rush_share_lN",

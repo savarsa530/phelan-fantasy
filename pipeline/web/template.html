@@ -421,6 +421,30 @@ dialog.help dl.lineinfo dd{margin:3px 0 0}
 {
 let BUILT = /*DATA*/null;
 const CAP = 50000, MULT = 1.5;
+/* Research features (pipeline/settings.json, baked into each game's data). Each has an "on" switch. */
+let S = {};
+const ceilOf = (proj, best, pos) => {
+  const c = S.ceiling || {}, k = c.on ? ((c.scale || {})[pos] ?? 1) : 1;
+  return Math.round(Math.max(proj * 1.5, (proj + (best ?? proj)) / 2) * k * 10) / 10;
+};
+// Captain rules from the spread and total (163-slate study): a small weight on the captain's ceiling.
+const CR = () => S.captain_rules || {};
+const band = () => { const c = CR(), t = +G.total; return !c.on || !isFinite(t) || G.total == null ? 'mid' : t <= c.low_total ? 'low' : t >= c.high_total ? 'high' : 'mid'; };
+const bigSpread = () => { const c = CR(); return !!c.on && G.spread != null && Math.abs(+G.spread) > c.big_spread; };
+const capW = p => (((CR().weights || {})[band()] || {})[p.pos]) ?? 1;
+function ruleLine(){
+  const c = CR(), t = c.text || {}, b = band(), out = [];
+  if (b !== 'mid' && t[b]) out.push(`${b === 'low' ? 'Low' : 'High'} total (${f1(G.total)}): ${t[b]}.`);
+  if (bigSpread() && t.big_spread) out.push(`Big spread (${f1(Math.abs(+G.spread))}): ${t.big_spread}.`);
+  return out.join(' ');
+}
+function ruleShort(){
+  const b = band(), fav = G.homeImp >= G.awayImp ? G.home : G.away, out = [];
+  if (b === 'low') out.push('low total, so a slight lean to a running back Captain');
+  if (b === 'high') out.push('high total, so a slight lean to a wide receiver Captain');
+  if (bigSpread()) out.push(`spread over ${CR().big_spread}, so every Captain is from ${fav}`);
+  return out.length ? out.join('; ') : '';
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + Math.round(n).toLocaleString('en-US');
@@ -468,7 +492,7 @@ function renderGameday(){
   // only this week's tags: older ones are history, not a status for this game
   const wk = p => +((p.inj || '').match(/wk (\d+)/) || [])[1] || 0;
   const curWk = Math.max(0, ...P.map(wk));
-  const fill = P.filter(p => !p.out && /fill-in starter/i.test(p.flags || ''));
+  const fill = P.filter(p => !p.out && /fill-in starter|filling in for/i.test(p.flags || ''));
   const watch = P.filter(p => !p.out && /^(quest|doubt)/i.test(p.inj || '') && wk(p) === curWk && p.proj >= 3 && !fill.includes(p)).sort((a, b) => b.proj - a.proj);
   const names = a => a.map(p => `<li><b>${esc(p.n)}</b> (${esc(p.t)} ${esc(p.pos)}${/^doubt/i.test(p.inj) ? ', Doubtful' : ', Questionable'})</li>`).join('');
   const steps = [];
@@ -497,17 +521,27 @@ function renderGameday(){
 }
 
 function setup(d){
-  DATA = d; G = d.game;
+  DATA = d; G = d.game; S = d.settings || (BUILT && BUILT.settings) || {};
   P = d.players.map((p, i) => {
     const proj = num(p.proj) ?? 0, best = num(p.best);
     const my = mySal()[p.n];
     const est = !(num(p.dk) > 0) && !(my > 0);
     const sal = my > 0 ? my : est ? placeholder(p) : +p.dk;
-    const ceil = Math.round(Math.max(proj * 1.5, (proj + (best ?? proj)) / 2) * 10) / 10;
+    const ceil = ceilOf(proj, best, p.pos);
     const listedOut = /^out/i.test(p.inj || ''), mine = manualOut().includes(p.n);
     return {...p, id: i, proj, sal, est, set: my > 0, ceil, value: sal ? proj / sal * 1000 : 0, out: listedOut || mine, mine: mine && !listedOut};
   });
   byId = Object.fromEntries(P.map(p => [p.id, p]));
+  // Backup bump: a starter you mark out hands most of his work to the next healthy player at his
+  // position on the depth chart (research: the top backup took a median 63% of the missing production).
+  const BB = S.backup_bump || {};
+  if (BB.on) for (const s of P.filter(p => p.mine && p.dr != null && (BB.positions || []).includes(p.pos) && p.proj > 0).sort((a, b) => a.dr - b.dr)){
+    const nx = P.filter(b => b.t === s.t && b.pos === s.pos && b.dr != null && b.dr > s.dr && !b.out && !b.mfor).sort((a, b) => a.dr - b.dr)[0];
+    if (!nx) continue;
+    const add = Math.round(Math.max(0, Math.min((BB.share ?? 0.63) * s.proj, s.proj - nx.proj)) * 10) / 10;
+    nx.mfor = s.n; nx.mfrom = nx.proj; nx.proj = Math.round((nx.proj + add) * 10) / 10;
+    nx.ceil = ceilOf(nx.proj, nx.best, nx.pos); nx.value = nx.sal ? nx.proj / nx.sal * 1000 : 0;
+  }
   const live = P.filter(p => !p.out);
   const byC = [...live].sort((a, b) => b.ceil - a.ceil), byV = [...live].sort((a, b) => b.value - a.value);
   const cset = new Set(byC.slice(0, 5).map(p => p.id));
@@ -518,7 +552,9 @@ function setup(d){
   for (const p of P){
     p.tag = p.out ? 'x' : cset.has(p.id) ? 'c' : vset.has(p.id) ? 'v' : '';
     p.wolf = wset.has(p.id);
-    p.why = p.mine ? 'You marked him out. The suggested lineups skip him.' : (d.reasons && d.reasons[p.n]) || autoReason(p);
+    p.why = p.mine ? 'You marked him out. The suggested lineups skip him.'
+      : p.mfor ? `Filling in for ${p.mfor}, whom you marked out. Backups have taken about ${Math.round((BB.share ?? 0.63) * 100)}% of a missing starter's points on average, so his projection went from ${f1(p.mfrom)} to ${f1(p.proj)}.`
+      : (d.reasons && d.reasons[p.n]) || autoReason(p);
   }
   lineup = store.get('sd-lineup-' + G.id) || {c: null, f: []};
   lineup.f = lineup.f.filter(id => byId[id]); if (lineup.c != null && !byId[lineup.c]) lineup.c = null;
@@ -546,11 +582,13 @@ function lineInfo(k){
   if (k === 'fav'){
     big = sp ? `${fav} favored by ${f1(sp)}` : 'Even game';
     what = sp ? `The sportsbooks think the ${favN} are the better team here and expect them to win by about ${Math.floor(sp)}${sp % 1 ? ` or ${Math.ceil(sp)}` : ''} points. This number is called the spread.` : 'The sportsbooks think this game is a coin flip.';
-    why = sp ? `The favorite usually scores more, so its players usually score more fantasy points. That's why suggested lineups 1 and 2 take their Captain from the ${favN}, and lineup 3 takes an underdog ${dogN} Captain as a long shot.${sp >= 7 ? ' A spread this big also means the favorite may run the ball late to protect a lead.' : ''}` : 'Neither team gets the edge, so captains come from both sides.';
+    why = sp ? `The favorite usually scores more, so its players usually score more fantasy points. ${bigSpread() ? `With a spread over ${CR().big_spread}, all three suggested lineups take their Captain from the ${favN}: in 163 studied games, 80% of the top-scoring captains came from the favorite when the spread was this big.` : `That's why suggested lineups 1 and 2 take their Captain from the ${favN}, and lineup 3 takes an underdog ${dogN} Captain as a long shot.`}${sp >= 7 ? ' A spread this big also means the favorite may run the ball late to protect a lead.' : ''}` : 'Neither team gets the edge, so captains come from both sides.';
   } else if (k === 'ou'){
     big = `Over/under ${f1(t)}`;
     what = `The sportsbooks' guess for both teams' points added together: about ${f1(t)}. Bettors bet on whether the final total goes over or under it. Most NFL games are set somewhere between about 38 and 52.`;
-    why = low ? `This is a low total, so there's less scoring to go around. In low-scoring games kickers and defenses often outscore the skill players, so it's worth having at least one of each.` : `More expected points means more fantasy points to go around. ${t >= 48 ? 'This is a high total, so quarterbacks and pass catchers have big-game potential.' : 'This is close to an average game.'}`;
+    why = (low ? `This is a low total, so there's less scoring to go around. In low-scoring games kickers and defenses often outscore the skill players, so it's worth having at least one of each.` : `More expected points means more fantasy points to go around. ${t >= 48 ? 'This is a high total, so quarterbacks and pass catchers have big-game potential.' : 'This is close to an average game.'}`)
+      + (band() === 'low' ? ' In 163 studied games with a total of 42 or less, running backs were the most common Captain in the top-scoring lineups (46%), so the suggested lineups lean slightly toward a running back Captain.'
+        : band() === 'high' ? ' In 163 studied games with a total of 49 or more, wide receivers were the most common Captain in the top-scoring lineups (47%), so the suggested lineups lean slightly toward a wide receiver Captain.' : '');
   } else {
     const tm = k.slice(4), mine = tm === G.home ? G.homeImp : G.awayImp, nm = tm === G.home ? G.homeName : G.awayName, opp = tm === G.home ? G.away : G.home;
     big = `${tm} expected ${f1(mine)}`;
@@ -600,7 +638,7 @@ function stHtml(p){
   return `<span class="st${hit[1] === 'Q' ? ' q' : ''}" aria-label="${hit[2]}" title="${esc(p.inj)}">${hit[1]}</span>`;
 }
 const injDetail = p => { const m = /\(([^)]+)\)/.exec(p.inj || ''); return m ? m[1] : ''; };
-const tagHtml = p => (/fill-in starter/i.test(p.flags || '') && !p.out ? '<span class="tag t-x" title="Starting in place of an injured QB. Projections have underrated fill-ins before.">Fill-in starter</span>' : '') + (p.wolf && !p.out ? '<span class="tag t-w">Lone wolf</span>' : '') + (p.tag === 'c' ? '<span class="tag t-c">Trophy buck</span>' : p.tag === 'v' ? '<span class="tag t-v">Bargain tag</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '');
+const tagHtml = p => ((p.mfor || /fill-in starter|filling in for/i.test(p.flags || '')) && !p.out ? `<span class="tag t-x" title="${p.mfor ? `Filling in for ${esc(p.mfor)}, whom you marked out.` : 'Starting in place of an injured starter. Projections have underrated fill-ins before.'}">Fill-in starter</span>` : '') + (p.wolf && !p.out ? '<span class="tag t-w">Lone wolf</span>' : '') + (p.tag === 'c' ? '<span class="tag t-c">Trophy buck</span>' : p.tag === 'v' ? '<span class="tag t-v">Bargain tag</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '');
 
 const VIEW = Object.assign({view: 'full', pos: '', tags: [], max: '', hideOut: true}, store.get('sd-view') || {});
 function viewUI(){
@@ -745,7 +783,7 @@ function swapTo(id){
 /* ---------- optimizer ---------- */
 function gpp(c, fl){
   const all = [c, ...fl];
-  let v = c.ceil * MULT; for (const p of fl) v += p.ceil;
+  let v = c.ceil * MULT * capW(c); for (const p of fl) v += p.ceil;
   for (const q of all) if (q.pos === 'QB') for (const r of all) if (r !== q && r.t === q.t && (r.pos === 'WR' || r.pos === 'TE')) v += 2;
   for (const d of all) if (d.pos === 'DST') for (const o of all) if (o.t !== d.t && o.pos === 'QB') v -= 4;
   return v;
@@ -798,9 +836,17 @@ function suggest(){
   const alt = optimize(pool, favCaps(used));
   if (alt){ out.push({title: 'Same bet, different star', L: alt,
     pitch: `Pick this if you think ${alt.c.n} has the bigger night than ${best.c.n}.`}); used.add(alt.c.id); }
-  const dl = optimize(pool, pool.filter(p => p.t === dog && !used.has(p.id) && capOK(p)));
-  if (dl) out.push({title: 'Win if the underdog surprises', L: dl,
-    pitch: `Few people will captain ${dog}. If ${dog} outplays expectations, this lineup jumps past most of the field.`});
+  if (bigSpread() && !even){
+    // Spread over 7: in the 163-slate study 80% of top-scoring captains came from the favorite,
+    // so the third lineup tries another favorite captain instead of the underdog long shot.
+    const fl3 = optimize(pool, favCaps(used));
+    if (fl3) out.push({title: 'Ride the big favorite', L: fl3,
+      pitch: `${fav} are favored by more than ${CR().big_spread}. In games like this the top captain usually came from the favorite, so this one tries a third ${fav} captain.`});
+  } else {
+    const dl = optimize(pool, pool.filter(p => p.t === dog && !used.has(p.id) && capOK(p)));
+    if (dl) out.push({title: 'Win if the underdog surprises', L: dl,
+      pitch: `Few people will captain ${dog}. If ${dog} outplays expectations, this lineup jumps past most of the field.`});
+  }
   // Winners' pattern: only the rules learned from logged winning lineups (see pipeline/winners_pattern.py),
   // then the highest projection under the cap. Kept apart from the model's lineups so the two can be compared.
   const pat = DATA.pattern;
@@ -816,15 +862,17 @@ function suggest(){
       note: `Built only from what past winners had in common: ${why}. Inside those rules it takes the highest projection that fits the cap. It's a test running next to the model's picks, graded after each game, and the rules update as more winners are logged.`});
   }
   SUG = out;
-  $('#sugg').innerHTML = out.map((o, i) => {
+  const rule = ruleShort(), ruleFull = ruleLine();
+  $('#sugg').innerHTML = (ruleFull ? `<details class="card"><summary>Research rules used in these lineups</summary><p class="why">${esc(ruleFull)} These come from a study of 163 Showdown games, not from our own picks, and are graded after each game.</p></details>` : '') + (out.map((o, i) => {
     const d = describe(o.L);
     return `<div class="card"><span class="kicker">${o.pattern ? 'Test lineup: winners\u2019 pattern' : `Model pick ${i + 1} of ${out.filter(x => !x.pattern).length}`}</span><h3>${esc(o.title)}</h3>
       ${o.pitch ? `<p class="pitch">${esc(o.pitch)}</p>` : ''}
       <ol>${[o.L.c, ...o.L.fl].map((p, j) => `<li><span>${j === 0 ? '<span class="cbadge">CPT</span>' : ''}<b>${esc(p.n)}</b> ${esc(p.t)} ${esc(p.pos)}</span><span>${money(p.sal * (j === 0 ? MULT : 1))}${p.est ? '*' : ''}</span></li>`).join('')}</ol>
       <p class="why">${esc(o.note || d.text)}</p>
+      ${rule && !o.pattern ? `<p class="why"><b>Research rule:</b> ${esc(rule)}.</p>` : ''}
       <div class="nums"><span>${money(d.sal)} used</span><span>${money(CAP - d.sal)} left</span><span>Proj ${f1(d.proj)}</span><span>Ceiling ${f1(d.ceil)}</span></div>
       <div class="acts"><button type="button" data-use="${i}" style="color:var(--ink);border-color:var(--line)">Use this lineup</button></div></div>`;
-  }).join('') || '<div class="card">No lineup fits under the cap with these players.</div>';
+  }).join('') || '<div class="card">No lineup fits under the cap with these players.</div>');
   if (skipped.length) $('#sugg').insertAdjacentHTML('beforeend', `<p class="note">Left out because DraftKings' price list doesn't show them (often hurt or inactive): ${skipped.map(p => esc(p.n)).join(', ')}. Tap a price to type one in if they're playing.</p>`);
 }
 
@@ -858,7 +906,7 @@ function fromPipeline(rows){
     inj: r.inj_status ? `${r.inj_status} (${r.inj_detail}), wk ${parseInt(r.inj_report_week)}` : '',
     proj: num(r.proj_used), season: num(r.dk_pts_season_avg), l4: num(r.dk_pts_lN_avg), best: num(r.dk_pts_lN_max),
     snap: num(r.snap_pct_lN), tgt: num(r.targets_pg), ts: num(r.target_share_lN), car: num(r.carries_pg), rz: num(r.rz_opps_lN),
-    pa: num(r.pass_att_pg), py: num(r.pass_yds_pg), dk: num(r.dk_salary_flex), flags: r.flags || ''}));
+    pa: num(r.pass_att_pg), py: num(r.pass_yds_pg), dk: num(r.dk_salary_flex), flags: r.flags || '', dr: num(r.depth_rank)}));
   return {game: {id: r0.game_id, home, away, homeName: TEAMS[home] || home, awayName: TEAMS[away] || away, when,
     spread: num(homeRow.spread), total: num(homeRow.total), homeImp: num(homeRow.team_implied_total), awayImp: num(homeRow.opp_implied_total),
     asof: `Data through week ${r0.data_through_week}, depth chart as of ${(r0.depth_chart_as_of || '').replace(/^'/, '').slice(0, 10)}.`}, players, reasons: null};

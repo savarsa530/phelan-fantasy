@@ -93,6 +93,40 @@ def best_lineup(df, pts_col, use_salary):
                 salary=int(1.5 * sal[c] + sal[list(fl)].sum()) if use_salary else None)
 
 
+def ceiling_hits(df):
+    """How often did players beat their frozen ceiling? A 'big night' ceiling should be beaten about
+    15% of the time (settings.json "ceiling"). Frozen files from before the ceil column existed get it
+    recomputed with the same formula. Returns (overall rate, {pos: (rate, n)}, players graded)."""
+    g = df[(df.proj_used > 0)].copy()
+    if not len(g):
+        return np.nan, {}, 0
+    ceil = g["ceil"] if "ceil" in g and g["ceil"].notna().any() else bs.ceiling(g.proj_used, g.dk_pts_lN_max, g.pos)
+    g["hit"] = g.actual > ceil.fillna(g.proj_used * 1.5)
+    by = {pos: (round(float(x.hit.mean()), 3), int(len(x))) for pos, x in g.groupby("pos")}
+    return round(float(g.hit.mean()), 3), by, int(len(g))
+
+
+def captain_rules_check(df, hind_best, settings=None):
+    """Did the hindsight-best captain fit the research captain rules (settings.json "captain_rules")?
+    Returns total_band, the best captain's position and team, and whether each rule matched."""
+    cfg = (settings if settings is not None else bs.SETTINGS).get("captain_rules", {})
+    lines_ = df.dropna(subset=["total"]) if "total" in df else df.iloc[0:0]
+    if not len(lines_) or not hind_best:
+        return {}
+    total = float(lines_.total.iloc[0])
+    band = ("low" if total <= cfg.get("low_total", 42) else "high" if total >= cfg.get("high_total", 49) else "mid")
+    imp = lines_.groupby("team").team_implied_total.first()
+    fav = imp.idxmax() if imp.nunique() > 1 else None
+    spread = abs(float(lines_.spread.iloc[0])) if pd.notna(lines_.spread.iloc[0]) else 0.0
+    row = df[df.player == hind_best["cpt"]].iloc[0]
+    want = cfg.get("favored_pos", {}).get(band)
+    big = spread > cfg.get("big_spread", 7) and fav is not None
+    return dict(total_band=band, best_cpt=hind_best["cpt"], best_cpt_pos=row.pos, best_cpt_team=row.team,
+                cpt_rule_match=("" if not want else "yes" if row.pos == want else "no"),
+                spread_rule_match=("" if not big else "yes" if row.team == fav else "no"),
+                favored_pos=want or "", favorite=fav or "", big_spread=bool(big))
+
+
 def grade(game_id, proj, max_age, note=""):
     act, final, line, total_pts, total_line = actual_points(game_id, max_age)
     df = proj.merge(act[["gsis_id", "actual"]], on="gsis_id", how="left")
@@ -144,6 +178,31 @@ def grade(game_id, proj, max_age, note=""):
     graded["err"] = graded.actual - graded.proj_used
     for _, r in graded.reindex(graded.err.abs().sort_values(ascending=False).index).head(5).iterrows():
         lines.append(f"- {r.player} ({r.team} {r.pos}): projected {r.proj_used:.1f}, scored {r.actual:.1f}")
+    # backup bump (settings.json "backup_bump"): how did the fill-ins do against their raised projection?
+    fills = graded[graded.fill_for.fillna("").astype(str).ne("")] if "fill_for" in graded else graded.iloc[0:0]
+    if len(fills):
+        lines += ["", "Fill-ins (projection raised because the starter was ruled out):"]
+        for _, r in fills.iterrows():
+            lines.append(f"- {r.player} ({r.team} {r.pos}) for {r.fill_for}: projected {r.proj_used:.1f} "
+                         f"(+{r.bump_pts:.1f} from the bump), scored {r.actual:.1f}")
+    cr = captain_rules_check(df, hind_best)
+    if cr:
+        lines += ["", "## Captain rules (research, 163 slates)", "",
+                  f"- Total band: **{cr['total_band']}**; hindsight-best captain: {cr['best_cpt']} "
+                  f"({cr['best_cpt_team']} {cr['best_cpt_pos']})"]
+        if cr["cpt_rule_match"]:
+            lines.append(f"- Position rule ({cr['favored_pos']} captain in a {cr['total_band']}-total game): "
+                         f"**{'matched' if cr['cpt_rule_match'] == 'yes' else 'missed'}**")
+        if cr["spread_rule_match"]:
+            lines.append(f"- Big-spread rule (captain from {cr['favorite']}): "
+                         f"**{'matched' if cr['spread_rule_match'] == 'yes' else 'missed'}**")
+    c_rate, c_by, c_n = ceiling_hits(df)
+    target = bs.SETTINGS.get("ceiling", {}).get("target_hit_rate", 0.15)
+    if c_n:
+        lines += ["", "## Ceiling check", "",
+                  f"- {c_n} players with a projection beat their ceiling **{c_rate:.0%}** of the time "
+                  f"(a 'big night' ceiling should be beaten about {target:.0%})",
+                  "- By position: " + ", ".join(f"{pos} {r:.0%} of {n}" for pos, (r, n) in sorted(c_by.items()))]
     lines += ["", "## Lineups", ""]
     lines.append("Salaries: " + ("DK salaries used, $50k cap applied" if has_sal
                                  else "**no DK salaries saved, so cap is ignored** (points-only comparison)"))
@@ -188,6 +247,11 @@ def grade(game_id, proj, max_age, note=""):
         misses=[dict(player=r.player, team=r.team, pos=r.pos, proj=round(r.proj_used, 2), actual=round(r.actual, 2))
                 for _, r in misses.iterrows()],
         contest={k: (None if pd.isna(v) else v) for k, v in contest.items()},
+        captain_rules=cr,
+        ceiling=dict(hit_rate=c_rate if c_n else None, players=c_n, target=target,
+                     by_pos={k: dict(hit_rate=r, players=n) for k, (r, n) in c_by.items()}),
+        fill_ins=[dict(player=r.player, team=r.team, pos=r.pos, fill_for=r.fill_for, bump=round(r.bump_pts, 2),
+                       proj=round(r.proj_used, 2), actual=round(r.actual, 2)) for _, r in fills.iterrows()],
     ), indent=1, default=str) + "\n")
     sc = PRACTICE / "scorecard.csv"
     rec = dict(game_id=game_id, mode="backtest" if note else "live", final=final, total_pts=total_pts,
@@ -195,7 +259,10 @@ def grade(game_id, proj, max_age, note=""):
                spearman=round(rho, 3), naive_mae=round(naive_mae, 2), naive_spearman=round(naive_rho, 3), top6_overlap=overlap, top_proj_finish=cpt_rank,
                top_proj_lineup_pct=round(rows[1][3] / best_pts, 3) if len(rows) > 1 and best_pts else np.nan,
                salaries=has_sal, winning_score=contest.get("winning_score", ""),
-               nicole_score=contest.get("nicole_score", ""))
+               nicole_score=contest.get("nicole_score", ""),
+               total_band=cr.get("total_band", ""), best_cpt_pos=cr.get("best_cpt_pos", ""),
+               cpt_rule_match=cr.get("cpt_rule_match", ""), spread_rule_match=cr.get("spread_rule_match", ""),
+               ceiling_hit_rate=c_rate if c_n else np.nan)
     old = pd.read_csv(sc) if sc.exists() else pd.DataFrame()
     if len(old):
         old = old[~((old.game_id == game_id) & (old["mode"] == rec["mode"]))]
@@ -249,6 +316,41 @@ def auto(game_id, max_age):
             print(f"auto: {game_id} not gradable yet ({e})")
 
 
+def ceiling_check(max_age):
+    """Ceiling hit rate across every practice game with saved projections, by position."""
+    rows = []
+    for gdir in sorted(PRACTICE.glob("20*_*")):
+        f = next((gdir / n for n in ("projections_frozen.csv", "projections_backtest.csv") if (gdir / n).exists()), None)
+        if not f:
+            continue
+        try:
+            act = actual_points(gdir.name, max_age)[0]
+        except SystemExit:
+            continue
+        df = pd.read_csv(f).merge(act[["gsis_id", "actual"]], on="gsis_id", how="left")
+        df["actual"] = df.actual.fillna(0)
+        g = df[df.proj_used > 0].copy()
+        ceil = g["ceil"] if "ceil" in g and g["ceil"].notna().any() else bs.ceiling(g.proj_used, g.dk_pts_lN_max, g.pos)
+        g["hit"] = g.actual > ceil.fillna(g.proj_used * 1.5)
+        g["game"] = gdir.name
+        rows.append(g[["game", "pos", "player", "proj_used", "actual", "hit"]])
+    if not rows:
+        sys.exit("No practice games with saved projections and final stats.")
+    all_ = pd.concat(rows)
+    target = bs.SETTINGS.get("ceiling", {}).get("target_hit_rate", 0.15)
+    by = all_.groupby("pos").hit.agg(["mean", "size"])
+    lines = ["# Ceiling check", "",
+             f"{all_.game.nunique()} practice games, {len(all_)} player-games with a projection. "
+             f"A 'big night' ceiling should be beaten about {target:.0%} of the time.", "",
+             f"- All positions: beaten **{all_.hit.mean():.0%}** of the time", ""]
+    lines += ["| Position | Beat ceiling | Player-games |", "|---|---|---|"]
+    lines += [f"| {pos} | {r['mean']:.0%} | {int(r['size'])} |" for pos, r in by.iterrows()]
+    lines += ["", "Most practice games are backtests (rebuilt after the fact), so treat this as a first look. "
+              "Change a position's ceiling scale in settings.json only after 6+ live graded games agree."]
+    (PRACTICE / "ceiling_check.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--freeze", metavar="GAME_ID", help="copy current projections into practice/ before kickoff")
@@ -257,7 +359,11 @@ def main():
     ap.add_argument("--max-age-hours", type=float, default=6)
     ap.add_argument("--auto", metavar="GAME_ID", help="hourly job: freeze within 90 min of kickoff, "
                     "grade once the game is 10+ hours old; does nothing otherwise")
+    ap.add_argument("--ceiling-check", action="store_true",
+                    help="how often players beat their ceiling across all practice games")
     a = ap.parse_args()
+    if a.ceiling_check:
+        return ceiling_check(a.max_age_hours)
     if a.auto:
         return auto(a.auto, a.max_age_hours)
     if a.freeze:

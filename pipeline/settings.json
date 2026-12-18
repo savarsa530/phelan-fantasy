@@ -1,0 +1,34 @@
+{
+  "_about": "Weights and on/off switches for the research features (see the build spec). Set \"on\" to false to undo a feature without touching code. The pipeline and the game pages both read this file; rebuild pages after changing it.",
+  "captain_rules": {
+    "on": true,
+    "_about": "Captain weights from the 163-slate FTA Showdown study. Bands use the Vegas total; the multipliers scale a captain's ceiling inside the lineup optimizer. The multipliers are our own judgment (the study gives win shares, not weights): small on purpose, so they tip close calls rather than override the projections.",
+    "low_total": 42,
+    "high_total": 49,
+    "big_spread": 7,
+    "weights": {
+      "low": {"RB": 1.10, "QB": 0.92},
+      "mid": {},
+      "high": {"WR": 1.08}
+    },
+    "text": {
+      "low": "running back captains were 46% of the top-scoring lineups in games totaled 42 or less (163 games studied)",
+      "high": "wide receiver captains were 47% of the top-scoring lineups in games totaled 49 or more (163 games studied)",
+      "big_spread": "80% of the top-scoring captains came from the favorite when the spread was over 7 (163 games studied)"
+    },
+    "favored_pos": {"low": "RB", "high": "WR"}
+  },
+  "backup_bump": {
+    "on": true,
+    "_about": "When a starter is ruled out, the next healthy player at his position gets this share of the starter's projection (median 63% of vacated production across 165 absences), capped at the starter's projection. The pipeline only does this when the starter played at least min_recent_games of the last 4 team games, so long-term injuries already baked into the backup's stats aren't counted twice. The page's Mark out button always does it.",
+    "share": 0.63,
+    "min_recent_games": 3,
+    "positions": ["QB", "RB", "WR", "TE"]
+  },
+  "ceiling": {
+    "on": true,
+    "_about": "Ceiling = the larger of 1.5x the projection or the midpoint of the projection and the best of the last 4 games, times the position's scale. A 'big night' ceiling should be beaten about target_hit_rate of the time; grade_game.py reports how often it was. Change a scale only after 6+ graded games show a position is far off.",
+    "target_hit_rate": 0.15,
+    "scale": {"QB": 1.0, "RB": 1.0, "WR": 1.0, "TE": 1.0, "K": 1.0, "DST": 1.0}
+  }
+}
