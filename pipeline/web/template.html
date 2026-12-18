@@ -847,7 +847,7 @@ function suggest(){
     if (dl) out.push({title: 'Win if the underdog surprises', L: dl,
       pitch: `Few people will captain ${dog}. If ${dog} outplays expectations, this lineup jumps past most of the field.`});
   }
-  // Winners' pattern: only the rules learned from logged winning lineups (see pipeline/winners_pattern.py),
+  // Winners' pattern: rules from the 163-game study blended with our logged winners (pipeline/winners_pattern.py),
   // then the highest projection under the cap. Kept apart from the model's lineups so the two can be compared.
   const pat = DATA.pattern;
   if (pat && pat.rules && pat.rules.length){
@@ -856,10 +856,14 @@ function suggest(){
     const caps = pp.filter(p => capOK(p) && (!('cpt_pos' in R) || p.pos === R.cpt_pos) && (!('cpt_fav' in R) || even || p.t === fav));
     const need = [['K', 'has_k'], ['DST', 'has_dst']].filter(([, k]) => k in R).map(([x]) => x);
     const wl = optimize(pp, caps, 'proj', need);
-    const why = pat.rules.map(r => `${r.text} (${r.hit} of ${r.of})`).join(' · ');
+    const sw = pat.study_weight != null;
+    const why = pat.rules.map(r => sw ? `${r.text} (${pct(r.share)} overall: ${r.study}% in the study, ${r.hit} of ${r.of} of our games)` : `${r.text} (${r.hit} of ${r.of})`).join(' · ');
+    const notYet = sw ? (pat.checked || []).filter(c => !pat.rules.some(r => r.key === c.key)).map(c => `${c.text.toLowerCase()} (${pct(c.share)})`).join(', ') : '';
     if (wl) out.push({title: 'Copy what\u2019s won so far', L: wl, pattern: true,
-      pitch: `Built only from what ${pat.n} winning lineups in ${pat.games} game${pat.games === 1 ? '' : 's'} had in common. Pick it to test whether their habits repeat.`,
-      note: `Built only from what past winners had in common: ${why}. Inside those rules it takes the highest projection that fits the cap. It's a test running next to the model's picks, graded after each game, and the rules update as more winners are logged.`});
+      pitch: sw ? `Built from what top lineups had in common in ${pat.study_games} studied games plus ${pat.games} of our own contests. Pick it to test whether those habits repeat.`
+        : `Built only from what ${pat.n} winning lineups in ${pat.games} game${pat.games === 1 ? '' : 's'} had in common. Pick it to test whether their habits repeat.`,
+      note: sw ? `Rules: ${why}. Not rules yet (under ${pct(pat.share)}): ${notYet || 'none'}. The study counts like ${pat.study_weight} of our games, so each contest we log shifts the rules toward what our own winners do. Inside the rules it takes the highest projection that fits the cap, and it's graded after each game next to the model's picks.`
+        : `Built only from what past winners had in common: ${why}. Inside those rules it takes the highest projection that fits the cap. It's a test running next to the model's picks, graded after each game, and the rules update as more winners are logged.`});
   }
   SUG = out;
   const rule = ruleShort(), ruleFull = ruleLine();
