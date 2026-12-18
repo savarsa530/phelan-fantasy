@@ -16,16 +16,29 @@
 @font-face{font-family:"Mona Sans";src:url(../fonts/MonaSans-Variable.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
 @font-face{font-family:"Share Tech Mono";src:url(../fonts/ShareTechMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 .gday{margin-top:14px}
-.gday h2{font:800 17px/1.2 var(--font-heading);letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
-.gday ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
-.gday ol>li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;align-items:start}
-.gday .when{font:700 14px/1.3 var(--font-sans);color:var(--mute)}
-.gday .when b{display:block;color:var(--ink);font-size:15px}
-.gday ol>li.now .when b{color:var(--acc)}
-.gday ol>li.done{opacity:.55}
-.gday .wx{border-left:4px solid var(--inj-q);padding:6px 10px;margin:4px 0 0;background:color-mix(in srgb,var(--inj-q) 8%,transparent);border-radius:6px}
-.gday .watch{margin:6px 0 0;padding-left:1.2em;list-style:disc}.gday .watch li{margin:4px 0}
+.gday h2{font:800 17px/1.2 var(--font-heading);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.gday .ic{display:block}
+.trail{display:grid;grid-template-columns:repeat(5,1fr);position:relative;text-align:center;margin:0;padding:0;list-style:none;max-width:560px}
+.trail:before{content:"";position:absolute;left:10%;right:10%;top:22px;border-top:2px dashed var(--line)}
+.trail button,.gday .wxrow{box-shadow:none;background-image:none;border-radius:0}
+.trail button{position:relative;display:grid;justify-items:center;gap:3px;width:100%;background:none;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.trail .dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);color:var(--mute)}
+.trail b{font:700 13px/1.15 var(--font-sans)}.trail small{color:var(--mute);font-size:12px;line-height:1.25}
+.trail .now .dot{border-color:var(--acc);color:var(--acc)}
+.trail .big .dot{background:var(--inj-out);border-color:var(--inj-out);color:#fff}
+.trail .done{opacity:.5}
+.trail button[aria-expanded=true] .dot{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.gdet{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:15px}
+.gdet p{margin:0}.gdet p+p{margin-top:6px}
 .gday a{color:inherit}
+.wxrow{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin:14px 0 0;padding:0;background:none;border:0;color:var(--ink);font:700 16px var(--font-sans);cursor:pointer;min-height:44px;text-align:left}
+.wxrow span{display:inline-flex;align-items:center;gap:4px}.wxrow em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px}
+.wxrow .flag{color:var(--inj-q)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pchip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;font:600 14px var(--font-sans);background:none;color:var(--ink);cursor:pointer;min-height:36px}
+.pchip .st{margin:0 4px 0 0}.pchip i{font-style:normal;font-size:12px;color:var(--mute);margin-left:4px}
+.gday .more{margin-top:6px}.gday .more ul{margin:4px 0 0;padding-left:1.2em}.gday .more li{margin:4px 0}
+.gday .hint{color:var(--mute);font-size:13px;margin:8px 0 0}
 </style>
 <style>
 /* Design tokens: Night Game 2.0 design system (Phelan's Phantasy Phootball). Dark is the primary theme. */
@@ -481,9 +494,9 @@ function renderGameday(){
   const tz = 'America/New_York';
   const fmt = (d, o) => d.toLocaleString('en-US', {timeZone: tz, ...o});
   const day = d => fmt(d, {weekday: 'short', month: 'numeric', day: 'numeric'});
-  const tm = d => fmt(d, {hour: 'numeric', minute: '2-digit'}) + ' ET';
+  const tm = d => fmt(d, {hour: 'numeric', minute: '2-digit'});
   const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const local = d => mine && mine !== tz ? ` (${d.toLocaleString('en-US', {hour: 'numeric', minute: '2-digit', timeZoneName: 'short'})} your time)` : '';
+  const local = d => mine && mine !== tz ? ` That's ${d.toLocaleString('en-US', {hour: 'numeric', minute: '2-digit', timeZoneName: 'short'})} where you are.` : '';
   const H = 3600e3, inact = new Date(ko - 1.5 * H), wx2 = new Date(ko - 3 * H);
   const kday = new Date(ko.toLocaleString('en-US', {timeZone: tz})).getDay();
   // final injury report with game statuses: Friday for Sunday games, Saturday for Monday games
@@ -493,32 +506,68 @@ function renderGameday(){
   const wk = p => +((p.inj || '').match(/wk (\d+)/) || [])[1] || 0;
   const curWk = Math.max(0, ...P.map(wk));
   const fill = P.filter(p => !p.out && /fill-in starter|filling in for/i.test(p.flags || ''));
-  const watch = P.filter(p => !p.out && /^(quest|doubt)/i.test(p.inj || '') && wk(p) === curWk && p.proj >= 3 && !fill.includes(p)).sort((a, b) => b.proj - a.proj);
-  const names = a => a.map(p => `<li><b>${esc(p.n)}</b> (${esc(p.t)} ${esc(p.pos)}${/^doubt/i.test(p.inj) ? ', Doubtful' : ', Questionable'})</li>`).join('');
-  const steps = [];
-  if (fin) steps.push([fin, day(fin), 'afternoon', `<b>Final injury report.</b> Teams post who is Out, Doubtful or Questionable for the game. Anyone listed Out drops off this page on the next hourly update. <a href="https://www.nfl.com/injuries/" target="_blank" rel="noopener">NFL injury report</a>`]);
-  else steps.push([new Date(ko - 2 * 24 * H), 'Day or two before', '', `<b>Final injury report.</b> Teams post who is Out, Doubtful or Questionable. <a href="https://www.nfl.com/injuries/" target="_blank" rel="noopener">NFL injury report</a>`]);
-  steps.push([new Date(ko - 10 * H), day(ko), 'morning', `<b>Weather check.</b> Look up the forecast for the stadium. Wind over 15 mph or steady rain usually means fewer passing yards and harder long field goals.${gd.weather_link ? ` <a href="${esc(gd.weather_link)}" target="_blank" rel="noopener">Forecast</a>` : ''}`]);
-  steps.push([wx2, day(ko), tm(wx2), `<b>Second weather look</b> and any late news (illness, travel, a coach saying a player is a game-time call).`]);
-  steps.push([inact, day(ko), tm(inact) + local(inact), `<b>Inactives posted: the big one.</b> Each team lists who is not playing. Check every player in your lineup. If one is inactive, tap <b>Mark out (late scratch)</b> on him: the suggested lineups rebuild without him. In past games this check was worth more points than anything else.`]);
-  steps.push([ko, day(ko), tm(ko) + local(ko), `<b>Lineups lock at kickoff.</b> After this you can't change anything.`]);
-  const now = Date.now();
-  const nextI = steps.findIndex(s => s[0] > now);
-  const li = steps.map(([d, a, b, txt], i) => `<li class="${i < nextI || nextI < 0 ? 'done' : i === nextI ? 'now' : ''}"><span class="when"><b>${esc(a)}</b>${b}</span><span>${txt}</span></li>`).join('');
-  const w = gd.weather;
-  const wx = w ? `<div class="wx"><b>Early forecast</b> (${esc(w.asof)}): ${esc(w.text)}${w.note ? ` ${esc(w.note)}` : ''}</div>` : '';
+  const watch = P.filter(p => !p.out && /^(quest|doubt)/i.test(p.inj || '') && wk(p) === curWk && p.proj >= 3).sort((a, b) => b.proj - a.proj);
+  for (const f of fill) if (!watch.includes(f)) watch.push(f);
+  const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+  const steps = [
+    {k: 'rep', l: 'Injury report', d: fin ? day(fin) : '1–2 days', t: fin ? 'afternoon' : 'before', at: fin || new Date(ko - 2 * 24 * H),
+     x: `<p><b>Final injury report.</b> Teams post who is Out, Doubtful or Questionable. Anyone listed Out drops off this page on the next hourly update. ${link('https://www.nfl.com/injuries/', 'NFL injury report')}</p>`},
+    {k: 'wind', l: 'Weather', d: day(ko), t: 'morning', at: new Date(ko - 10 * H),
+     x: `<p><b>Weather check.</b> Wind over 15 mph or steady rain usually means fewer passing yards and harder long field goals.${gd.weather_link ? ' ' + link(gd.weather_link, 'Forecast') : ''}</p>`},
+    {k: 'bino', l: 'Late news', d: day(ko).split(',')[0], t: tm(wx2), at: wx2,
+     x: `<p><b>Second weather look and late news:</b> illness, travel, or a coach calling a player a game-time decision.</p>`},
+    {k: 'out', l: 'Inactives', d: day(ko).split(',')[0], t: tm(inact), at: inact, big: true,
+     x: `<p><b>The most important check.</b> Each team lists who isn't playing. If anyone in your lineup is inactive, tap <b>Mark out (late scratch)</b> on him and the suggested lineups rebuild without him.${local(inact)}</p>`},
+    {k: 'lock', l: 'Lock', d: day(ko).split(',')[0], t: tm(ko), at: ko,
+     x: `<p><b>Lineups lock at kickoff.</b> No changes after this.${local(ko)}</p>`},
+  ];
+  const now = Date.now(), nextI = steps.findIndex(s => s.at > now);
+  const trail = steps.map((s, i) => `<li class="${nextI < 0 || i < nextI ? 'done' : i === nextI ? 'now' : ''}${s.big ? ' big' : ''}"><button type="button" aria-expanded="false" aria-controls="gdet" data-gd="${i}"><span class="dot">${ICON(s.k, 22)}</span><b>${s.l}</b><small>${esc(s.d)}<br>${esc(s.t)}</small></button></li>`).join('');
+  const w = gd.weather || {};
+  const windy = num(w.wind) >= 15;
+  const wxrow = w.temp != null ? `<button type="button" class="wxrow" data-gd="wx" aria-expanded="false" aria-controls="gdet" aria-label="Forecast details">
+      <span>${ICON('temp', 18)}${esc(w.temp)}°</span>
+      <span class="${windy ? 'flag' : ''}">${ICON('wind', 18)}${esc(w.wind)} mph${w.gust ? ` <em>gusts ${esc(w.gust)}</em>` : ''}</span>
+      <span>${ICON('drop', 18)}${esc(w.rain)}%</span>
+      ${w.roof ? `<span>${ICON('roof', 18)}${esc(w.roof)}</span>` : ''}</button>` : '';
+  const wxDet = `<p><b>Forecast</b> (${esc(w.asof || '')}): ${esc(w.text || '')}</p>${w.note ? `<p>${esc(w.note)}</p>` : ''}`;
+  const chips = watch.map(p => {
+    const q = /^quest/i.test(p.inj || ''), dd = /^doubt/i.test(p.inj || ''), fi = fill.includes(p);
+    return `<button type="button" class="pchip" data-gp="${p.id}">${q || dd ? `<span class="st${q ? ' q' : ''}">${q ? 'Q' : 'D'}</span>` : ''}${esc(p.n.split(' ').slice(1).join(' ') || p.n)}${fi ? '<i>fill-in</i>' : ''}</button>`;
+  }).join('');
+  const chipDet = p => `<p><b>${esc(p.n)}</b> (${esc(p.t)} ${esc(p.pos)})${/^quest/i.test(p.inj || '') ? ': Questionable. About 7 in 10 Questionable players end up playing.' : /^doubt/i.test(p.inj || '') ? ': Doubtful. Doubtful players usually sit.' : '.'}${fill.includes(p) ? " He's filling in for an injured starter, so confirm he's still starting." : ''}</p>`;
   const extra = (gd.notes || []).map(n => `<li>${esc(n)}</li>`).join('');
-  box.innerHTML = `<h2 id="gdh">Game day checklist</h2>
-    <p class="note" style="margin:0">Times are Eastern. Check these before you lock your lineup.</p>
-    <ol>${li}</ol>
-    ${wx}
-    ${watch.length || fill.length ? `<details><summary>Players to double-check (${watch.length + fill.length})</summary>
-      ${watch.length ? `<p style="margin:4px 0 0">Listed as maybe. About 7 in 10 Questionable players end up playing; Doubtful players usually don't.</p><ul class="watch">${names(watch)}</ul>` : ''}
-      ${fill.length ? `<p style="margin:8px 0 0">Filling in for an injured starter. Confirm he's still the starter:</p><ul class="watch">${fill.map(p => `<li><b>${esc(p.n)}</b> (${esc(p.t)} ${esc(p.pos)}${/^quest/i.test(p.inj || '') ? ', also Questionable' : ''})</li>`).join('')}</ul>` : ''}
-    </details>` : ''}
-    ${extra ? `<details><summary>Also worth checking for this game</summary><ul class="watch">${extra}</ul></details>` : ''}`;
+  box.innerHTML = `<h2 id="gdh">Game day</h2>
+    <ol class="trail">${trail}</ol>
+    ${wxrow}
+    ${chips ? `<div class="pchips" aria-label="Players to double-check">${chips}</div>` : ''}
+    <div class="gdet" id="gdet" aria-live="polite" hidden></div>
+    <p class="hint">Times are Eastern. Tap an icon for details.</p>
+    ${extra ? `<details class="more"><summary>More for this game</summary><ul>${extra}</ul></details>` : ''}`;
+  const det = $('#gdet');
+  let open = null;
+  const show = (key, html) => {
+    box.querySelectorAll('[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    if (open === key){ open = null; det.hidden = true; return; }
+    open = key; det.innerHTML = html; det.hidden = false;
+    const b = box.querySelector(`[data-gd="${key}"]`); if (b) b.setAttribute('aria-expanded', 'true');
+  };
+  box.querySelectorAll('[data-gd]').forEach(b => b.onclick = () => b.dataset.gd === 'wx' ? show('wx', wxDet) : show(b.dataset.gd, steps[+b.dataset.gd].x));
+  box.querySelectorAll('[data-gp]').forEach(b => b.onclick = () => show('p' + b.dataset.gp, chipDet(byId[+b.dataset.gp])));
   box.hidden = false;
 }
+// Line icons for the game-day box (24x24, drawn with the text color).
+const ICONS = {
+  rep: '<path d="M9 4h6v3H9z"/><path d="M8 5H6v15h12V5h-2"/><path d="M12 10v6M9 13h6"/>',
+  wind: '<path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 19h6"/>',
+  bino: '<circle cx="7" cy="15" r="3.5"/><circle cx="17" cy="15" r="3.5"/><path d="M10.5 15h3M5 11.5 7 5h3v6M19 11.5 17 5h-3v6"/>',
+  out: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6 1.2 0 2.3.3 3.2.7"/><path d="m16 15 5 5M21 15l-5 5"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  temp: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',
+  drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  roof: '<path d="M3 12 12 5l9 7"/><path d="M5 11v8h14v-8"/>',
+};
+const ICON = (k, s) => `<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 
 function setup(d){
   DATA = d; G = d.game; S = d.settings || (BUILT && BUILT.settings) || {};

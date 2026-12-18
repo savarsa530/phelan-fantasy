@@ -3,7 +3,12 @@
  "weather": {
   "asof": "AccuWeather, checked Thu 12/17 at 9:46 PM ET",
   "text": "Kansas City Monday night: about 53°F, mostly cloudy, wind from the SSW around 16 mph with gusts near 30, 16% chance of rain. Arrowhead has no roof.",
-  "note": "That wind is above the 15 mph mark where passing and long kicks start to suffer, which fits this low total (37.5). Forecasts this far out change, so check again Monday."
+  "note": "That wind is above the 15 mph mark where passing and long kicks start to suffer, which fits this low total (37.5). Forecasts this far out change, so check again Monday.",
+  "temp": 53,
+  "wind": 16,
+  "gust": 30,
+  "rain": 16,
+  "roof": "open air"
  },
  "notes": [
   "NE quarterback: Drake Maye is OUT and DraftKings lists Tommy DeVito as Questionable. If DeVito is inactive, Behren Morton starts and every NE pass catcher gets riskier.",
