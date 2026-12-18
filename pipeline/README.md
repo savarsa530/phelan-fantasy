@@ -48,7 +48,32 @@ Downloads are cached for 6 hours in `~/.cache/showdown-pipeline` (`--max-age-hou
 - `inj_current`: `yes` if the injury entry is from this game's week, `stale` if it is from an earlier week
   (shown for context; does not zero the projection).
 - `*_lN` columns cover the last N games each team played (`--lookback`, default 4).
-- `flags`: plain-English warnings (stale injury, few recent games, QB change).
+- `flags`: plain-English warnings (stale injury, few recent games, QB change, filling in for a starter).
+- `ceil`: the "big night" number, max(1.5x projection, midpoint of projection and best of last 4), times
+  the position's scale in `settings.json`. Saved at lock so grading can check it.
+- `bump_pts` / `fill_for`: points added to a backup because the starter ahead of him was ruled out, and
+  whom he's filling in for (see Research features).
+
+## Research features (settings.json)
+
+Three rules from the Showdown research (spec and whiteboard, Dec 17) live in `pipeline/settings.json`.
+Each has an `"on"` switch, so a bad week can be undone by setting it to `false` and rebuilding; no code change.
+
+- **Captain rules** (`captain_rules`): from a 163-game study. Total 42 or less: running back captains get a
+  small boost (x1.10) and QB captains a small cut (x0.92) in the lineup optimizer. Total 49+: wide receiver
+  captains x1.08. Spread over 7: the third model lineup takes another favorite captain instead of the
+  underdog. The multipliers are our own judgment; the study gives win shares, not weights. The
+  "Copy what's won so far" lineup ignores these rules, so the two can be compared.
+- **Backup bump** (`backup_bump`): when a starter is ruled out, the next healthy player at his position on
+  the depth chart gets 63% of the starter's projection, capped at the starter's number. The pipeline does
+  this only when the starter played 3 of the last 4 games, since a long absence is already in the backup's
+  stats. The page's Mark out button always does it.
+- **Ceiling check** (`ceiling`): each graded game reports how often players beat their ceiling (target about
+  15%). `python grade_game.py --ceiling-check` runs it across every practice game and writes
+  `practice/ceiling_check.md`. Change a position's `scale` only after 6+ live graded games agree.
+
+`grade_game.py` also records the total band and whether the hindsight-best captain fit each captain rule
+(`total_band`, `cpt_rule_match`, `spread_rule_match` in `practice/scorecard.csv`), plus `ceiling_hit_rate`.
 
 ## Gaps and caveats
 
