@@ -144,6 +144,13 @@ def grade(game_id, proj, max_age, note=""):
     graded["err"] = graded.actual - graded.proj_used
     for _, r in graded.reindex(graded.err.abs().sort_values(ascending=False).index).head(5).iterrows():
         lines.append(f"- {r.player} ({r.team} {r.pos}): projected {r.proj_used:.1f}, scored {r.actual:.1f}")
+    # backup bump (settings.json "backup_bump"): how did the fill-ins do against their raised projection?
+    fills = graded[graded.fill_for.fillna("").astype(str).ne("")] if "fill_for" in graded else graded.iloc[0:0]
+    if len(fills):
+        lines += ["", "Fill-ins (projection raised because the starter was ruled out):"]
+        for _, r in fills.iterrows():
+            lines.append(f"- {r.player} ({r.team} {r.pos}) for {r.fill_for}: projected {r.proj_used:.1f} "
+                         f"(+{r.bump_pts:.1f} from the bump), scored {r.actual:.1f}")
     lines += ["", "## Lineups", ""]
     lines.append("Salaries: " + ("DK salaries used, $50k cap applied" if has_sal
                                  else "**no DK salaries saved, so cap is ignored** (points-only comparison)"))
@@ -188,6 +195,8 @@ def grade(game_id, proj, max_age, note=""):
         misses=[dict(player=r.player, team=r.team, pos=r.pos, proj=round(r.proj_used, 2), actual=round(r.actual, 2))
                 for _, r in misses.iterrows()],
         contest={k: (None if pd.isna(v) else v) for k, v in contest.items()},
+        fill_ins=[dict(player=r.player, team=r.team, pos=r.pos, fill_for=r.fill_for, bump=round(r.bump_pts, 2),
+                       proj=round(r.proj_used, 2), actual=round(r.actual, 2)) for _, r in fills.iterrows()],
     ), indent=1, default=str) + "\n")
     sc = PRACTICE / "scorecard.csv"
     rec = dict(game_id=game_id, mode="backtest" if note else "live", final=final, total_pts=total_pts,

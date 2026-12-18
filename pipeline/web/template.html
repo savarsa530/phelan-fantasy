@@ -421,6 +421,12 @@ dialog.help dl.lineinfo dd{margin:3px 0 0}
 {
 let BUILT = /*DATA*/null;
 const CAP = 50000, MULT = 1.5;
+/* Research features (pipeline/settings.json, baked into each game's data). Each has an "on" switch. */
+let S = {};
+const ceilOf = (proj, best, pos) => {
+  const c = S.ceiling || {}, k = c.on ? ((c.scale || {})[pos] ?? 1) : 1;
+  return Math.round(Math.max(proj * 1.5, (proj + (best ?? proj)) / 2) * k * 10) / 10;
+};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + Math.round(n).toLocaleString('en-US');
@@ -468,7 +474,7 @@ function renderGameday(){
   // only this week's tags: older ones are history, not a status for this game
   const wk = p => +((p.inj || '').match(/wk (\d+)/) || [])[1] || 0;
   const curWk = Math.max(0, ...P.map(wk));
-  const fill = P.filter(p => !p.out && /fill-in starter/i.test(p.flags || ''));
+  const fill = P.filter(p => !p.out && /fill-in starter|filling in for/i.test(p.flags || ''));
   const watch = P.filter(p => !p.out && /^(quest|doubt)/i.test(p.inj || '') && wk(p) === curWk && p.proj >= 3 && !fill.includes(p)).sort((a, b) => b.proj - a.proj);
   const names = a => a.map(p => `<li><b>${esc(p.n)}</b> (${esc(p.t)} ${esc(p.pos)}${/^doubt/i.test(p.inj) ? ', Doubtful' : ', Questionable'})</li>`).join('');
   const steps = [];
@@ -497,17 +503,27 @@ function renderGameday(){
 }
 
 function setup(d){
-  DATA = d; G = d.game;
+  DATA = d; G = d.game; S = d.settings || (BUILT && BUILT.settings) || {};
   P = d.players.map((p, i) => {
     const proj = num(p.proj) ?? 0, best = num(p.best);
     const my = mySal()[p.n];
     const est = !(num(p.dk) > 0) && !(my > 0);
     const sal = my > 0 ? my : est ? placeholder(p) : +p.dk;
-    const ceil = Math.round(Math.max(proj * 1.5, (proj + (best ?? proj)) / 2) * 10) / 10;
+    const ceil = ceilOf(proj, best, p.pos);
     const listedOut = /^out/i.test(p.inj || ''), mine = manualOut().includes(p.n);
     return {...p, id: i, proj, sal, est, set: my > 0, ceil, value: sal ? proj / sal * 1000 : 0, out: listedOut || mine, mine: mine && !listedOut};
   });
   byId = Object.fromEntries(P.map(p => [p.id, p]));
+  // Backup bump: a starter you mark out hands most of his work to the next healthy player at his
+  // position on the depth chart (research: the top backup took a median 63% of the missing production).
+  const BB = S.backup_bump || {};
+  if (BB.on) for (const s of P.filter(p => p.mine && p.dr != null && (BB.positions || []).includes(p.pos) && p.proj > 0).sort((a, b) => a.dr - b.dr)){
+    const nx = P.filter(b => b.t === s.t && b.pos === s.pos && b.dr != null && b.dr > s.dr && !b.out && !b.mfor).sort((a, b) => a.dr - b.dr)[0];
+    if (!nx) continue;
+    const add = Math.round(Math.max(0, Math.min((BB.share ?? 0.63) * s.proj, s.proj - nx.proj)) * 10) / 10;
+    nx.mfor = s.n; nx.mfrom = nx.proj; nx.proj = Math.round((nx.proj + add) * 10) / 10;
+    nx.ceil = ceilOf(nx.proj, nx.best, nx.pos); nx.value = nx.sal ? nx.proj / nx.sal * 1000 : 0;
+  }
   const live = P.filter(p => !p.out);
   const byC = [...live].sort((a, b) => b.ceil - a.ceil), byV = [...live].sort((a, b) => b.value - a.value);
   const cset = new Set(byC.slice(0, 5).map(p => p.id));
@@ -518,7 +534,9 @@ function setup(d){
   for (const p of P){
     p.tag = p.out ? 'x' : cset.has(p.id) ? 'c' : vset.has(p.id) ? 'v' : '';
     p.wolf = wset.has(p.id);
-    p.why = p.mine ? 'You marked him out. The suggested lineups skip him.' : (d.reasons && d.reasons[p.n]) || autoReason(p);
+    p.why = p.mine ? 'You marked him out. The suggested lineups skip him.'
+      : p.mfor ? `Filling in for ${p.mfor}, whom you marked out. Backups have taken about ${Math.round((BB.share ?? 0.63) * 100)}% of a missing starter's points on average, so his projection went from ${f1(p.mfrom)} to ${f1(p.proj)}.`
+      : (d.reasons && d.reasons[p.n]) || autoReason(p);
   }
   lineup = store.get('sd-lineup-' + G.id) || {c: null, f: []};
   lineup.f = lineup.f.filter(id => byId[id]); if (lineup.c != null && !byId[lineup.c]) lineup.c = null;
@@ -600,7 +618,7 @@ function stHtml(p){
   return `<span class="st${hit[1] === 'Q' ? ' q' : ''}" aria-label="${hit[2]}" title="${esc(p.inj)}">${hit[1]}</span>`;
 }
 const injDetail = p => { const m = /\(([^)]+)\)/.exec(p.inj || ''); return m ? m[1] : ''; };
-const tagHtml = p => (/fill-in starter/i.test(p.flags || '') && !p.out ? '<span class="tag t-x" title="Starting in place of an injured QB. Projections have underrated fill-ins before.">Fill-in starter</span>' : '') + (p.wolf && !p.out ? '<span class="tag t-w">Lone wolf</span>' : '') + (p.tag === 'c' ? '<span class="tag t-c">Trophy buck</span>' : p.tag === 'v' ? '<span class="tag t-v">Bargain tag</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '');
+const tagHtml = p => ((p.mfor || /fill-in starter|filling in for/i.test(p.flags || '')) && !p.out ? `<span class="tag t-x" title="${p.mfor ? `Filling in for ${esc(p.mfor)}, whom you marked out.` : 'Starting in place of an injured starter. Projections have underrated fill-ins before.'}">Fill-in starter</span>` : '') + (p.wolf && !p.out ? '<span class="tag t-w">Lone wolf</span>' : '') + (p.tag === 'c' ? '<span class="tag t-c">Trophy buck</span>' : p.tag === 'v' ? '<span class="tag t-v">Bargain tag</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '');
 
 const VIEW = Object.assign({view: 'full', pos: '', tags: [], max: '', hideOut: true}, store.get('sd-view') || {});
 function viewUI(){
@@ -858,7 +876,7 @@ function fromPipeline(rows){
     inj: r.inj_status ? `${r.inj_status} (${r.inj_detail}), wk ${parseInt(r.inj_report_week)}` : '',
     proj: num(r.proj_used), season: num(r.dk_pts_season_avg), l4: num(r.dk_pts_lN_avg), best: num(r.dk_pts_lN_max),
     snap: num(r.snap_pct_lN), tgt: num(r.targets_pg), ts: num(r.target_share_lN), car: num(r.carries_pg), rz: num(r.rz_opps_lN),
-    pa: num(r.pass_att_pg), py: num(r.pass_yds_pg), dk: num(r.dk_salary_flex), flags: r.flags || ''}));
+    pa: num(r.pass_att_pg), py: num(r.pass_yds_pg), dk: num(r.dk_salary_flex), flags: r.flags || '', dr: num(r.depth_rank)}));
   return {game: {id: r0.game_id, home, away, homeName: TEAMS[home] || home, awayName: TEAMS[away] || away, when,
     spread: num(homeRow.spread), total: num(homeRow.total), homeImp: num(homeRow.team_implied_total), awayImp: num(homeRow.opp_implied_total),
     asof: `Data through week ${r0.data_through_week}, depth chart as of ${(r0.depth_chart_as_of || '').replace(/^'/, '').slice(0, 10)}.`}, players, reasons: null};

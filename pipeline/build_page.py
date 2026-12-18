@@ -43,7 +43,8 @@ def main():
         proj=v(r.proj_used), season=v(r.dk_pts_season_avg), l4=v(r.dk_pts_lN_avg), best=v(r.dk_pts_lN_max),
         snap=v(r.snap_pct_lN), tgt=v(r.targets_pg), ts=v(r.target_share_lN), car=v(r.carries_pg),
         rz=None if v(r.rz_opps_lN) is None else int(r.rz_opps_lN), pa=v(r.pass_att_pg), py=v(r.pass_yds_pg),
-        dk=v(r.dk_salary_flex), flags=r.flags if isinstance(r.flags, str) else "") for r in keep.itertuples()]
+        dk=v(r.dk_salary_flex), flags=r.flags if isinstance(r.flags, str) else "",
+        dr=v(getattr(r, "depth_rank", None))) for r in keep.itertuples()]
     rpath = HERE / "output" / f"{a.game}_reasons.json"
     reasons = json.load(open(rpath)) if rpath.exists() else None
     # optional game-day notes: weather snapshot and extra things to check
@@ -53,7 +54,8 @@ def main():
                           awayName=TEAMS.get(away.team, away.team), when=when, kickoff=ts.tz_localize("America/New_York").isoformat(), spread=v(home.spread), total=v(home.total),
                           homeImp=v(home.team_implied_total), awayImp=v(home.opp_implied_total),
                           asof=f"Data through week {int(home.data_through_week)}, depth chart as of {str(home.depth_chart_as_of)[:10]}."),
-                players=players, reasons=reasons, gameday=gameday, pattern=wp.derive())
+                players=players, reasons=reasons, gameday=gameday, pattern=wp.derive(),
+                settings=json.loads((HERE / "settings.json").read_text()) if (HERE / "settings.json").exists() else {})
     # "built" is when the data last actually changed, so reruns with nothing new don't republish.
     GAMES.mkdir(exist_ok=True)
     dpath = GAMES / f"{a.game}.json"
