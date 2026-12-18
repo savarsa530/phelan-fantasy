@@ -6,6 +6,7 @@ Usage:
   python build_page.py --game 2026_15_NE_KC
 Reads  output/<game>_players.csv  (from build_slate.py)
        output/<game>_reasons.json (optional: {"Player Name": "one-line reason"})
+       output/<game>_gameday.json (optional: weather snapshot + extra game-day checks)
 Writes ../games/<game>.html (the pick page) and ../games/<game>.json (the same data, read by the
 page's Refresh button and by the All games page). Players without a written reason get one
 generated from their numbers inside the page. Run build_hub.py afterwards to refresh the games list.
@@ -45,11 +46,14 @@ def main():
         dk=v(r.dk_salary_flex), flags=r.flags if isinstance(r.flags, str) else "") for r in keep.itertuples()]
     rpath = HERE / "output" / f"{a.game}_reasons.json"
     reasons = json.load(open(rpath)) if rpath.exists() else None
+    # optional game-day notes: weather snapshot and extra things to check
+    gpath = HERE / "output" / f"{a.game}_gameday.json"
+    gameday = json.load(open(gpath)) if gpath.exists() else None
     data = dict(game=dict(id=a.game, home=home.team, away=away.team, homeName=TEAMS.get(home.team, home.team),
                           awayName=TEAMS.get(away.team, away.team), when=when, kickoff=ts.tz_localize("America/New_York").isoformat(), spread=v(home.spread), total=v(home.total),
                           homeImp=v(home.team_implied_total), awayImp=v(home.opp_implied_total),
                           asof=f"Data through week {int(home.data_through_week)}, depth chart as of {str(home.depth_chart_as_of)[:10]}."),
-                players=players, reasons=reasons, pattern=wp.derive())
+                players=players, reasons=reasons, gameday=gameday, pattern=wp.derive())
     # "built" is when the data last actually changed, so reruns with nothing new don't republish.
     GAMES.mkdir(exist_ok=True)
     dpath = GAMES / f"{a.game}.json"
