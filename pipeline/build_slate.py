@@ -307,6 +307,24 @@ def build(args):
     df["inj_current"] = (df.inj_report_week == week).map({True: "yes", False: "stale"})
     df.loc[df.inj_report_week.isna(), "inj_current"] = ""
 
+    # DraftKings' export carries its own Status column (O/OUT, IR, Q, D). It is usually newer
+    # than the free injury feed, so when the feed has nothing current for a player, use DK's.
+    dk = pick_salary_file(args, teams)
+    if dk is not None and "Status" in dk.columns:
+        dk_map = {"O": "Out", "OUT": "Out", "IR": "Out", "D": "Doubtful", "Q": "Questionable"}
+        fx = dk[dk["Roster Position"] == "FLEX"]
+        st = dict(zip(fx.Name.map(norm_name) + "|" + fx.TeamAbbrev,
+                      fx.Status.fillna("").astype(str).str.strip().str.upper()))
+        keys = df.player.map(norm_name) + "|" + df.team
+        dk_st = keys.map(st).fillna("")
+        use_dk = dk_st.isin(list(dk_map)) & df.inj_current.ne("yes")
+        df.loc[use_dk, "inj_status"] = dk_st[use_dk].map(dk_map)
+        df.loc[use_dk, "inj_detail"] = dk_st[use_dk].map(lambda x: f"DraftKings lists {x}")
+        df.loc[use_dk, "inj_report_week"] = week
+        df.loc[use_dk, "inj_current"] = "yes"
+        if use_dk.any():
+            print(f"  injury tags from the DK export: {int(use_dk.sum())} players")
+
     # --- DST rows
     dst_rows = []
     for team in teams:
@@ -343,7 +361,20 @@ def build(args):
     # --- baseline projection (transparent, simple; replace with outside projections when you have them)
     # blend recent and season form, then scale by how many points Vegas expects vs. the team's norm.
     base = 0.6 * df.dk_pts_lN_avg.fillna(df.dk_pts_season_avg) + 0.4 * df.dk_pts_season_avg.fillna(df.dk_pts_lN_avg)
-    factor = (df.team_implied_total / df.team_avg_pts_scored).clip(0.7, 1.3)
+    team_games = tscore.groupby("team").week.nunique()
+    fill_in = ((df.pos == "QB") & (df.depth_rank == 1) & (df.games_lN >= 2)
+               & (df.games_season <= df.team.map(team_games) - 3))
+    # ...and only when another QB on his team has started more this season (the regular starter)
+    qb_most = df[df.pos == "QB"].groupby("team").games_season.max()
+    fill_in &= df.games_season < df.team.map(qb_most)
+    fill_teams = set(df.loc[fill_in, "team"])
+    recent_pf = {t: tscore[(tscore.team == t)].sort_values("week").pf.tail(args.lookback).mean()
+                 for t in teams}
+    # for a team now led by a fill-in QB, the season scoring average is from the old starter;
+    # Vegas' implied total already reflects the fill-in, so compare it with recent games instead
+    norm_pf = df.team.map(lambda t: recent_pf[t] if t in fill_teams else np.nan).fillna(df.team_avg_pts_scored)
+    factor = (df.team_implied_total / norm_pf).clip(0.7, 1.3)
+    base = base.where(~fill_in, df.dk_pts_lN_avg)
     is_dst = df.pos == "DST"
     # hasn't played in the recent window (injury, benched, inactive): halve the season-based number
     base = base.where(~((df.games_lN == 0) & ~is_dst), base * 0.5)
@@ -356,7 +387,7 @@ def build(args):
     df["proj_baseline"] = proj.round(2)
 
     flags = []
-    for _, r in df.iterrows():
+    for idx, r in df.iterrows():
         f = []
         if r.pos != "DST" and (pd.isna(r.games_season) or r.games_season == 0):
             f.append("no stats this season")
@@ -364,11 +395,14 @@ def build(args):
             f.append(f"no games in last {args.lookback} team games - projection halved")
         elif r.pos != "DST" and r.games_lN < min(args.lookback, 2):
             f.append(f"only {int(r.games_lN)} recent games")
-        if r.get("moved_from"):
+        if isinstance(r.get("moved_from"), str) and r.moved_from:
             f.append(f"new to team - stats are from {r.moved_from}")
         if r.get("inj_status") in ("Out", "Doubtful", "Questionable"):
             f.append(f"{r.inj_status} ({r.inj_detail}) wk{int(r.inj_report_week)}")
-        if r.pos == "QB" and r.depth_rank == 1 and r.games_lN < args.lookback:
+        if fill_in.loc[idx]:
+            f.append(f"fill-in starter ({int(r.games_season)} of {int(team_games.get(r.team, 0))} games) - "
+                     "projected from his recent starts only; models have underrated fill-ins before")
+        elif r.pos == "QB" and r.depth_rank == 1 and r.games_lN < args.lookback:
             f.append("QB starter change - projection unreliable")
         flags.append("; ".join(f))
     df["flags"] = flags
@@ -388,7 +422,6 @@ def build(args):
     # --- optional: DraftKings salaries
     for c in ["dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt"]:
         df[c] = np.nan
-    dk = pick_salary_file(args, teams)
     if dk is not None:
         dk["_k"] = dk.Name.map(norm_name) + "|" + dk.TeamAbbrev.str.upper()
         dk.loc[dk.Position == "DST", "_k"] = dk.TeamAbbrev.str.upper() + "dst|" + dk.TeamAbbrev.str.upper()

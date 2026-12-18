@@ -542,7 +542,7 @@ function stHtml(p){
   return `<span class="st${hit[1] === 'Q' ? ' q' : ''}" aria-label="${hit[2]}" title="${esc(p.inj)}">${hit[1]}</span>`;
 }
 const injDetail = p => { const m = /\(([^)]+)\)/.exec(p.inj || ''); return m ? m[1] : ''; };
-const tagHtml = p => (p.wolf && !p.out ? '<span class="tag t-w">Lone wolf</span>' : '') + (p.tag === 'c' ? '<span class="tag t-c">Trophy buck</span>' : p.tag === 'v' ? '<span class="tag t-v">Bargain tag</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '');
+const tagHtml = p => (/fill-in starter/i.test(p.flags || '') && !p.out ? '<span class="tag t-x" title="Starting in place of an injured QB. Projections have underrated fill-ins before.">Fill-in starter</span>' : '') + (p.wolf && !p.out ? '<span class="tag t-w">Lone wolf</span>' : '') + (p.tag === 'c' ? '<span class="tag t-c">Trophy buck</span>' : p.tag === 'v' ? '<span class="tag t-v">Bargain tag</span>' : p.tag === 'x' ? `<span class="tag t-x">${p.mine ? 'Marked out' : 'Check status'}</span>` : '');
 
 const VIEW = Object.assign({view: 'full', pos: '', tags: [], max: '', hideOut: true}, store.get('sd-view') || {});
 function viewUI(){
@@ -978,7 +978,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
 <h4>Status</h4>
 <dl><dt><span class="st q">Q</span></dt><dd>Questionable</dd><dt><span class="st">D</span></dt><dd>Doubtful</dd><dt><span class="st">OUT</span></dt><dd>Out</dd><dt><span class="st">IR</span></dt><dd>Injured reserve</dd><dt><span class="st">PUP</span></dt><dd>Physically unable to perform</dd></dl>
 <h4>Our picks</h4>
-<dl class="picks"><dd><span class="tag t-c">Trophy buck</span>biggest ceiling, captain material</dd><dd><span class="tag t-w">Lone wolf</span>underdog with upside, few will pick him</dd><dd><span class="tag t-v">Bargain tag</span>most points per $1,000</dd><dd><b>Runs with the pack</b>: a QB stacked with his own receivers</dd><dd><span class="cbadge">CPT</span>Captain: 1.5x points, 1.5x salary</dd><dd><span class="est">est.</span>estimated salary, not DraftKings'</dd></dl>
+<dl class="picks"><dd><span class="tag t-c">Trophy buck</span>biggest ceiling, captain material</dd><dd><span class="tag t-w">Lone wolf</span>underdog with upside, few will pick him</dd><dd><span class="tag t-v">Bargain tag</span>most points per $1,000</dd><dd><span class="tag t-x">Fill-in starter</span>starting for an injured QB; the model has underrated these before</dd><dd><b>Runs with the pack</b>: a QB stacked with his own receivers</dd><dd><span class="cbadge">CPT</span>Captain: 1.5x points, 1.5x salary</dd><dd><span class="est">est.</span>estimated salary, not DraftKings'</dd></dl>
 </div>
 <dialog class="help scoring" id="hscore" aria-labelledby="sct">
 <h3 id="sct">How Showdown scores</h3>
