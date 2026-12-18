@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-The "Winners' pattern" lineup: rules learned only from the real winning lineups logged in
-practice/<game>/lineups.csv (labels containing "winner" or "leader"), then one lineup per game
-built to follow them.
+The "Winners' pattern" lineup: rules from what top lineups had in common, starting from a study of
+163 DraftKings Showdown games and updated with the real winning lineups we log in
+practice/<game>/lineups.csv (labels containing "winner" or "leader"; a DK contest-standings export
+adds them automatically). Then one lineup per game built to follow them.
 
-A rule switches on when at least RULE_SHARE of the logged winners share it, and only once there
-are MIN_WINNERS of them. Every rebuild re-derives the rules, so new winners change them with no
-code change. Inside the rules, the lineup takes the highest total projection under the $50k cap.
+Each of our games counts once; the study counts like STUDY_WEIGHT of our games, so our own logs take
+over as they grow. A rule switches on when the blended share reaches RULE_SHARE. Every rebuild
+re-derives the rules. Inside the rules, the lineup takes the highest total projection under the cap.
 
   python winners_pattern.py                      # print the current rules
   python winners_pattern.py --lineup <game id>   # print this game's pattern lineup
@@ -26,15 +27,22 @@ HERE = Path(__file__).resolve().parent
 PRACTICE = HERE.parent / "practice"
 CAP, MULT = 50000, 1.5
 RULE_SHARE = 0.6
-MIN_WINNERS = 3
+STUDY_GAMES = 163   # FTA study of DK Showdown slates (lineup_tags.PRIORS)
+STUDY_WEIGHT = 10   # the study counts like this many of our own logged games
 LABEL = "Winners' pattern"
 POS_NAME = {"QB": "quarterback", "RB": "running back", "WR": "wide receiver", "TE": "tight end",
             "K": "kicker", "DST": "defense"}
 
 
 def derive(exclude_game=None):
-    """Tally the logged winners. exclude_game leaves one game out (so it can't grade itself)."""
-    tags, games = [], set()
+    """Blend the 163-slate study with our own logged winners. exclude_game leaves one game out (so it
+    can't grade itself).
+
+    Each of our games counts once (its logged winners are averaged into one vote, since a contest's
+    top 5 lineups are near copies of each other). The study counts like STUDY_WEIGHT of our games, so
+    it sets the rules at first and our own games take over as they pile up. A rule switches on when
+    the blended share reaches RULE_SHARE."""
+    per_game, n = [], 0
     for gdir in sorted(PRACTICE.glob("*/")):
         if gdir.name == exclude_game:
             continue
@@ -42,24 +50,36 @@ def derive(exclude_game=None):
         if not ws:
             continue
         g = lt.load_game(gdir)
-        for r in ws:
-            tags.append(lt.tag(r["cpt"], [r[f"flex{i}"] for i in range(1, 6)], g))
-            games.add(gdir.name)
-    n = len(tags)
-    out = dict(n=n, games=len(games), share=RULE_SHARE, rules=[])
-    if n < MIN_WINNERS:
-        return out
-    pos, k = Counter(t["cpt_pos"] for t in tags).most_common(1)[0]
-    fav = [t["cpt_favorite"] for t in tags if t["cpt_favorite"] is not None]
+        tags = [lt.tag(r["cpt"], [r[f"flex{i}"] for i in range(1, 6)], g) for r in ws]
+        n += len(tags)
+        fav = [t["cpt_favorite"] for t in tags if t["cpt_favorite"] is not None]
+        per_game.append(dict(
+            pos=Counter(t["cpt_pos"] for t in tags), k=len(tags),
+            cpt_fav=(sum(fav) / len(fav)) if fav else None,
+            has_k=sum(t["has_k"] for t in tags) / len(tags),
+            has_dst=sum(t["has_dst"] for t in tags) / len(tags)))
+    G, W, P = len(per_game), STUDY_WEIGHT, lt.PRIORS
+
+    def blend(prior_pct, shares):
+        shares = [x for x in shares if x is not None]
+        return (W * prior_pct / 100 + sum(shares)) / (W + len(shares)), sum(x >= 0.5 for x in shares), len(shares)
+
+    out = dict(n=n, games=G, study_games=STUDY_GAMES, study_weight=W, share=RULE_SHARE, rules=[], checked=[])
+    pos_share = {pos: blend(pct, [gm["pos"].get(pos, 0) / gm["k"] for gm in per_game])
+                 for pos, pct in P["cpt_pos"].items()}
+    pos = max(pos_share, key=lambda x: pos_share[x][0])
     checks = [
-        ("cpt_pos", pos, k, n, f"{POS_NAME.get(pos, pos).capitalize()} as Captain"),
-        ("cpt_fav", True, sum(fav), len(fav), "Captain from the favored team"),
-        ("has_k", True, sum(t["has_k"] for t in tags), n, "Includes a kicker"),
-        ("has_dst", True, sum(t["has_dst"] for t in tags), n, "Includes a defense"),
+        ("cpt_pos", pos, pos_share[pos], P["cpt_pos"][pos], f"{POS_NAME.get(pos, pos).capitalize()} as Captain"),
+        ("cpt_fav", True, blend(P["cpt_favorite"], [gm["cpt_fav"] for gm in per_game]), P["cpt_favorite"],
+         "Captain from the favored team"),
+        ("has_k", True, blend(P["has_k"], [gm["has_k"] for gm in per_game]), P["has_k"], "Includes a kicker"),
+        ("has_dst", True, blend(P["has_dst"], [gm["has_dst"] for gm in per_game]), P["has_dst"], "Includes a defense"),
     ]
-    for key, val, hit, of, text in checks:
-        if of and hit / of >= RULE_SHARE:
-            out["rules"].append(dict(key=key, value=val, hit=hit, of=of, text=text))
+    for key, val, (share, hit, of), study, text in checks:
+        r = dict(key=key, value=val, share=round(share, 3), study=round(study), hit=hit, of=of, text=text)
+        out["checked"].append(r)
+        if share >= RULE_SHARE:
+            out["rules"].append(r)
     return out
 
 
@@ -104,9 +124,11 @@ def favorite(df):
 
 def main():
     pat = derive()
-    print(f"{pat['n']} winning lineups from {pat['games']} games")
-    for r in pat["rules"]:
-        print(f"  rule: {r['text']} ({r['hit']} of {r['of']})")
+    print(f"Study of {pat['study_games']} games (weighted like {pat['study_weight']} of ours) + "
+          f"{pat['n']} winning lineups from {pat['games']} of our games")
+    for r in pat["checked"]:
+        print(f"  {'RULE' if r in pat['rules'] else 'not yet'}: {r['text']}: {r['share']:.0%} blended "
+              f"(study {r['study']}%, ours {r['hit']} of {r['of']} games)")
     if len(sys.argv) == 3 and sys.argv[1] == "--lineup":
         import pandas as pd
         df = pd.read_csv(HERE / "output" / f"{sys.argv[2]}_players.csv")

@@ -276,7 +276,7 @@ def lock_pattern_lineup(game_id, df):
     """Write the Winners' pattern lineup into lineups.csv at freeze time, as its own graded entry."""
     pat = wp.derive(exclude_game=game_id)
     if not pat["rules"]:
-        print(f"No winners' pattern yet ({pat['n']} winning lineups logged); nothing to lock.")
+        print("No winners' pattern rule reaches the threshold; nothing to lock.")
         return
     L = wp.build_lineup(wp.players_from_csv(df), pat, wp.favorite(df))
     if not L:
@@ -285,7 +285,8 @@ def lock_pattern_lineup(game_id, df):
     lf = PRACTICE / game_id / "lineups.csv"
     old = pd.read_csv(lf) if lf.exists() else pd.DataFrame(columns=["label", "cpt"] + [f"flex{i}" for i in range(1, 6)])
     old = old[~old.label.astype(str).str.startswith(wp.LABEL)]
-    row = {"label": f"{wp.LABEL} (rules from {pat['n']} winners: " + "; ".join(r["text"] for r in pat["rules"]) + ")",
+    row = {"label": f"{wp.LABEL} (rules from the {pat['study_games']}-game study + {pat['games']} of our games: "
+                    + "; ".join(r["text"] for r in pat["rules"]) + ")",
            "cpt": L[0]["n"], **{f"flex{i + 1}": p["n"] for i, p in enumerate(L[1])}}
     pd.concat([old, pd.DataFrame([row])], ignore_index=True).to_csv(lf, index=False)
     print(f"Locked {row['label']}: CPT {row['cpt']}")
