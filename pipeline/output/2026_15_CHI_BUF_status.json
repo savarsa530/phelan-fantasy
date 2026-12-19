@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T17:40:09Z",
- "in_window": false,
+ "checked": "2026-12-19T22:29:48Z",
+ "in_window": true,
  "players": [
   {
    "name": "Dee Alford",
@@ -73,7 +73,7 @@
    "status": "Out",
    "espn": "Injured Reserve",
    "detail": "Knee",
-   "updated": "2026-12-17T19:51Z"
+   "updated": "2026-12-19T21:47Z"
   },
   {
    "name": "Cole Kmet",
@@ -106,19 +106,19 @@
    "name": "Hayden Large",
    "team": "CHI",
    "pos": "TE",
-   "status": "Out",
-   "espn": "Injured Reserve",
+   "status": "Questionable",
+   "espn": "Questionable",
    "detail": "Abdomen",
-   "updated": "2026-12-17T19:40Z"
+   "updated": "2026-12-19T21:45Z"
   },
   {
    "name": "Ozzy Trapilo",
    "team": "CHI",
    "pos": "OT",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Injured Reserve",
    "detail": "Foot",
-   "updated": "2026-12-17T19:42Z"
+   "updated": "2026-12-19T21:52Z"
   },
   {
    "name": "Stephen Carlson",
