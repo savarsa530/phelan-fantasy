@@ -30,5 +30,12 @@
     "_about": "Ceiling = the larger of 1.5x the projection or the midpoint of the projection and the best of the last 4 games, times the position's scale. A 'big night' ceiling should be beaten about target_hit_rate of the time; grade_game.py reports how often it was. Change a scale only after 6+ graded games show a position is far off.",
     "target_hit_rate": 0.15,
     "scale": {"QB": 1.0, "RB": 1.0, "WR": 1.0, "TE": 1.0, "K": 1.0, "DST": 1.0}
+  },
+  "event_model": {
+    "on": true,
+    "use_for_picks": false,
+    "_about": "Scoring-event projection (event_model.py): for each DraftKings scoring type, expected count x points, from the player's own usage and efficiency, his team's expected volume and the Vegas line, simulated to give a spread. Written as proj_events / floor_events / ceil_events next to the baseline. use_for_picks false = pages and lineups still use the baseline; set true to switch once compare_models.py shows it is better.",
+    "sims": 5000,
+    "seed": 7
   }
 }

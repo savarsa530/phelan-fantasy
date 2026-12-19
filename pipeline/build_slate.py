@@ -19,6 +19,7 @@ Output: output/<game_id>_players.csv  (one row per player + one per DST)
 Requires: pandas, pyarrow  (pip install pandas pyarrow)
 """
 import argparse
+import io
 import json
 import os
 import re
@@ -29,6 +30,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+import event_model
 
 BASE = "https://github.com/nflverse/nflverse-data/releases/download"
 HERE = Path(__file__).resolve().parent
@@ -100,26 +103,53 @@ def fetch(rel, season, max_age_hours):
     return dest
 
 
-def load_all(season, max_age):
-    files = {
-        "games": "schedules/games.csv",
-        "stats": "stats_player/stats_player_week_{season}.csv",
-        "snaps": "snap_counts/snap_counts_{season}.csv",
-        "inj": "injuries/injuries_{season}.csv",
-        "depth": "depth_charts/depth_charts_{season}.csv",
-        "players": "players/players.csv",
-        "pbp": "pbp/play_by_play_{season}.parquet",
-    }
-    d = {}
-    for k, rel in files.items():
-        p = fetch(rel, season, max_age)
+# nflverse's official Python loader (nflreadpy) for each table; the direct release download above is the
+# fallback if nflreadpy isn't installed or a call fails. Both read the same nflverse files.
+NFLREADPY = {
+    "games": lambda nfl, season: nfl.load_schedules(),
+    "stats": lambda nfl, season: nfl.load_player_stats(season, summary_level="week"),
+    "snaps": lambda nfl, season: nfl.load_snap_counts(season),
+    "inj": lambda nfl, season: nfl.load_injuries(season),
+    "depth": lambda nfl, season: nfl.load_depth_charts(season),
+    "players": lambda nfl, season: nfl.load_players(),
+    "pbp": lambda nfl, season: nfl.load_pbp(season),
+}
+RELEASE_FILES = {
+    "games": "schedules/games.csv",
+    "stats": "stats_player/stats_player_week_{season}.csv",
+    "snaps": "snap_counts/snap_counts_{season}.csv",
+    "inj": "injuries/injuries_{season}.csv",
+    "depth": "depth_charts/depth_charts_{season}.csv",
+    "players": "players/players.csv",
+    "pbp": "pbp/play_by_play_{season}.parquet",
+}
+PBP_COLS = ["game_id", "week", "season_type", "posteam", "yardline_100", "play_type",
+            "rusher_player_id", "receiver_player_id"]
+
+
+def load(kind, season, max_age):
+    """One nflverse table as a pandas DataFrame, cached on disk for max_age hours."""
+    try:
+        import nflreadpy as nfl
+        from nflreadpy.config import update_config
+        update_config(cache_mode="filesystem", cache_dir=CACHE / "nflreadpy",
+                      cache_duration=int(max_age * 3600), verbose=False)
+        df = NFLREADPY[kind](nfl, season)
+        df = df.select(PBP_COLS) if kind == "pbp" else df
+        # match the direct-download route: same column types as reading the release CSV
+        out = df.to_pandas()
+        return out if kind == "pbp" else pd.read_csv(io.StringIO(out.to_csv(index=False)), low_memory=False)
+    except Exception as e:  # nflreadpy missing or a download failed: read the release file directly
+        if not isinstance(e, ImportError):
+            print(f"  nflreadpy could not load {kind} ({e}); downloading the release file instead")
+        p = fetch(RELEASE_FILES[kind], season, max_age)
         if p.suffix == ".parquet":
-            d[k] = pd.read_parquet(p, columns=["game_id", "week", "season_type", "posteam",
-                                               "yardline_100", "play_type",
-                                               "rusher_player_id", "receiver_player_id"])
-        else:
-            d[k] = pd.read_csv(p, low_memory=False)
-    return d
+            return pd.read_parquet(p, columns=PBP_COLS)
+        return pd.read_csv(p, low_memory=False)
+
+
+def load_all(season, max_age):
+    return {k: load(k, season, max_age) for k in NFLREADPY}
 
 
 # ---------------------------------------------------------------- scoring
@@ -467,6 +497,29 @@ def build(args):
     proj = proj + df.bump_pts
     df["proj_baseline"] = proj.round(2)
 
+    # --- scoring-event projection (event_model.py): expected count of each DK scoring type x its points,
+    # simulated for a spread. A separate column so it can be graded against the baseline.
+    ev_cfg = SETTINGS.get("event_model", {})
+    ev_cols = ["proj_events", "floor_events", "ceil_events", "p100_events", "ev_targets", "ev_carries",
+               "ev_pass_att", "ev_tds", "ev_yards_pts", "ev_catch_pts", "ev_td_pts", "ev_bonus_pts",
+               "ev_neg_pts", "ev_kick_pts", "ev_def_pts"]
+    if ev_cfg.get("on"):
+        ev = event_model.project_game(df, stats, pbp, games, tscore, teams, week, season, args.lookback,
+                                      out, SETTINGS, seed=ev_cfg.get("seed", 7))
+        df[ev_cols] = ev[ev_cols]
+        # same backup bump as the baseline, sized off the event projection
+        ev_pre = pd.Series(np.nan, index=df.index)
+        ev_all = event_model.project_game(df, stats, pbp, games, tscore, teams, week, season, args.lookback,
+                                          pd.Series(False, index=df.index), SETTINGS,
+                                          seed=ev_cfg.get("seed", 7)).proj_events if out.any() else df.proj_events
+        ev_pre[:] = ev_all
+        ev_bump, _ = backup_bump(df, ev_pre, out)
+        df["proj_events"] = (df.proj_events + ev_bump).round(2)
+        df["ceil_events"] = (df.ceil_events + ev_bump).round(2)
+    else:
+        for c in ev_cols:
+            df[c] = np.nan
+
     flags = []
     for idx, r in df.iterrows():
         f = []
@@ -501,9 +554,12 @@ def build(args):
         df.loc[is_dst, "_k"] = df.team + "dst|" + df.team
         df["proj_external"] = df._k.map(dict(zip(pj._k, pj.proj)))
         print(f"  outside projections matched: {df.proj_external.notna().sum()} of {len(pj)}")
-    df["proj_used"] = df.proj_external.fillna(df.proj_baseline)
+    use_ev = ev_cfg.get("on") and ev_cfg.get("use_for_picks") and df.proj_events.notna().any()
+    df["proj_used"] = df.proj_external.fillna(df.proj_events if use_ev else df.proj_baseline)
     df["proj_cpt"] = (df.proj_used * 1.5).round(2)
     df["ceil"] = ceiling(df.proj_used, df.dk_pts_lN_max, df.pos)
+    if use_ev:
+        df["ceil"] = df.ceil_events.where(df.proj_external.isna() & df.ceil_events.notna(), df.ceil)
 
     # --- optional: DraftKings salaries
     for c in ["dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt"]:
@@ -544,6 +600,9 @@ def build(args):
             "inj_status", "inj_detail", "practice", "inj_report_week", "inj_current",
             "dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt",
             "proj_baseline", "proj_external", "proj_used", "proj_cpt", "ceil", "bump_pts", "fill_for",
+            "proj_events", "floor_events", "ceil_events", "p100_events", "ev_targets", "ev_carries",
+            "ev_pass_att", "ev_tds", "ev_yards_pts", "ev_catch_pts", "ev_td_pts", "ev_bonus_pts",
+            "ev_neg_pts", "ev_kick_pts", "ev_def_pts",
             "value_flex", "value_cpt",
             "spread", "total", "team_implied_total", "opp_implied_total", "moneyline", "team_avg_pts_scored",
             "games_season", "games_lN", "last_week_played", "snap_pct_lN", "snap_pct_last",
@@ -562,7 +621,7 @@ def build(args):
 
 
 def list_week(args):
-    games = pd.read_csv(fetch("schedules/games.csv", 0, args.max_age_hours))
+    games = load("games", 0, args.max_age_hours)
     season = args.season or int(games.season.max())
     g = games[(games.season == season) & (games.week == args.list_week)]
     print(g[["game_id", "gameday", "weekday", "gametime", "away_team", "home_team",
