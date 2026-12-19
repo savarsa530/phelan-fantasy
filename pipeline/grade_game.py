@@ -304,10 +304,15 @@ def auto(game_id, max_age):
     now = datetime.now(ZoneInfo("America/New_York"))
     gdir = PRACTICE / game_id
     frozen = (gdir / "projections_frozen.csv").exists()
-    if not frozen and timedelta(0) < kick - now <= timedelta(minutes=90):
+    # GitHub sometimes skips an hourly run, so the 90-minute window can be missed (SF @ LAC, 12/17).
+    # Pages stop rebuilding at kickoff, so a run up to 10 hours after kickoff still finds the last
+    # pre-kickoff projections in output/ and can freeze those.
+    if not frozen and kick - now <= timedelta(minutes=90) and now - kick < timedelta(hours=10):
         gdir.mkdir(parents=True, exist_ok=True)
         (gdir / "projections_frozen.csv").write_bytes(src.read_bytes())
-        print(f"auto: froze {game_id} ({int((kick - now).total_seconds() // 60)} min before kickoff)")
+        mins = int((kick - now).total_seconds() // 60)
+        print(f"auto: froze {game_id} ({mins} min before kickoff)" if mins > 0 else
+              f"auto: froze {game_id} late ({-mins} min after kickoff) from the last pre-kickoff build")
         lock_pattern_lineup(game_id, df)
     elif frozen and not (gdir / "grade.json").exists() and now - kick >= timedelta(hours=10):
         try:
