@@ -1,34 +1,43 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T19:15:10Z",
+ "checked": "2026-12-19T21:17:02Z",
  "in_window": true,
  "players": [
+  {
+   "name": "Ajani Cornelius",
+   "team": "PHI",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T20:32Z"
+  },
+  {
+   "name": "Cole Payton",
+   "team": "PHI",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T20:35Z"
+  },
   {
    "name": "Dallas Goedert",
    "team": "PHI",
    "pos": "TE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Shoulder",
-   "updated": "2026-12-17T20:58Z"
+   "updated": "2026-12-19T20:32Z"
   },
   {
    "name": "Darius Cooper",
    "team": "PHI",
    "pos": "WR",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-17T21:12Z"
-  },
-  {
-   "name": "Drew Kendall",
-   "team": "PHI",
-   "pos": "C",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Knee",
-   "updated": "2026-12-16T00:24Z"
+   "updated": "2026-12-19T20:32Z"
   },
   {
    "name": "Jalyx Hunt",
@@ -49,85 +58,85 @@
    "updated": "2026-12-16T00:10Z"
   },
   {
-   "name": "Jonathan Jones",
-   "team": "PHI",
-   "pos": "CB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Ankle",
-   "updated": "2026-12-16T00:56Z"
-  },
-  {
    "name": "Kelee Ringo",
    "team": "PHI",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Hamstring",
-   "updated": "2026-12-18T01:30Z"
-  },
-  {
-   "name": "Mac McWilliams",
-   "team": "PHI",
-   "pos": "CB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Ankle",
-   "updated": "2026-12-17T21:07Z"
+   "updated": "2026-12-19T20:32Z"
   },
   {
    "name": "Riq Woolen",
    "team": "PHI",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Quadriceps",
-   "updated": "2026-12-17T21:34Z"
+   "updated": "2026-12-19T20:32Z"
+  },
+  {
+   "name": "Bobby Hart",
+   "team": "SEA",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T20:38Z"
+  },
+  {
+   "name": "Chase Lundt",
+   "team": "SEA",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T20:38Z"
   },
   {
    "name": "DeMarcus Lawrence",
    "team": "SEA",
    "pos": "LB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Shoulder",
-   "updated": "2026-12-18T01:11Z"
+   "updated": "2026-12-19T20:38Z"
   },
   {
-   "name": "Jarran Reed",
+   "name": "Deven Eastern",
    "team": "SEA",
    "pos": "DT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Toe",
-   "updated": "2026-12-18T01:15Z"
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T20:38Z"
   },
   {
    "name": "Nehemiah Pritchett",
    "team": "SEA",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Hamstring",
-   "updated": "2026-12-18T02:04Z"
+   "updated": "2026-12-19T20:38Z"
+  },
+  {
+   "name": "Nick Mullens",
+   "team": "SEA",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T20:45Z"
   },
   {
    "name": "Ty Okada",
    "team": "SEA",
    "pos": "S",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-18T01:04Z"
-  },
-  {
-   "name": "Zach Charbonnet",
-   "team": "SEA",
-   "pos": "RB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Knee",
-   "updated": "2026-12-17T21:42Z"
+   "updated": "2026-12-19T20:38Z"
   }
  ]
 }

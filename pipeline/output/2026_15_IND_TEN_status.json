@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T17:41:01Z",
+ "checked": "2026-12-19T21:17:44Z",
  "in_window": false,
  "players": [
   {
@@ -79,10 +79,10 @@
    "name": "Peter Skoronski",
    "team": "TEN",
    "pos": "G",
-   "status": "Out",
-   "espn": "Injured Reserve",
+   "status": "Questionable",
+   "espn": "Questionable",
    "detail": "Hamstring",
-   "updated": "2026-12-17T01:37Z"
+   "updated": "2026-12-19T21:03Z"
   },
   {
    "name": "Tommy Townsend",

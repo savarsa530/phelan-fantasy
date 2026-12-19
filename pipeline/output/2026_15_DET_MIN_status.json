@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T03:04:29Z",
+ "checked": "2026-12-19T21:17:17Z",
  "in_window": false,
  "players": [
   {
@@ -25,8 +25,8 @@
    "name": "DeAndre Carter",
    "team": "DET",
    "pos": "WR",
-   "status": "Questionable",
-   "espn": "Questionable",
+   "status": "Out",
+   "espn": "Out",
    "detail": "Abdomen",
    "updated": "2026-12-19T00:50Z"
   },

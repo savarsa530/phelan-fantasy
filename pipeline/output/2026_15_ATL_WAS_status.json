@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T03:05:35Z",
+ "checked": "2026-12-19T21:17:57Z",
  "in_window": false,
  "players": [
   {
@@ -11,15 +11,6 @@
    "espn": "Out",
    "detail": "Hamstring",
    "updated": "2026-12-19T01:53Z"
-  },
-  {
-   "name": "Brian Robinson Jr.",
-   "team": "ATL",
-   "pos": "RB",
-   "status": "Out",
-   "espn": "Injured Reserve",
-   "detail": "Hamstring",
-   "updated": "2026-12-18T18:34Z"
   },
   {
    "name": "DeMarcco Hellams",

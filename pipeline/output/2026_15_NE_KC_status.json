@@ -1,16 +1,16 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T17:40:30Z",
+ "checked": "2026-12-19T21:17:23Z",
  "in_window": false,
  "players": [
   {
-   "name": "Jaydn Ott",
+   "name": "Bryson Eason",
    "team": "KC",
-   "pos": "RB",
+   "pos": "DT",
    "status": "Questionable",
    "espn": "Questionable",
    "detail": "Illness",
-   "updated": "2026-12-18T23:08Z"
+   "updated": "2026-12-19T19:12Z"
   },
   {
    "name": "Jaylon Moore",
@@ -61,19 +61,10 @@
    "name": "Caleb Lomu",
    "team": "NE",
    "pos": "OT",
-   "status": "Doubtful",
-   "espn": "Doubtful",
+   "status": "Out",
+   "espn": "Out",
    "detail": "Knee",
-   "updated": "2026-12-15T00:33Z"
-  },
-  {
-   "name": "Darius Muasau",
-   "team": "NE",
-   "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Shoulder",
-   "updated": "2026-12-17T21:40Z"
+   "updated": "2026-12-19T18:13Z"
   },
   {
    "name": "DeMario Douglas",
@@ -82,7 +73,7 @@
    "status": "Questionable",
    "espn": "Questionable",
    "detail": "Ankle",
-   "updated": "2026-12-18T21:41Z"
+   "updated": "2026-12-19T20:29Z"
   },
   {
    "name": "Drake Maye",
@@ -103,49 +94,13 @@
    "updated": "2026-12-15T19:10Z"
   },
   {
-   "name": "Matt Pryor",
-   "team": "NE",
-   "pos": "OT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Thumb",
-   "updated": "2026-12-17T21:40Z"
-  },
-  {
-   "name": "Morgan Moses",
-   "team": "NE",
-   "pos": "OT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Knee",
-   "updated": "2026-12-17T21:39Z"
-  },
-  {
-   "name": "Reggie Gilliam",
-   "team": "NE",
-   "pos": "FB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Knee",
-   "updated": "2026-12-17T21:39Z"
-  },
-  {
-   "name": "Rhamondre Stevenson",
-   "team": "NE",
-   "pos": "RB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Knee",
-   "updated": "2026-12-18T21:33Z"
-  },
-  {
    "name": "Tommy DeVito",
    "team": "NE",
    "pos": "QB",
    "status": "Questionable",
    "espn": "Questionable",
    "detail": "Chest",
-   "updated": "2026-12-19T16:59Z"
+   "updated": "2026-12-19T18:15Z"
   },
   {
    "name": "TreVeyon Henderson",
@@ -154,16 +109,7 @@
    "status": "Out",
    "espn": "Injured Reserve",
    "detail": "Illness",
-   "updated": "2026-12-18T21:32Z"
-  },
-  {
-   "name": "Will Campbell",
-   "team": "NE",
-   "pos": "OT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Ankle",
-   "updated": "2026-12-17T21:38Z"
+   "updated": "2026-12-19T20:16Z"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T17:40:51Z",
+ "checked": "2026-12-19T21:17:37Z",
  "in_window": false,
  "players": [
   {
@@ -20,15 +20,6 @@
    "espn": "Questionable",
    "detail": "Illness",
    "updated": "2026-12-16T23:08Z"
-  },
-  {
-   "name": "Jalen Moreno-Cropper",
-   "team": "NO",
-   "pos": "WR",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Concussion",
-   "updated": "2026-12-19T17:09Z"
   },
   {
    "name": "Kaden Elliss",

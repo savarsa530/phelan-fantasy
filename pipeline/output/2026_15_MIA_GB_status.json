@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T03:05:46Z",
+ "checked": "2026-12-19T21:18:04Z",
  "in_window": false,
  "players": [
   {
@@ -110,15 +110,6 @@
    "espn": "Doubtful",
    "detail": "Groin",
    "updated": "2026-12-19T01:08Z"
-  },
-  {
-   "name": "Malik Willis",
-   "team": "MIA",
-   "pos": "QB",
-   "status": "Out",
-   "espn": "Injured Reserve",
-   "detail": "Groin",
-   "updated": "2026-12-18T21:16Z"
   },
   {
    "name": "Ollie Gordon II",
