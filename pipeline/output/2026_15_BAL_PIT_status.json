@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T03:06:08Z",
+ "checked": "2026-12-19T21:23:12Z",
  "in_window": false,
  "players": [
   {
@@ -63,7 +63,7 @@
    "pos": "K",
    "status": "Out",
    "espn": "Injured Reserve",
-   "detail": "Groin",
+   "detail": "",
    "updated": "2026-12-18T18:44Z"
   },
   {
