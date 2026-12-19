@@ -1,0 +1,682 @@
+{
+ "game_id": "2026_15_SF_LAC",
+ "final": "SF 31 @ LAC 21",
+ "line": "spread -9.5 (home), total 50.5",
+ "total_pts": 52,
+ "note": "",
+ "salaries": true,
+ "mae": 4.83,
+ "bias": -0.15,
+ "spearman": 0.485,
+ "naive_mae": 4.85,
+ "naive_spearman": 0.474,
+ "top6_overlap": 3,
+ "top_proj": "Brock Purdy",
+ "top_proj_finish": 2,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Christian McCaffrey",
+   "flex": [
+    "Brock Purdy",
+    "Justin Herbert",
+    "Mike Evans",
+    "Charlie Kolar",
+    "Derius Davis"
+   ],
+   "points": 146.02,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Christian McCaffrey",
+     "cpt": true,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Brock Purdy",
+     "cpt": false,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Justin Herbert",
+     "cpt": false,
+     "proj": 20.88,
+     "actual": 22.44
+    },
+    {
+     "name": "Mike Evans",
+     "cpt": false,
+     "proj": 11.94,
+     "actual": 18.6
+    },
+    {
+     "name": "Charlie Kolar",
+     "cpt": false,
+     "proj": 2.29,
+     "actual": 16.2
+    },
+    {
+     "name": "Derius Davis",
+     "cpt": false,
+     "proj": 0.92,
+     "actual": 14.4
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Brock Purdy",
+   "flex": [
+    "Justin Herbert",
+    "Ladd McConkey",
+    "Omarion Hampton",
+    "Cameron Dicker",
+    "David Njoku"
+   ],
+   "points": 90.51,
+   "pct": 0.62,
+   "players": [
+    {
+     "name": "Brock Purdy",
+     "cpt": true,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Justin Herbert",
+     "cpt": false,
+     "proj": 20.88,
+     "actual": 22.44
+    },
+    {
+     "name": "Ladd McConkey",
+     "cpt": false,
+     "proj": 16.34,
+     "actual": 5.3
+    },
+    {
+     "name": "Omarion Hampton",
+     "cpt": false,
+     "proj": 13.66,
+     "actual": 9.6
+    },
+    {
+     "name": "Cameron Dicker",
+     "cpt": false,
+     "proj": 9.14,
+     "actual": 1.0
+    },
+    {
+     "name": "David Njoku",
+     "cpt": false,
+     "proj": 5.22,
+     "actual": 10.8
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks)",
+   "cpt": "Deebo Samuel",
+   "flex": [
+    "Brock Purdy",
+    "Christian McCaffrey",
+    "Cameron Dicker",
+    "Ladd McConkey",
+    "Jaleel McLaughlin"
+   ],
+   "points": 79.33,
+   "pct": 0.543,
+   "players": [
+    {
+     "name": "Deebo Samuel",
+     "cpt": true,
+     "proj": 13.25,
+     "actual": 9.5
+    },
+    {
+     "name": "Brock Purdy",
+     "cpt": false,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Christian McCaffrey",
+     "cpt": false,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Cameron Dicker",
+     "cpt": false,
+     "proj": 9.14,
+     "actual": 1.0
+    },
+    {
+     "name": "Ladd McConkey",
+     "cpt": false,
+     "proj": 16.34,
+     "actual": 5.3
+    },
+    {
+     "name": "Jaleel McLaughlin",
+     "cpt": false,
+     "proj": 4.82,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Nicole (Phelan)",
+   "cpt": "George Kittle",
+   "flex": [
+    "Brock Purdy",
+    "Christian McCaffrey",
+    "Mike Evans",
+    "Luke Farrell",
+    "Cameron Dicker"
+   ],
+   "points": 99.08,
+   "pct": 0.679,
+   "players": [
+    {
+     "name": "George Kittle",
+     "cpt": true,
+     "proj": 14.27,
+     "actual": 13.8
+    },
+    {
+     "name": "Brock Purdy",
+     "cpt": false,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Christian McCaffrey",
+     "cpt": false,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Mike Evans",
+     "cpt": false,
+     "proj": 11.94,
+     "actual": 18.6
+    },
+    {
+     "name": "Luke Farrell",
+     "cpt": false,
+     "proj": 3.27,
+     "actual": 0.0
+    },
+    {
+     "name": "Cameron Dicker",
+     "cpt": false,
+     "proj": 9.14,
+     "actual": 1.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules as shown on the page at kickoff: Wide receiver as Captain; Captain from the favored team; Includes a kicker)",
+   "cpt": "Deebo Samuel",
+   "flex": [
+    "Brock Purdy",
+    "Justin Herbert",
+    "Christian McCaffrey",
+    "Cameron Dicker",
+    "Jaleel McLaughlin"
+   ],
+   "points": 96.47,
+   "pct": 0.661,
+   "players": [
+    {
+     "name": "Deebo Samuel",
+     "cpt": true,
+     "proj": 13.25,
+     "actual": 9.5
+    },
+    {
+     "name": "Brock Purdy",
+     "cpt": false,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Justin Herbert",
+     "cpt": false,
+     "proj": 20.88,
+     "actual": 22.44
+    },
+    {
+     "name": "Christian McCaffrey",
+     "cpt": false,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Cameron Dicker",
+     "cpt": false,
+     "proj": 9.14,
+     "actual": 1.0
+    },
+    {
+     "name": "Jaleel McLaughlin",
+     "cpt": false,
+     "proj": 4.82,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st loganleax7 and 5 more, 146.02)",
+   "cpt": "Christian McCaffrey",
+   "flex": [
+    "Brock Purdy",
+    "Justin Herbert",
+    "Mike Evans",
+    "Charlie Kolar",
+    "Derius Davis"
+   ],
+   "points": 146.02,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Christian McCaffrey",
+     "cpt": true,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Brock Purdy",
+     "cpt": false,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Justin Herbert",
+     "cpt": false,
+     "proj": 20.88,
+     "actual": 22.44
+    },
+    {
+     "name": "Mike Evans",
+     "cpt": false,
+     "proj": 11.94,
+     "actual": 18.6
+    },
+    {
+     "name": "Charlie Kolar",
+     "cpt": false,
+     "proj": 2.29,
+     "actual": 16.2
+    },
+    {
+     "name": "Derius Davis",
+     "cpt": false,
+     "proj": 0.92,
+     "actual": 14.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (7th liloido and 4 more, 144.21)",
+   "cpt": "Brock Purdy",
+   "flex": [
+    "Christian McCaffrey",
+    "Justin Herbert",
+    "Mike Evans",
+    "Charlie Kolar",
+    "Derius Davis"
+   ],
+   "points": 144.21,
+   "pct": 0.988,
+   "players": [
+    {
+     "name": "Brock Purdy",
+     "cpt": true,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Christian McCaffrey",
+     "cpt": false,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Justin Herbert",
+     "cpt": false,
+     "proj": 20.88,
+     "actual": 22.44
+    },
+    {
+     "name": "Mike Evans",
+     "cpt": false,
+     "proj": 11.94,
+     "actual": 18.6
+    },
+    {
+     "name": "Charlie Kolar",
+     "cpt": false,
+     "proj": 2.29,
+     "actual": 16.2
+    },
+    {
+     "name": "Derius Davis",
+     "cpt": false,
+     "proj": 0.92,
+     "actual": 14.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (12th Alexbieri and 12 more, 141.22)",
+   "cpt": "Christian McCaffrey",
+   "flex": [
+    "Brock Purdy",
+    "Justin Herbert",
+    "George Kittle",
+    "Charlie Kolar",
+    "Derius Davis"
+   ],
+   "points": 141.22,
+   "pct": 0.967,
+   "players": [
+    {
+     "name": "Christian McCaffrey",
+     "cpt": true,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Brock Purdy",
+     "cpt": false,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Justin Herbert",
+     "cpt": false,
+     "proj": 20.88,
+     "actual": 22.44
+    },
+    {
+     "name": "George Kittle",
+     "cpt": false,
+     "proj": 14.27,
+     "actual": 13.8
+    },
+    {
+     "name": "Charlie Kolar",
+     "cpt": false,
+     "proj": 2.29,
+     "actual": 16.2
+    },
+    {
+     "name": "Derius Davis",
+     "cpt": false,
+     "proj": 0.92,
+     "actual": 14.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (25th Elwaysarmy, 140.24)",
+   "cpt": "Justin Herbert",
+   "flex": [
+    "Christian McCaffrey",
+    "Brock Purdy",
+    "Mike Evans",
+    "LAC DST",
+    "Charlie Kolar"
+   ],
+   "points": 140.24,
+   "pct": 0.96,
+   "players": [
+    {
+     "name": "Justin Herbert",
+     "cpt": true,
+     "proj": 20.88,
+     "actual": 22.44
+    },
+    {
+     "name": "Christian McCaffrey",
+     "cpt": false,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Brock Purdy",
+     "cpt": false,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Mike Evans",
+     "cpt": false,
+     "proj": 11.94,
+     "actual": 18.6
+    },
+    {
+     "name": "LAC DST",
+     "cpt": false,
+     "proj": 4.0,
+     "actual": 13.0
+    },
+    {
+     "name": "Charlie Kolar",
+     "cpt": false,
+     "proj": 2.29,
+     "actual": 16.2
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (26th jlpaurus, 139.72)",
+   "cpt": "Mike Evans",
+   "flex": [
+    "Christian McCaffrey",
+    "Brock Purdy",
+    "Justin Herbert",
+    "Charlie Kolar",
+    "Derius Davis"
+   ],
+   "points": 139.72,
+   "pct": 0.957,
+   "players": [
+    {
+     "name": "Mike Evans",
+     "cpt": true,
+     "proj": 11.94,
+     "actual": 18.6
+    },
+    {
+     "name": "Christian McCaffrey",
+     "cpt": false,
+     "proj": 19.48,
+     "actual": 31.2
+    },
+    {
+     "name": "Brock Purdy",
+     "cpt": false,
+     "proj": 24.1,
+     "actual": 27.58
+    },
+    {
+     "name": "Justin Herbert",
+     "cpt": false,
+     "proj": 20.88,
+     "actual": 22.44
+    },
+    {
+     "name": "Charlie Kolar",
+     "cpt": false,
+     "proj": 2.29,
+     "actual": 16.2
+    },
+    {
+     "name": "Derius Davis",
+     "cpt": false,
+     "proj": 0.92,
+     "actual": 14.4
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Charlie Kolar",
+   "team": "LAC",
+   "pos": "TE",
+   "proj": 2.29,
+   "actual": 16.2
+  },
+  {
+   "player": "Derius Davis",
+   "team": "LAC",
+   "pos": "WR",
+   "proj": 0.92,
+   "actual": 14.4
+  },
+  {
+   "player": "Christian McCaffrey",
+   "team": "SF",
+   "pos": "RB",
+   "proj": 19.48,
+   "actual": 31.2
+  },
+  {
+   "player": "Ladd McConkey",
+   "team": "LAC",
+   "pos": "WR",
+   "proj": 16.34,
+   "actual": 5.3
+  },
+  {
+   "player": "LAC DST",
+   "team": "LAC",
+   "pos": "DST",
+   "proj": 4.0,
+   "actual": 13.0
+  }
+ ],
+ "contest": {
+  "entries": 59453,
+  "winning_score": 146.02,
+  "top1pct_score": 131.61,
+  "top10pct_score": 118.58,
+  "top25pct_score": 109.62,
+  "median_score": 99.43,
+  "standings_file": "contest-standings-198824629.zip",
+  "steph_place": 54750,
+  "steph_score": 79.33,
+  "nicole_place": 30361,
+  "nicole_score": 99.08
+ },
+ "captain_rules": {
+  "total_band": "high",
+  "best_cpt": "Christian McCaffrey",
+  "best_cpt_pos": "RB",
+  "best_cpt_team": "SF",
+  "cpt_rule_match": "no",
+  "spread_rule_match": "yes",
+  "favored_pos": "WR",
+  "favorite": "SF",
+  "big_spread": true
+ },
+ "ceiling": {
+  "hit_rate": 0.188,
+  "players": 32,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 4
+   },
+   "RB": {
+    "hit_rate": 0.333,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.4,
+    "players": 5
+   },
+   "WR": {
+    "hit_rate": 0.077,
+    "players": 13
+   }
+  }
+ },
+ "fill_ins": [],
+ "field": {
+  "game_id": "2026_15_SF_LAC",
+  "entries": 59453,
+  "winning_score": 146.02,
+  "winner": "Contest winner (1st loganleax7 and 5 more, 146.02)",
+  "score_cuts": {
+   "top1pct_score": 131.61,
+   "top10pct_score": 118.58,
+   "top25pct_score": 109.62,
+   "median_score": 99.43
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 146.02,
+    "place": 1,
+    "top_pct": 0.0,
+    "entered_rank": 1,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 90.51,
+    "place": 43880,
+    "top_pct": 73.8,
+    "entered_rank": 43880,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks)",
+    "group": "Human pick",
+    "points": 79.33,
+    "place": 54750,
+    "top_pct": 92.1,
+    "entered_rank": 54750,
+    "missing": []
+   },
+   {
+    "label": "Nicole (Phelan)",
+    "group": "Human pick",
+    "points": 99.08,
+    "place": 30361,
+    "top_pct": 51.1,
+    "entered_rank": 30361,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules as shown on the page at kickoff: Wide receiver as Captain; Captain from the favored team; Includes a kicker)",
+    "group": "Winners' pattern test",
+    "points": 96.47,
+    "place": 34631,
+    "top_pct": 58.2,
+    "entered_rank": null,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198824629.zip",
+  "source_bytes": 1057895
+ }
+}

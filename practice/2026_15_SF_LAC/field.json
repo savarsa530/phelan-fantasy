@@ -1,0 +1,61 @@
+{
+ "game_id": "2026_15_SF_LAC",
+ "entries": 59453,
+ "winning_score": 146.02,
+ "winner": "Contest winner (1st loganleax7 and 5 more, 146.02)",
+ "score_cuts": {
+  "top1pct_score": 131.61,
+  "top10pct_score": 118.58,
+  "top25pct_score": 109.62,
+  "median_score": 99.43
+ },
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "group": "Best possible (hindsight)",
+   "points": 146.02,
+   "place": 1,
+   "top_pct": 0.0,
+   "entered_rank": 1,
+   "missing": []
+  },
+  {
+   "label": "Top-projection lineup",
+   "group": "Model",
+   "points": 90.51,
+   "place": 43880,
+   "top_pct": 73.8,
+   "entered_rank": 43880,
+   "missing": []
+  },
+  {
+   "label": "Steph final (human picks)",
+   "group": "Human pick",
+   "points": 79.33,
+   "place": 54750,
+   "top_pct": 92.1,
+   "entered_rank": 54750,
+   "missing": []
+  },
+  {
+   "label": "Nicole (Phelan)",
+   "group": "Human pick",
+   "points": 99.08,
+   "place": 30361,
+   "top_pct": 51.1,
+   "entered_rank": 30361,
+   "missing": []
+  },
+  {
+   "label": "Winners' pattern (rules as shown on the page at kickoff: Wide receiver as Captain; Captain from the favored team; Includes a kicker)",
+   "group": "Winners' pattern test",
+   "points": 96.47,
+   "place": 34631,
+   "top_pct": 58.2,
+   "entered_rank": null,
+   "missing": []
+  }
+ ],
+ "source": "contest-standings-198824629.zip",
+ "source_bytes": 1057895
+}
