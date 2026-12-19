@@ -123,6 +123,12 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .p .stats{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0;font-variant-numeric:tabular-nums;font-size:15px}
 .p .stats b{font-weight:700}
 .p .rs{font-size:15px;margin:2px 0 0}
+.p .hs{margin:6px 0 0;font-size:15px}
+.p .hs summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px;display:flex;align-items:center}
+.p .hs ul{margin:4px 0 0;padding-left:1.1em}.p .hs li{margin:3px 0}
+.p .hs .mix{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 2px;background:var(--line)}
+.p .hs .mix i{display:block}.p .hs .k{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.p .hs .lg{color:var(--mute);font-size:13px}
+.p .hs .note{color:var(--mute);font-size:13px;margin:6px 0 0}
 .p .bt{display:flex;flex-direction:column;gap:6px}
 .p .bt button{min-width:48px;padding:0 8px}
 .p .bt button.on{background:var(--turf);color:var(--chalk);border-color:var(--turf)}
@@ -463,6 +469,33 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const money = n => '$' + Math.round(n).toLocaleString('en-US');
 const f1 = n => (n == null || n === '' || isNaN(n)) ? '-' : (+n).toFixed(1);
 const pct = n => (n == null || n === '' || isNaN(n)) ? '-' : Math.round(n * 100) + '%';
+/* "How he scores": the scoring-event model's odds and counts for one player, behind a tap.
+   Each number = how often that scoring event is expected x what DraftKings pays for it. */
+const hsHtml = p => {
+  const e = p.ev;
+  if (!e || p.out || e.proj == null) return '';
+  const odds = v => { const r = Math.round((v || 0) * 100); return r < 1 ? 'under 1%' : r + '%'; };
+  const li = [];
+  li.push(`New estimate <b>${f1(e.proj)}</b> pts. About 7 games in 10 land between <b>${f1(e.lo)}</b> and <b>${f1(e.hi)}</b>.`);
+  if (p.pos === 'K') li.push('Kickers score on field goals (3 to 5 pts) and extra points (1 pt). These come from how many points the sportsbooks expect his team to score.');
+  else if (p.pos === 'DST') li.push(`Chance of a defensive or return touchdown: <b>${odds(e.ptd)}</b>. The rest comes from sacks, takeaways and how few points they allow.`);
+  else {
+    li.push(`Chance he scores a touchdown${p.pos === 'QB' ? ' (throwing or running)' : ''}: <b>${odds(e.ptd)}</b>`);
+    li.push(`Chance of a ${p.pos === 'QB' ? '300-yard passing (or 100-yard rushing)' : '100-yard'} game (+3 bonus): <b>${odds(e.p100)}</b>`);
+    const c = [];
+    if (e.att >= 1) c.push(`${f1(e.att)} passes`);
+    if (e.tgt >= 0.5) c.push(`${f1(e.tgt)} targets, ${f1(e.rec)} catches`);
+    if (e.car >= 0.5) c.push(`${f1(e.car)} carries`);
+    if (c.length) li.push(`Expected: ${c.join(', ')}`);
+  }
+  const parts = p.pos === 'K' ? [] : p.pos === 'DST' ? [] : [
+    ['Yards', e.yds, '#4a7fc1'], ['Catches', e.rec, '#8fb8e8'], ['Touchdowns', e.td, '#d6304a'], ['Bonuses', e.bonus, '#e0a526']];
+  const pos = parts.filter(x => x[1] > 0.05), sum = pos.reduce((a, x) => a + x[1], 0);
+  const bar = sum > 0 ? `<div class="mix" role="img" aria-label="Where his points come from">${pos.map(x => `<i style="width:${(x[1] / sum * 100).toFixed(1)}%;background:${x[2]}"></i>`).join('')}</div>
+    <div class="lg">${pos.map(x => `<span style="white-space:nowrap"><span class="k" style="background:${x[2]}"></span>${x[0]} ${f1(x[1])}</span>`).join(' · ')}${e.neg < -0.05 ? ` · Turnovers ${f1(e.neg)}` : ''}</div>` : '';
+  return `<details class="hs"><summary>${p.pos === 'DST' ? 'How they score' : 'How he scores'}</summary><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>${bar}
+    <p class="note">From our new scoring-event model: for each way to score, how often it should happen times its points. It's still being tested, so the picks and lineups use the regular projection.</p></details>`;
+};
 const num = v => (v === '' || v == null || isNaN(+v)) ? null : +v;
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
@@ -733,6 +766,7 @@ function renderList(){
         <div class="meta">${posHtml(p)}${esc(p.t)}${injDetail(p) ? ` · ${esc(injDetail(p))}` : ''}<span class="x">${p.snap != null && p.snap !== '' && p.pos !== 'K' ? ` · ${pct(p.snap)} snaps` : ''}${extra ? ' · ' + esc(extra) : ''}</span></div>
         <div class="stats"><button type="button" class="salb" data-ed="${p.id}" aria-label="Edit salary for ${esc(p.n)}, now ${money(p.sal)}">${salHtml(p)} ✎</button><span>Proj <b>${f1(p.proj)}</b></span><span class="cc">Ceiling <b>${f1(p.ceil)}</b></span><span class="vv">Value <b>${p.value.toFixed(2)}</b></span></div>
         <p class="rs">${esc(p.why)}</p>
+        ${hsHtml(p)}
         ${p.out && !p.mine ? '' : `<button type="button" class="mk" data-mo="${p.id}" aria-pressed="${p.mine}">${p.mine ? 'Undo: he\'s playing' : 'Mark out (late scratch)'}</button>`}
       </div>
       <div class="bt">

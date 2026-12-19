@@ -500,7 +500,7 @@ def build(args):
     # --- scoring-event projection (event_model.py): expected count of each DK scoring type x its points,
     # simulated for a spread. A separate column so it can be graded against the baseline.
     ev_cfg = SETTINGS.get("event_model", {})
-    ev_cols = ["proj_events", "floor_events", "ceil_events", "p100_events", "ev_targets", "ev_carries",
+    ev_cols = ["proj_events", "floor_events", "ceil_events", "p100_events", "p_td_events", "ev_targets", "ev_carries",
                "ev_pass_att", "ev_tds", "ev_yards_pts", "ev_catch_pts", "ev_td_pts", "ev_bonus_pts",
                "ev_neg_pts", "ev_kick_pts", "ev_def_pts"]
     if ev_cfg.get("on"):
@@ -600,7 +600,7 @@ def build(args):
             "inj_status", "inj_detail", "practice", "inj_report_week", "inj_current",
             "dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt",
             "proj_baseline", "proj_external", "proj_used", "proj_cpt", "ceil", "bump_pts", "fill_for",
-            "proj_events", "floor_events", "ceil_events", "p100_events", "ev_targets", "ev_carries",
+            "proj_events", "floor_events", "ceil_events", "p100_events", "p_td_events", "ev_targets", "ev_carries",
             "ev_pass_att", "ev_tds", "ev_yards_pts", "ev_catch_pts", "ev_td_pts", "ev_bonus_pts",
             "ev_neg_pts", "ev_kick_pts", "ev_def_pts",
             "value_flex", "value_cpt",

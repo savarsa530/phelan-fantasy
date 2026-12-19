@@ -44,7 +44,14 @@ def main():
         snap=v(r.snap_pct_lN), tgt=v(r.targets_pg), ts=v(r.target_share_lN), car=v(r.carries_pg),
         rz=None if v(r.rz_opps_lN) is None else int(r.rz_opps_lN), pa=v(r.pass_att_pg), py=v(r.pass_yds_pg),
         dk=v(r.dk_salary_flex), flags=r.flags if isinstance(r.flags, str) else "",
-        dr=v(getattr(r, "depth_rank", None))) for r in keep.itertuples()]
+        dr=v(getattr(r, "depth_rank", None)),
+        # scoring-event model (event_model.py): shown behind a tap as "How he scores"
+        ev=None if v(getattr(r, "proj_events", None)) is None else dict(
+            proj=v(r.proj_events), lo=v(r.floor_events), hi=v(r.ceil_events), p100=v(r.p100_events),
+            ptd=v(getattr(r, "p_td_events", None)), tds=v(r.ev_tds), tgt=v(r.ev_targets),
+            rec=v(r.ev_catch_pts), car=v(r.ev_carries), att=v(r.ev_pass_att), yds=v(r.ev_yards_pts),
+            td=v(r.ev_td_pts), bonus=v(r.ev_bonus_pts), neg=v(r.ev_neg_pts), kick=v(r.ev_kick_pts),
+            dst=v(r.ev_def_pts))) for r in keep.itertuples()]
     rpath = HERE / "output" / f"{a.game}_reasons.json"
     reasons = json.load(open(rpath)) if rpath.exists() else None
     # optional game-day notes: weather snapshot and extra things to check
