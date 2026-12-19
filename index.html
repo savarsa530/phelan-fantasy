@@ -83,6 +83,22 @@ section+section{margin-top:28px}
 --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
 --s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--ref:light-dark(#8a9088,#6b7690);--grid:light-dark(#e4e7df,rgba(255,255,255,.07))}
 .board h2{margin:0 0 2px}
+.bsum{cursor:pointer;list-style:none;display:grid;gap:10px}
+.bsum::-webkit-details-marker{display:none}
+.bsum:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+.board .bhead h2{margin:0}
+.btog::after{content:'Hide \25B4';font:600 14px var(--font-sans);color:var(--mute);white-space:nowrap}
+#boardd:not([open]) .btog::after{content:'Show \25BE'}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:1px;align-content:start}
+.kpi .k{font:700 11px/1.25 var(--font-heading);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.kpi .v{font:800 22px/1.1 var(--font-sans);font-variant-numeric:tabular-nums}
+.kpi .t{font-size:13px;line-height:1.3;color:var(--mute)}
+.kpi .t b{font-weight:700;color:var(--ink)}
+.bbody{margin-top:14px}
+@media (max-width:480px){.kpi{padding:7px 8px}.kpi .v{font-size:19px}.kpi .k{font-size:10.5px}}
+
 .board .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
 @media (max-width:480px){.tile{padding:8px 10px}.tile .v{font-size:22px}.tile .v.na{font-size:17px}}
@@ -110,8 +126,8 @@ section+section{margin-top:28px}
 .tip{position:absolute;z-index:5;pointer-events:none;max-width:min(340px,100%);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 24px -10px rgba(0,0,0,.45);}
 .tip b{font-family:var(--font-heading)}
 .vnote{color:var(--mute);font-size:13px;margin:6px 0 0}
-.board details{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
-.board details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 15px var(--font-heading)}
+.board .every{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+.board .every summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 15px var(--font-heading)}
 .tblwrap{overflow-x:auto}
 .board table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 .board th,.board td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -132,7 +148,10 @@ section+section{margin-top:28px}
 </div></header>
 <main class="band"><div class="wrap">
   <section class="board" id="board" aria-labelledby="h-board" hidden>
-    <h2 id="h-board">How we're doing</h2>
+   <details id="boardd" open>
+    <summary class="bsum"><span class="bhead"><h2 id="h-board">How we're doing</h2><span class="btog" aria-hidden="true"></span></span>
+      <span class="kpis" id="kpis"></span></summary>
+   <div class="bbody">
     <p class="sub" id="boardsub"></p>
     <div class="tiles" id="tiles"></div>
     <div class="vbar"><h3 id="vtitle"></h3>
@@ -144,7 +163,9 @@ section+section{margin-top:28px}
     <div class="chartwrap" id="chart"></div>
     <p class="vnote" id="vnote"></p>
     <ul class="takeaways" id="takes"></ul>
-    <details><summary>See every number</summary><div class="tblwrap" id="tbl"></div></details>
+    <details class="every"><summary>See every number</summary><div class="tblwrap" id="tbl"></div></details>
+   </div>
+   </details>
   </section>
   <details class="how" id="how"><summary>New here? How this works</summary>
     <ol>
@@ -377,13 +398,33 @@ function showTip(el){
 }
 const shapeIcon = s => `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px">${shape(s, 6, 6, 4)}</svg>`;
 function hideTip(){ const t = document.getElementById('tip'); if (t) t.hidden = true; document.querySelectorAll('.hit.on').forEach(h => h.classList.remove('on')); }
+// Closed view: games tracked + two numbers to move, each with its trend since we started.
+// "Top X%" = the share of the field that scored at least as well; smaller is better.
+function trend(vals){
+  if (vals.length < 2) return 'first game';
+  const h = Math.floor(vals.length / 2), avg = a => Math.round(a.reduce((t, v) => t + v, 0) / a.length);
+  const early = avg(vals.slice(0, h)), late = avg(vals.slice(vals.length - h));
+  const arrow = Math.abs(early - late) < 3 ? '≈' : late < early ? '▲' : '▼';   // smaller top-% is better
+  const lbl = vals.length === 2 ? ['first', 'latest'] : [`first ${h}`, `last ${h}`];
+  return `<b>${arrow}</b> ${lbl[0]} ${early}% → ${lbl[1]} <b>${late}%</b>`;
+}
+function renderKpis(rec){
+  const avg = a => a.reduce((t, v) => t + v, 0) / a.length;
+  const model = rec.filter(c => c.lines.Model).map(c => c.lines.Model.top);
+  const best = rec.map(c => Math.min(...Object.values(c.lines).map(ln => ln.top)));
+  const k = [`<span class="kpi"><span class="k">Games tracked</span><span class="v">${rec.length}</span><span class="t">${int(rec.reduce((t, c) => t + (c.entries || 0), 0))} entries faced</span></span>`];
+  if (model.length) { const t = trend(model); k.push(`<span class="kpi"><span class="k">Model finish</span><span class="v">top ${Math.round(avg(model))}%</span><span class="t">average · ${t}</span></span>`); }
+  if (best.length) { const t = trend(best); k.push(`<span class="kpi"><span class="k">Our best lineup</span><span class="v">top ${Math.round(avg(best))}%</span><span class="t">average · ${t}</span></span>`); }
+  document.getElementById('kpis').innerHTML = k.join('');
+}
 function renderBoard(){
   const rec = (HUB && HUB.record) || [];
   const sec = document.getElementById('board');
   if (!rec.length){ sec.hidden = true; return; }
   sec.hidden = false;
+  renderKpis(rec);
   const ser = seriesList(rec);
-  document.getElementById('boardsub').textContent = `${rec.length} graded contest${rec.length === 1 ? '' : 's'}, scored against DraftKings' final standings. Machine picks and people's picks are kept apart.`;
+  document.getElementById('boardsub').textContent = `${rec.length} graded contest${rec.length === 1 ? '' : 's'}, scored against DraftKings' final standings. Machine picks and people's picks are kept apart. Top X% means that share of the field scored at least as well, so smaller is better; the ▲/▼ compares the earliest games with the most recent. Cashing in big tournaments usually takes about the top 20%.`;
   // money
   const mon = rec.flatMap(c => c.money.map(mm => ({...mm, c})));
   const paid = mon.reduce((a, mm) => a + (mm.fee || 0), 0);
@@ -448,6 +489,11 @@ document.addEventListener('pointerout', e => { if (e.target.closest && e.target.
 document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('hit')) showTip(e.target); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
 let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(renderBoard, 150); });
+(() => {
+  const d = document.getElementById('boardd');
+  try { if (localStorage.getItem('sd-board-open') === '0') d.open = false; } catch (e) {}
+  d.addEventListener('toggle', () => { try { localStorage.setItem('sd-board-open', d.open ? '1' : '0'); } catch (e) {} if (d.open) renderBoard(); });
+})();
 renderBoard();
 render();
 setInterval(render, 60000);
