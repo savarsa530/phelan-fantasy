@@ -19,6 +19,9 @@ on:
     # Every hour, so injury news and line moves reach the page well before kickoff.
     # GitHub can start scheduled runs a few minutes late.
     - cron: "17 * * * *"
+    # Pregame: also at :02, :32 and :47, but these runs only do anything for a game that kicks off
+    # within 3.5 hours (the late-news and inactives checks), and then only rebuild that game.
+    - cron: "2,32,47 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,26 +37,47 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Pregame check needed?
+        id: gate
+        working-directory: pipeline
+        run: |
+          python3 fetch_status.py --due games.txt > /tmp/near.txt || true
+          echo "Games inside the pregame window:"; cat /tmp/near.txt
+          if [ "${{ github.event.schedule }}" = "2,32,47 * * * *" ]; then
+            echo "quick=yes" >> "$GITHUB_OUTPUT"
+            if [ -s /tmp/near.txt ]; then echo "run=yes" >> "$GITHUB_OUTPUT"; else echo "run=no" >> "$GITHUB_OUTPUT"; fi
+          else
+            echo "quick=no" >> "$GITHUB_OUTPUT"; echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'yes'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
 
       - name: Install
+        if: steps.gate.outputs.run == 'yes'
         run: pip install -r pipeline/requirements.txt
 
       - name: Import DraftKings contest standings
+        if: steps.gate.outputs.run == 'yes'
         working-directory: pipeline
         # A contest-standings-*.csv/.zip uploaded to practice/<game>/ or pipeline/data/ gets logged:
         # real ownership, the top 5 lineups as winners, and where our lineups would have placed.
         run: python contest_standings.py --auto || true
 
       - name: Build every game and the games list
+        if: steps.gate.outputs.run == 'yes'
         working-directory: pipeline
+        env:
+          QUICK: ${{ steps.gate.outputs.quick }}
         run: |
           # One game failing (say, nflverse hasn't posted it yet) must not stop the others.
           grep -v '^[[:space:]]*#' games.txt | sed 's/#.*//' | tr -d ' \t\r' | grep . | while read -r GAME; do
+            # Quick pregame runs only touch the games about to kick off.
+            if [ "$QUICK" = "yes" ] && ! grep -qx "$GAME" /tmp/near.txt; then continue; fi
             echo "::group::$GAME"
             # Grade finished games the morning after (does nothing until stats are posted).
             python grade_game.py --auto "$GAME" || true
@@ -61,6 +85,8 @@ jobs:
             if python build_hub.py --started "$GAME"; then echo "$GAME has kicked off; leaving it as is"; echo "::endgroup::"; continue; fi
             # Free DK salaries from FullTime Fantasy once DK posts the Showdown. Never fails the build.
             python fetch_salaries.py --game "$GAME" || true
+            # Auto-scratch: ESPN's live statuses (game-day inactives included). Never fails the build.
+            python fetch_status.py --game "$GAME" || true
             if python build_slate.py --game "$GAME" && python build_page.py --game "$GAME"; then
               echo "built $GAME"
               # Within 90 minutes of kickoff: lock the projections and the Winners' pattern lineup.
@@ -74,6 +100,7 @@ jobs:
           python build_tests_page.py
 
       - name: Commit if the page changed
+        if: steps.gate.outputs.run == 'yes'
         run: |
           git add index.html games tests.html pipeline/output practice
           git add -A pipeline/data   # standings exports get moved from pipeline/data into practice/<game>/
