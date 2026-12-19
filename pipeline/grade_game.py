@@ -307,11 +307,18 @@ def auto(game_id, max_age):
     # GitHub sometimes skips an hourly run, so the 90-minute window can be missed (SF @ LAC, 12/17).
     # Pages stop rebuilding at kickoff, so a run up to 10 hours after kickoff still finds the last
     # pre-kickoff projections in output/ and can freeze those.
-    if not frozen and kick - now <= timedelta(minutes=90) and now - kick < timedelta(hours=10):
+    # Inside the last 90 minutes the lock is refreshed on every run (every 15 minutes then) until
+    # kickoff, so the graded picks include the inactives, which come out right at 90 minutes.
+    before = now < kick
+    if kick - now <= timedelta(minutes=90) and (before or (not frozen and now - kick < timedelta(hours=10))):
         gdir.mkdir(parents=True, exist_ok=True)
-        (gdir / "projections_frozen.csv").write_bytes(src.read_bytes())
+        dst = gdir / "projections_frozen.csv"
+        if frozen and dst.read_bytes() == src.read_bytes():
+            print(f"auto: {game_id} lock unchanged")
+            return
+        dst.write_bytes(src.read_bytes())
         mins = int((kick - now).total_seconds() // 60)
-        print(f"auto: froze {game_id} ({mins} min before kickoff)" if mins > 0 else
+        print(f"auto: {'re-' if frozen else ''}froze {game_id} ({mins} min before kickoff)" if before else
               f"auto: froze {game_id} late ({-mins} min after kickoff) from the last pre-kickoff build")
         lock_pattern_lineup(game_id, df)
     elif frozen and not (gdir / "grade.json").exists() and now - kick >= timedelta(hours=10):

@@ -373,6 +373,35 @@ def build(args):
         if use_dk.any():
             print(f"  injury tags from the DK export: {int(use_dk.sum())} players")
 
+    # Auto-scratch: ESPN's live statuses (fetch_status.py) update through game day, including the
+    # inactive list 90 minutes before kickoff. Out there means out here, whatever the older
+    # reports said; Doubtful/Questionable only fill in where nothing current exists.
+    sp = OUT / f"{args.game}_status.json"
+    if sp.exists():
+        try:
+            rows = json.loads(sp.read_text()).get("players", [])
+        except Exception as e:
+            rows = []
+            print(f"  could not read {sp.name} ({e}); ignoring")
+        es = {norm_name(r["name"]) + "|" + r["team"]: r for r in rows}
+        keys = df.player.map(norm_name) + "|" + df.team
+        hit = keys.map(es)
+        is_out = hit.map(lambda r: isinstance(r, dict) and r["status"] == "Out")
+        is_tag = hit.map(lambda r: isinstance(r, dict) and r["status"] != "Out") & df.inj_current.ne("yes")
+        use = is_out | is_tag
+        for i in df.index[use]:
+            r = hit[i]
+            t = pd.Timestamp(r["updated"]).tz_convert("America/New_York") if r.get("updated") else None
+            when = f", {t.strftime('%a %-I:%M %p')} ET" if t is not None else ""
+            what = r["espn"] if r["espn"] and r["espn"] != r["status"] else ""
+            df.loc[i, "inj_status"] = r["status"]
+            df.loc[i, "inj_detail"] = "ESPN" + (f" {what}" if what else "") + \
+                (f": {r['detail']}" if r.get("detail") else "") + when
+            df.loc[i, "inj_report_week"] = week
+            df.loc[i, "inj_current"] = "yes"
+        if use.any():
+            print(f"  statuses from ESPN: {int(is_out.sum())} out, {int(is_tag.sum())} other tags")
+
     # --- DST rows
     dst_rows = []
     for team in teams:

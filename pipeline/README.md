@@ -22,6 +22,7 @@ Downloads are cached for 6 hours in `~/.cache/showdown-pipeline` (`--max-age-hou
 | Snap share | nflverse `snap_counts_<season>.csv` (from Pro Football Reference) | Yes | Yes | |
 | Red-zone and goal-line opportunities | nflverse play-by-play parquet | Yes | Yes | Carries + targets inside the 20 and inside the 10. |
 | Injury report | nflverse `injuries_<season>.csv` | Yes | Yes | Only as fresh as the league's practice reports (see timing below). |
+| **Game-day statuses and inactives (auto-scratch)** | ESPN's free league injury list (`fetch_status.py`) | Yes | Yes | One request covers all teams; writes `output/<game>_status.json`. Out, IR, suspended and the 90-minute inactive list (healthy scratches too) zero the projection and give the backup his bump. Inactive tags count only if posted within 4 hours of this kickoff, other tags within 8 days. From 3.5 hours before kickoff the Action runs every 15 minutes for that game, and the lock is refreshed on each run until kickoff. Replay test: `python fetch_status.py --game 2026_15_SF_LAC --json tests/espn_injuries_sf_lac.json`. |
 | Depth chart | nflverse `depth_charts_<season>.csv` (ESPN) | Yes | Yes | Updated daily. Decides who is in the table. |
 | **DraftKings salaries** | FullTime Fantasy's free DK page (`fetch_salaries.py`), or DraftKings → Export to CSV | Yes | **Yes** (FullTime), manual export optional | `fetch_salaries.py --game <id>` writes `data/DKSalaries_auto.csv` (FLEX + 1.5x CPT rows, real DK player IDs). Covers the ~20 fantasy-relevant players only. A manual `data/DKSalaries.csv` wins when its teams match the game. |
 | Outside projections | Any site, pasted as `data/projections.csv` (`name,team,proj`) | Varies | **No, manual, optional** | If present, used instead of the baseline. |
@@ -35,7 +36,9 @@ Downloads are cached for 6 hours in `~/.cache/showdown-pipeline` (`--max-age-hou
    on DraftKings, click **Export to CSV** on the lineup page, save it as `data/DKSalaries.csv`, rerun. Salary and value
    columns fill in, and anyone DK lists who is outside the depth-chart cut gets added with salary only.
 3. **After the final injury report** (for a Monday game, typically Saturday) and again on game day: rerun.
-   Players ruled Out on the current week's report get a projection of 0.
+   Players ruled Out on the current week's report get a projection of 0. On game day this is automatic:
+   ESPN's statuses (including the inactive list 90 minutes before kickoff) are pulled every 15 minutes
+   from 3.5 hours out.
 
 ## Columns worth knowing
 

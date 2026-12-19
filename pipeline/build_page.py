@@ -50,11 +50,20 @@ def main():
     # optional game-day notes: weather snapshot and extra things to check
     gpath = HERE / "output" / f"{a.game}_gameday.json"
     gameday = json.load(open(gpath)) if gpath.exists() else None
+    # auto-scratch: the last ESPN status check (fetch_status.py), shown on the Late news and
+    # Inactives steps so nobody has to wonder whether it ran
+    spath = HERE / "output" / f"{a.game}_status.json"
+    auto = None
+    if spath.exists():
+        st = json.loads(spath.read_text())
+        hit = keep[keep.inj_status.eq("Out") & keep.inj_detail.astype(str).str.startswith("ESPN")]
+        auto = dict(checked=st.get("checked"), source=st.get("source", "ESPN"),
+                    out=hit.sort_values("dk_pts_season_avg", ascending=False).player.tolist())
     data = dict(game=dict(id=a.game, home=home.team, away=away.team, homeName=TEAMS.get(home.team, home.team),
                           awayName=TEAMS.get(away.team, away.team), when=when, kickoff=ts.tz_localize("America/New_York").isoformat(), spread=v(home.spread), total=v(home.total),
                           homeImp=v(home.team_implied_total), awayImp=v(home.opp_implied_total),
                           asof=f"Data through week {int(home.data_through_week)}, depth chart as of {str(home.depth_chart_as_of)[:10]}."),
-                players=players, reasons=reasons, gameday=gameday, pattern=wp.derive(),
+                players=players, reasons=reasons, gameday=gameday, auto=auto, pattern=wp.derive(),
                 settings=json.loads((HERE / "settings.json").read_text()) if (HERE / "settings.json").exists() else {})
     # "built" is when the data last actually changed, so reruns with nothing new don't republish.
     GAMES.mkdir(exist_ok=True)

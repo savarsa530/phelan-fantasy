@@ -509,15 +509,21 @@ function renderGameday(){
   const watch = P.filter(p => !p.out && /^(quest|doubt)/i.test(p.inj || '') && wk(p) === curWk && p.proj >= 3).sort((a, b) => b.proj - a.proj);
   for (const f of fill) if (!watch.includes(f)) watch.push(f);
   const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+  // Auto-scratch: every 15 minutes from 3 hours out, the page checks ESPN's player statuses and
+  // takes anyone listed out (inactive, injured, suspended) out of the suggested lineups.
+  const au = DATA.auto || null, auAt = au && au.checked ? new Date(au.checked) : null;
+  const auLine = !auAt ? '' : `<p class="auto"><b>Checked automatically</b> ${esc(day(auAt))}, ${esc(tm(auAt))} ET (${esc(au.source || 'ESPN')}). ${
+    au.out && au.out.length ? `Taken out of the picks: ${au.out.map(esc).join(', ')}.` : 'Nobody in the player pool is listed out.'
+  } From 3 hours before kickoff this repeats every 15 minutes, so tap Refresh for the newest. Still glance at your own lineup on DraftKings before lock.</p>`;
   const steps = [
     {k: 'rep', l: 'Injury report', d: fin ? day(fin) : '1–2 days', t: fin ? 'afternoon' : 'before', at: fin || new Date(ko - 2 * 24 * H),
      x: `<p><b>Final injury report.</b> Teams post who is Out, Doubtful or Questionable. Anyone listed Out drops off this page on the next hourly update. ${link('https://www.nfl.com/injuries/', 'NFL injury report')}</p>`},
     {k: 'wind', l: 'Weather', d: day(ko), t: 'morning', at: new Date(ko - 10 * H),
      x: `<p><b>Weather check.</b> Wind over 15 mph or steady rain usually means fewer passing yards and harder long field goals.${gd.weather_link ? ' ' + link(gd.weather_link, 'Forecast') : ''}</p>`},
     {k: 'bino', l: 'Late news', d: day(ko).split(',')[0], t: tm(wx2), at: wx2,
-     x: `<p><b>Second weather look and late news:</b> illness, travel, or a coach calling a player a game-time decision.</p>`},
+     x: `<p><b>Second weather look and late news:</b> illness, travel, or a coach calling a player a game-time decision.</p>${auLine}`},
     {k: 'out', l: 'Inactives', d: day(ko).split(',')[0], t: tm(inact), at: inact, big: true,
-     x: `<p><b>The most important check.</b> Each team lists who isn't playing. If anyone in your lineup is inactive, tap <b>Mark out (late scratch)</b> on him and the suggested lineups rebuild without him.${local(inact)}</p>`},
+     x: `<p><b>The most important check.</b> Each team lists who isn't playing. This page now pulls that list on its own and drops anyone inactive from the suggested lineups. If someone slips through, tap <b>Mark out (late scratch)</b> on him and the lineups rebuild without him.${local(inact)}</p>${auLine}`},
     {k: 'lock', l: 'Lock', d: day(ko).split(',')[0], t: tm(ko), at: ko,
      x: `<p><b>Lineups lock at kickoff.</b> No changes after this.${local(ko)}</p>`},
   ];

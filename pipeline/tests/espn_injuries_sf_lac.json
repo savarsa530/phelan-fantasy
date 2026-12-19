@@ -1,0 +1,18 @@
+{"_about": "Trimmed copy of ESPN's league injury list (site.api.espn.com/apis/site/v2/sports/football/nfl/injuries), SF and LAC only, read 12/19 02:45Z. The INACTIVE rows dated 12/17 23:49-00:28Z are the real SF @ LAC inactive list (kickoff 12/18 01:15Z). Replay: python fetch_status.py --game 2026_15_SF_LAC --json tests/espn_injuries_sf_lac.json",
+"timestamp":"2026-12-19T02:45:56Z","injuries":[
+{"displayName":"Los Angeles Chargers","injuries":[
+{"status":"Active","date":"2026-12-19T00:59Z","athlete":{"displayName":"Oronde Gadsden","position":{"abbreviation":"TE"},"team":{"abbreviation":"LAC"}},"type":{"abbreviation":"A"},"details":{}},
+{"status":"Questionable","date":"2026-12-18T02:19Z","athlete":{"displayName":"Donte Jackson","position":{"abbreviation":"CB"},"team":{"abbreviation":"LAC"}},"type":{"abbreviation":"Q"},"details":{"type":"Hamstring","fantasyStatus":{"abbreviation":"QUESTIONABLE"}}},
+{"status":"Out","date":"2026-12-18T00:17Z","athlete":{"displayName":"Jake Browning","position":{"abbreviation":"QB"},"team":{"abbreviation":"LAC"}},"type":{"abbreviation":"O"},"details":{"type":"Coach's Decision","fantasyStatus":{"abbreviation":"INACTIVE"}}},
+{"status":"Out","date":"2026-12-17T23:50Z","athlete":{"displayName":"Tre' Harris","position":{"abbreviation":"WR"},"team":{"abbreviation":"LAC"}},"type":{"abbreviation":"O"},"details":{"type":"Back","fantasyStatus":{"abbreviation":"INACTIVE"}}},
+{"status":"Out","date":"2026-12-17T23:50Z","athlete":{"displayName":"Kimani Vidal","position":{"abbreviation":"RB"},"team":{"abbreviation":"LAC"}},"type":{"abbreviation":"O"},"details":{"type":"Knee - MCL","fantasyStatus":{"abbreviation":"INACTIVE"}}},
+{"status":"Out","date":"2026-12-17T23:50Z","athlete":{"displayName":"Kyu Blu Kelly","position":{"abbreviation":"CB"},"team":{"abbreviation":"LAC"}},"type":{"abbreviation":"O"},"details":{"type":"Coach's Decision","fantasyStatus":{"abbreviation":"INACTIVE"}}},
+{"status":"Active","date":"2026-12-17T23:50Z","athlete":{"displayName":"Travis Burke","position":{"abbreviation":"OT"},"team":{"abbreviation":"LAC"}},"type":{"abbreviation":"A"},"details":{}}]},
+{"displayName":"San Francisco 49ers","injuries":[
+{"status":"Out","date":"2026-12-19T00:26Z","athlete":{"displayName":"Deommodore Lenoir","position":{"abbreviation":"CB"},"team":{"abbreviation":"SF"}},"type":{"abbreviation":"O"},"details":{"type":"Knee - MCL","fantasyStatus":{"abbreviation":"INACTIVE"}}},
+{"status":"Questionable","date":"2026-12-18T21:57Z","athlete":{"displayName":"Deebo Samuel Sr.","position":{"abbreviation":"WR"},"team":{"abbreviation":"SF"}},"type":{"abbreviation":"Q"},"details":{"type":"Shoulder","fantasyStatus":{"abbreviation":"QUESTIONABLE"}}},
+{"status":"Injured Reserve","date":"2026-12-18T20:18Z","athlete":{"displayName":"De'Zhaun Stribling","position":{"abbreviation":"WR"},"team":{"abbreviation":"SF"}},"type":{"abbreviation":"IR"},"details":{"type":"Ankle","fantasyStatus":{"abbreviation":"IR"}}},
+{"status":"Out","date":"2026-12-18T00:28Z","athlete":{"displayName":"Jacob Cowing","position":{"abbreviation":"WR"},"team":{"abbreviation":"SF"}},"type":{"abbreviation":"O"},"details":{"type":"Coach's Decision","fantasyStatus":{"abbreviation":"INACTIVE"}}},
+{"status":"Out","date":"2026-12-17T23:59Z","athlete":{"displayName":"Brandin Cooks","position":{"abbreviation":"WR"},"team":{"abbreviation":"SF"}},"type":{"abbreviation":"O"},"details":{"type":"Coach's Decision","fantasyStatus":{"abbreviation":"INACTIVE"}}},
+{"status":"Out","date":"2026-12-17T23:49Z","athlete":{"displayName":"Kurtis Rourke","position":{"abbreviation":"QB"},"team":{"abbreviation":"SF"}},"type":{"abbreviation":"O"},"details":{"type":"Coach's Decision","fantasyStatus":{"abbreviation":"INACTIVE"}}}]}
+]}
