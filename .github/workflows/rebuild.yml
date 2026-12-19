@@ -27,6 +27,11 @@ on:
 permissions:
   contents: write
 
+# Steph's rule (12/19): every JavaScript action runs on Node 24. checkout and setup-python v7 already
+# do; this makes any action added later use Node 24 too.
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 concurrency:
   group: rebuild
   cancel-in-progress: false
