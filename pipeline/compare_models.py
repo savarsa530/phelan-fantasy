@@ -142,7 +142,7 @@ def main():
         ids = a.games
     else:
         lo, hi = (int(x) for x in a.weeks.split("-"))
-        g = pd.read_csv(bs.fetch("schedules/games.csv", 0, a.max_age_hours))
+        g = bs.load("games", a.season, a.max_age_hours)
         g = g[(g.season == a.season) & (g.game_type == "REG") & g.week.between(lo, hi) & g.home_score.notna()]
         ids = list(g.sort_values(["week", "gameday", "gametime"]).game_id)
     res, pp = run(ids, a.max_age_hours)

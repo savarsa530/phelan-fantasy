@@ -35,12 +35,11 @@ CAP = 50000
 
 def actual_points(game_id, max_age):
     season, week = int(game_id.split("_")[0]), int(game_id.split("_")[1])
-    games = pd.read_csv(bs.fetch("schedules/games.csv", 0, max_age))
+    games = bs.load("games", season, max_age)
     g = games[games.game_id == game_id].iloc[0]
     if pd.isna(g.home_score):
         sys.exit(f"{game_id} has no final score in nflverse yet. Try again tomorrow morning.")
-    stats = pd.read_csv(bs.fetch("stats_player/stats_player_week_{season}.csv", season, max_age),
-                        low_memory=False)
+    stats = bs.load("stats", season, max_age)
     s = stats[(stats.week == week) & (stats.season_type == "REG") & stats.team.isin([g.home_team, g.away_team])].copy()
     if s.empty:
         sys.exit(f"No player stats for week {week} yet. Try again later (max-age 0 forces a fresh download).")

@@ -11,7 +11,7 @@ python build_slate.py --game 2026_15_NE_KC            # build the table
 ```
 
 Output: `output/<game_id>_players.csv`, one row per player plus one row per DST.
-Downloads are cached for 6 hours in `~/.cache/showdown-pipeline` (`--max-age-hours` to change).
+nflverse tables load through `nflreadpy`, nflverse's official Python loader (same files as the R `nflverse` package), with a direct GitHub-release download as the fallback. Both are cached for 6 hours in `~/.cache/showdown-pipeline` (`--max-age-hours` to change).
 
 ## Sources
 

@@ -19,6 +19,7 @@ Output: output/<game_id>_players.csv  (one row per player + one per DST)
 Requires: pandas, pyarrow  (pip install pandas pyarrow)
 """
 import argparse
+import io
 import json
 import os
 import re
@@ -102,26 +103,53 @@ def fetch(rel, season, max_age_hours):
     return dest
 
 
-def load_all(season, max_age):
-    files = {
-        "games": "schedules/games.csv",
-        "stats": "stats_player/stats_player_week_{season}.csv",
-        "snaps": "snap_counts/snap_counts_{season}.csv",
-        "inj": "injuries/injuries_{season}.csv",
-        "depth": "depth_charts/depth_charts_{season}.csv",
-        "players": "players/players.csv",
-        "pbp": "pbp/play_by_play_{season}.parquet",
-    }
-    d = {}
-    for k, rel in files.items():
-        p = fetch(rel, season, max_age)
+# nflverse's official Python loader (nflreadpy) for each table; the direct release download above is the
+# fallback if nflreadpy isn't installed or a call fails. Both read the same nflverse files.
+NFLREADPY = {
+    "games": lambda nfl, season: nfl.load_schedules(),
+    "stats": lambda nfl, season: nfl.load_player_stats(season, summary_level="week"),
+    "snaps": lambda nfl, season: nfl.load_snap_counts(season),
+    "inj": lambda nfl, season: nfl.load_injuries(season),
+    "depth": lambda nfl, season: nfl.load_depth_charts(season),
+    "players": lambda nfl, season: nfl.load_players(),
+    "pbp": lambda nfl, season: nfl.load_pbp(season),
+}
+RELEASE_FILES = {
+    "games": "schedules/games.csv",
+    "stats": "stats_player/stats_player_week_{season}.csv",
+    "snaps": "snap_counts/snap_counts_{season}.csv",
+    "inj": "injuries/injuries_{season}.csv",
+    "depth": "depth_charts/depth_charts_{season}.csv",
+    "players": "players/players.csv",
+    "pbp": "pbp/play_by_play_{season}.parquet",
+}
+PBP_COLS = ["game_id", "week", "season_type", "posteam", "yardline_100", "play_type",
+            "rusher_player_id", "receiver_player_id"]
+
+
+def load(kind, season, max_age):
+    """One nflverse table as a pandas DataFrame, cached on disk for max_age hours."""
+    try:
+        import nflreadpy as nfl
+        from nflreadpy.config import update_config
+        update_config(cache_mode="filesystem", cache_dir=CACHE / "nflreadpy",
+                      cache_duration=int(max_age * 3600), verbose=False)
+        df = NFLREADPY[kind](nfl, season)
+        df = df.select(PBP_COLS) if kind == "pbp" else df
+        # match the direct-download route: same column types as reading the release CSV
+        out = df.to_pandas()
+        return out if kind == "pbp" else pd.read_csv(io.StringIO(out.to_csv(index=False)), low_memory=False)
+    except Exception as e:  # nflreadpy missing or a download failed: read the release file directly
+        if not isinstance(e, ImportError):
+            print(f"  nflreadpy could not load {kind} ({e}); downloading the release file instead")
+        p = fetch(RELEASE_FILES[kind], season, max_age)
         if p.suffix == ".parquet":
-            d[k] = pd.read_parquet(p, columns=["game_id", "week", "season_type", "posteam",
-                                               "yardline_100", "play_type",
-                                               "rusher_player_id", "receiver_player_id"])
-        else:
-            d[k] = pd.read_csv(p, low_memory=False)
-    return d
+            return pd.read_parquet(p, columns=PBP_COLS)
+        return pd.read_csv(p, low_memory=False)
+
+
+def load_all(season, max_age):
+    return {k: load(k, season, max_age) for k in NFLREADPY}
 
 
 # ---------------------------------------------------------------- scoring
@@ -564,7 +592,7 @@ def build(args):
 
 
 def list_week(args):
-    games = pd.read_csv(fetch("schedules/games.csv", 0, args.max_age_hours))
+    games = load("games", 0, args.max_age_hours)
     season = args.season or int(games.season.max())
     g = games[(games.season == season) & (games.week == args.list_week)]
     print(g[["game_id", "gameday", "weekday", "gametime", "away_team", "home_team",
