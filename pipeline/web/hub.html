@@ -78,15 +78,74 @@ a.mu{display:block}
 .more a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);text-decoration:none;font-weight:600}
 .note{color:var(--mute);font-size:14px;margin:10px 0 0}
 section+section{margin-top:28px}
+/* Scoreboard: how our lineups did against the real contests, over time */
+.board{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;margin-bottom:24px;
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
+--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--ref:light-dark(#8a9088,#6b7690);--grid:light-dark(#e4e7df,rgba(255,255,255,.07))}
+.board h2{margin:0 0 2px}
+.board .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+@media (max-width:480px){.tile{padding:8px 10px}.tile .v{font-size:22px}.tile .v.na{font-size:17px}}
+.tile{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tile .v{font:800 26px/1.1 var(--font-sans);font-variant-numeric:tabular-nums;display:block}
+.tile .v.na{font-size:18px;color:var(--mute)}
+.tile .k{font:700 12px/1.25 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tile .d{font-size:13px;color:var(--mute);display:block;margin-top:2px;line-height:1.3}
+.takeaways{margin:12px 0 4px;padding-left:20px;font-size:15px}.takeaways li{margin:4px 0}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:6px}
+.vbar h3{font:800 16px/1.2 var(--font-heading);margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:0 14px;min-height:36px;display:inline-grid;place-items:center;font:600 14px var(--font-sans);color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 2px;font-size:14px;list-style:none;padding:0}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none}
+.chartwrap{position:relative}
+.chartwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.chartwrap text{font:13px var(--font-sans);fill:var(--mute)}
+.chartwrap .lab{font-weight:700;fill:var(--ink)}
+.chartwrap .hit{fill:transparent;cursor:pointer}
+.chartwrap .hit:focus{outline:none}.chartwrap .hit:focus-visible,.chartwrap .hit.on{fill:light-dark(rgba(16,28,46,.05),rgba(255,255,255,.05))}
+.tip{position:absolute;z-index:5;pointer-events:none;max-width:min(340px,100%);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 24px -10px rgba(0,0,0,.45);}
+.tip b{font-family:var(--font-heading)}
+.vnote{color:var(--mute);font-size:13px;margin:6px 0 0}
+.board details{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+.board details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 15px var(--font-heading)}
+.tblwrap{overflow-x:auto}
+.board table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.board th,.board td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.board th:first-child,.board td:first-child{text-align:left}
+.board thead th{font:700 12px var(--font-heading);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.board tbody th{font-weight:700}
+.board .gamehd td{background:var(--raised);text-align:left;font-weight:700}
+.board .money td{text-align:left;color:var(--mute);font-size:13px}
+.board .gamehd td,.board .money td{white-space:normal}
+.chartwrap .tip svg{display:inline;width:12px;height:12px}
 </style>
 </head>
 <body>
 <header class="band hero"><div class="wrap">
   <span class="kicker">DraftKings Showdown &middot; Captain Mode</span>
   <h1>Pick your game</h1>
-  <p>Each game has its own picks and its own lineup. Your lineups save on this phone, so you can start one, leave, and come back.</p>
+  <p>How our picks are doing against the real contests is right below. Each game has its own picks and lineup, saved on this phone.</p>
 </div></header>
 <main class="band"><div class="wrap">
+  <section class="board" id="board" aria-labelledby="h-board" hidden>
+    <h2 id="h-board">How we're doing</h2>
+    <p class="sub" id="boardsub"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="vbar"><h3 id="vtitle"></h3>
+      <div class="seg" role="group" aria-label="What the chart shows">
+        <button type="button" data-view="behind" aria-pressed="true">Points behind</button>
+        <button type="button" data-view="top" aria-pressed="false">Finish</button>
+      </div></div>
+    <ul class="legend" id="legend"></ul>
+    <div class="chartwrap" id="chart"></div>
+    <p class="vnote" id="vnote"></p>
+    <ul class="takeaways" id="takes"></ul>
+    <details><summary>See every number</summary><div class="tblwrap" id="tbl"></div></details>
+  </section>
   <details class="how" id="how"><summary>New here? How this works</summary>
     <ol>
       <li><b>You pick 6 players from one game:</b> 1 Captain and 5 Flex, and together their DraftKings salaries have to fit under $50,000.</li>
@@ -199,6 +258,197 @@ function render(){
   document.getElementById('past').innerHTML = past.map(r => card(r.g, r.st)).join('');
   if (HUB && HUB.built) document.getElementById('built').textContent = 'Games list updated ' + new Date(HUB.built).toLocaleString([], {weekday: 'short', hour: 'numeric', minute: '2-digit'}) + '. Picks inside each game refresh every hour.';
 }
+/* ---------- Scoreboard ---------- */
+// Fixed colors and marker shapes per line, so a name always keeps its look as lines are added.
+const SERIES = [
+  {k: 'Model', name: 'Model pick', short: 'Model', c: 'var(--s1)', shape: 'circle', dash: '6 4', what: 'the lineup with the highest projected points on the page'},
+  {k: "Winners' pattern", name: "Winners' pattern test", short: 'Pattern test', c: 'var(--s2)', shape: 'square', dash: '2 4', what: 'the lineup built only from what past winners did'},
+  {k: 'Steph', name: 'Steph', c: 'var(--s3)', shape: 'diamond', dash: '', what: 'the lineup Steph entered'},
+  {k: 'Nicole', name: 'Nicole', c: 'var(--s4)', shape: 'triangle', dash: '', what: 'the lineup Nicole entered'},
+];
+const EXTRA = ['var(--s5)', 'var(--s6)'];
+let VIEW = 'behind';
+const num = (n, d = 1) => (+n).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d});
+const int = n => (+n).toLocaleString('en-US');
+const dollars = n => '$' + (+n).toLocaleString('en-US', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+function seriesList(rec){
+  const seen = new Set(); rec.forEach(c => Object.keys(c.lines).forEach(k => seen.add(k)));
+  const out = SERIES.filter(s => seen.has(s.k));
+  let i = 0;
+  [...seen].filter(k => !SERIES.some(s => s.k === k)).forEach(k => {
+    if (i < EXTRA.length) out.push({k, name: k, c: EXTRA[i], shape: ['circle', 'square'][i], dash: '', what: `the lineup ${k} entered`});
+    i++;
+  });
+  return out;
+}
+function shape(s, x, y, r = 5){
+  const st = `fill="${s.c}" stroke="var(--card)" stroke-width="2"`;
+  if (s.shape === 'square') return `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="1.5" ${st}/>`;
+  if (s.shape === 'diamond') return `<path d="M${x} ${y - r * 1.3}L${x + r * 1.3} ${y}L${x} ${y + r * 1.3}L${x - r * 1.3} ${y}Z" ${st}/>`;
+  if (s.shape === 'triangle') return `<path d="M${x} ${y - r * 1.3}L${x + r * 1.2} ${y + r}L${x - r * 1.2} ${y + r}Z" ${st}/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`;
+}
+const val = (c, ln) => VIEW === 'behind' ? ln.behind : ln.top;
+const fmtVal = v => VIEW === 'behind' ? `${num(v)} pts behind` : `top ${Math.round(v)}%`;
+function drawChart(rec, ser){
+  const box = document.getElementById('chart');
+  const W = Math.max(300, Math.min(840, box.clientWidth || 600)), H = W < 480 ? 250 : 280;
+  const m = {t: 26, r: W < 480 ? 92 : 120, b: 42, l: 40};
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  // Reference: the median entry (half the field scored more). In "Finish" view that's 50% by definition.
+  const refs = rec.map(c => VIEW === 'behind' ? (c.cuts.median_score != null ? +(c.win - c.cuts.median_score).toFixed(2) : null) : 50);
+  const vals = rec.flatMap(c => ser.map(s => c.lines[s.k] ? val(c, c.lines[s.k]) : null)).concat(refs).filter(v => v != null);
+  let max = VIEW === 'behind' ? Math.max(10, ...vals) : 100;
+  const step = VIEW === 'behind' ? (max > 60 ? 20 : 10) : 25;
+  max = Math.ceil(max / step) * step;
+  const y = v => m.t + (v / max) * ph;                       // 0 = winner, at the top: up is better
+  const n = rec.length, x = i => m.l + (n === 1 ? pw / 2 : (i / (n - 1)) * pw);
+  let g = '';
+  for (let v = 0; v <= max; v += step){
+    g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/>`;
+    g += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${VIEW === 'behind' ? v : v + '%'}</text>`;
+  }
+  g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  g += `<text x="${m.l}" y="${m.t - 10}" class="lab">${VIEW === 'behind' ? '🏆 Winning score' : '🏆 1st place'}</text>`;
+  rec.forEach((c, i) => {
+    const a = i === 0 && n > 1 ? 'start' : i === n - 1 && n > 1 ? 'end' : 'middle';
+    g += `<text x="${x(i)}" y="${H - m.b + 20}" text-anchor="${a}" class="lab">${esc(c.label)}</text>`;
+    g += `<text x="${x(i)}" y="${H - m.b + 36}" text-anchor="${a}">Wk ${c.week}${pw / Math.max(1, n - 1) > 230 || n === 1 ? ' · ' + int(c.entries) + ' entries' : ''}</text>`;
+  });
+  // median reference line
+  const rp = refs.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean);
+  if (rp.length) g += `<path d="M${rp.map(p => p.join(' ')).join('L')}" fill="none" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/>`;
+  const labels = [];
+  if (rp.length) labels.push({y: rp[rp.length - 1][1], x: rp[rp.length - 1][0], txt: 'Median', ref: true});
+  let hits = '';
+  ser.forEach(s => {
+    const pts = rec.map((c, i) => c.lines[s.k] ? {i, c, ln: c.lines[s.k], X: x(i), Y: y(val(c, c.lines[s.k]))} : null).filter(Boolean);
+    if (!pts.length) return;
+    // join only consecutive contests; a gap means that lineup didn't exist that week
+    let d = '';
+    pts.forEach((p, j) => { d += (j && pts[j - 1].i === p.i - 1 ? 'L' : 'M') + p.X + ' ' + p.Y; });
+    g += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}/>`;
+    pts.forEach(p => {
+      g += shape(s, p.X, p.Y);
+    });
+    const last = pts[pts.length - 1];
+    labels.push({y: last.Y, x: last.X, txt: s.short || s.name, c: s.c});
+  });
+  const half = n === 1 ? pw / 2 : pw / (n - 1) / 2;
+  rec.forEach((c, i) => {
+    const desc = ser.filter(s => c.lines[s.k]).map(s => `${s.name} ${num(c.lines[s.k].pts, 2)} points, finished ${int(c.lines[s.k].place)}`).join('; ');
+    hits += `<rect class="hit" x="${Math.max(m.l - 20, x(i) - half)}" y="${m.t - 8}" width="${Math.min(2 * half, pw + 40)}" height="${ph + 16}" tabindex="0" role="img" data-c="${esc(c.id)}" aria-label="${esc(c.label)}, winner ${num(c.win, 2)}: ${esc(desc)}"/>`;
+  });
+  // direct labels at each line's last point, nudged apart so they never overlap
+  // (overlapping labels form a cluster that is centered on its points, then clusters merge until none overlap)
+  labels.sort((a, b) => a.y - b.y);
+  const GAP = 16;
+  let cl = labels.map(L => ({items: [L], y0: L.y}));
+  const top = c => c.mid - (c.items.length - 1) * GAP / 2;
+  cl.forEach(c => c.mid = c.y0);
+  for (let moved = true; moved;){
+    moved = false;
+    for (let k = 1; k < cl.length; k++){
+      const a = cl[k - 1], b = cl[k];
+      if (top(b) - (top(a) + (a.items.length - 1) * GAP) < GAP){
+        const items = a.items.concat(b.items);
+        const mid = items.reduce((t, L) => t + L.y, 0) / items.length;
+        cl.splice(k - 1, 2, {items, mid}); moved = true; break;
+      }
+    }
+  }
+  cl.forEach(c => c.items.forEach((L, j) => { L.ly = top(c) + j * GAP; }));
+  labels.forEach(L => { g += `<text x="${m.l + pw + 12}" y="${L.ly + 4}" class="${L.ref ? '' : 'lab'}">${esc(L.txt)}</text>`; });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${VIEW === 'behind' ? 'Points behind the winning score' : 'Where each lineup finished'}, by contest">${g}${hits}</svg><div class="tip" id="tip" hidden></div>`;
+}
+function showTip(el){
+  const rec = HUB.record, c = rec.find(r => r.id === el.dataset.c);
+  if (!c) return;
+  document.querySelectorAll('.hit.on').forEach(h => h.classList.remove('on')); el.classList.add('on');
+  const ser = seriesList(rec).filter(s => c.lines[s.k]).sort((a, b) => c.lines[b.k].pts - c.lines[a.k].pts);
+  const tip = document.getElementById('tip');
+  tip.innerHTML = `<b>${esc(c.label)}</b> · ${int(c.entries)} entries<br>Winner ${num(c.win, 2)} pts` +
+    ser.map(s => `<br>${shapeIcon(s)} ${esc(s.name)}: ${num(c.lines[s.k].pts, 2)} · place ${int(c.lines[s.k].place)} (top ${Math.round(c.lines[s.k].top)}%)`).join('');
+  tip.hidden = false;
+  const box = document.getElementById('chart').getBoundingClientRect(), r = el.getBoundingClientRect();
+  let left = r.left - box.left + r.width / 2 - tip.offsetWidth / 2;
+  left = Math.max(0, Math.min(box.width - tip.offsetWidth, left));
+  tip.style.left = left + 'px'; tip.style.top = '28px';
+}
+const shapeIcon = s => `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px">${shape(s, 6, 6, 4)}</svg>`;
+function hideTip(){ const t = document.getElementById('tip'); if (t) t.hidden = true; document.querySelectorAll('.hit.on').forEach(h => h.classList.remove('on')); }
+function renderBoard(){
+  const rec = (HUB && HUB.record) || [];
+  const sec = document.getElementById('board');
+  if (!rec.length){ sec.hidden = true; return; }
+  sec.hidden = false;
+  const ser = seriesList(rec);
+  document.getElementById('boardsub').textContent = `${rec.length} graded contest${rec.length === 1 ? '' : 's'}, scored against DraftKings' final standings. Machine picks and people's picks are kept apart.`;
+  // money
+  const mon = rec.flatMap(c => c.money.map(mm => ({...mm, c})));
+  const paid = mon.reduce((a, mm) => a + (mm.fee || 0), 0);
+  const logged = mon.filter(mm => mm.won != null), won = logged.reduce((a, mm) => a + mm.won, 0);
+  const allLogged = mon.length && logged.length === mon.length;
+  const cashes = logged.filter(mm => mm.won > 0).length;
+  const fields = rec.map(c => c.entries).filter(Boolean);
+  const people = [...new Set(mon.map(mm => mm.player))];
+  const perPerson = people.map(p => `${p} ${dollars(mon.filter(mm => mm.player === p).reduce((a, mm) => a + (mm.fee || 0), 0))}`).join(' · ');
+  const tiles = [
+    {k: 'Contests', v: int(rec.length), d: `${mon.length} entries by us`},
+    {k: 'Field size', v: fields.length ? (Math.min(...fields) === Math.max(...fields) ? int(fields[0]) : `${int(Math.min(...fields))}–${int(Math.max(...fields))}`) : '—', d: 'entries per contest'},
+    {k: 'Paid in', v: dollars(paid), d: perPerson || 'no entry fees logged'},
+    allLogged ? {k: 'Won', v: dollars(won), d: `${cashes} of ${mon.length} entries cashed · net ${won - paid < 0 ? '−' : '+'}${dollars(Math.abs(won - paid))}`}
+              : {k: 'Won', v: logged.length ? dollars(won) + '+' : 'Not logged', na: !logged.length, d: `${mon.length - logged.length} of ${mon.length} entries still need a result`},
+  ];
+  document.getElementById('tiles').innerHTML = tiles.map(t => `<div class="tile"><span class="k">${esc(t.k)}</span><span class="v${t.na ? ' na' : ''}">${esc(t.v)}</span><span class="d">${esc(t.d)}</span></div>`).join('');
+  // plain-words takeaways
+  const takes = [];
+  let best = null;
+  rec.forEach(c => Object.entries(c.lines).forEach(([k, ln]) => { if (!best || ln.top < best.ln.top) best = {k, ln, c}; }));
+  if (best){ const s = ser.find(z => z.k === best.k); takes.push(`Best finish so far: <b>${esc(s ? s.name : best.k)}</b> in ${esc(best.c.label)}, ${int(best.ln.place)} of ${int(best.c.entries)} (top ${Math.round(best.ln.top)}%), ${num(best.ln.behind)} points behind the winner.`); }
+  ser.filter(s => s.k !== 'Model').forEach(s => {
+    const both = rec.filter(c => c.lines[s.k] && c.lines.Model);
+    if (!both.length) return;
+    const beat = both.filter(c => c.lines[s.k].pts > c.lines.Model.pts).length;
+    takes.push(`${esc(s.name)} beat the model pick in <b>${beat} of ${both.length}</b> contest${both.length === 1 ? '' : 's'}.`);
+  });
+  const cut10 = rec.filter(c => Object.values(c.lines).some(ln => ln.top <= 10)).length;
+  takes.push(cut10 ? `A lineup of ours reached the top 10% in ${cut10} contest${cut10 === 1 ? '' : 's'}.` : `None of our lineups has reached the top 10% yet. That's roughly where big tournaments start paying.`);
+  if (rec.length < 6) takes.push(`With ${rec.length} contest${rec.length === 1 ? '' : 's'}, any pattern here is a hint, not proof. It gets meaningful after about 10.`);
+  document.getElementById('takes').innerHTML = takes.map(t => `<li>${t}</li>`).join('');
+  document.getElementById('vtitle').textContent = VIEW === 'behind' ? 'Points behind the winning score' : 'Where each lineup finished';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === VIEW)));
+  document.getElementById('legend').innerHTML = ser.map(s => `<li><svg width="30" height="14" aria-hidden="true"><line x1="1" x2="29" y1="7" y2="7" stroke="${s.c}" stroke-width="2"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}/>${shape(s, 15, 7, 4)}</svg>${esc(s.name)}</li>`).join('')
+    + `<li><svg width="30" height="14" aria-hidden="true"><line x1="1" x2="29" y1="7" y2="7" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/></svg>Median entry</li>`;
+  document.getElementById('vnote').textContent = VIEW === 'behind'
+    ? 'Higher on the chart is better: the top line is the winning score. Games score differently (the winner had 92 in one and 146 in another), so tap Finish to compare across games fairly. Tap a game on the chart for details.'
+    : 'Higher is better: top 10% means only 1 in 10 entries scored more. The median entry is always at 50%. Tap a game on the chart for details.';
+  drawChart(rec, ser);
+  // table view: every number, by contest
+  let t = '<table><thead><tr><th scope="col">Lineup</th><th scope="col">Points</th><th scope="col">Behind</th><th scope="col">Place</th><th scope="col">Top %</th></tr></thead><tbody>';
+  rec.slice().reverse().forEach(c => {
+    t += `<tr class="gamehd"><td colspan="5">${esc(c.label)}${c.final ? ' · ' + esc(c.final) : ''} · Week ${c.week} · ${int(c.entries)} entries · winner ${num(c.win, 2)}</td></tr>`;
+    ser.filter(s => c.lines[s.k]).forEach(s => { const ln = c.lines[s.k];
+      t += `<tr><th scope="row">${esc(s.name)}</th><td>${num(ln.pts, 2)}</td><td>${num(ln.behind)}</td><td>${int(ln.place)}</td><td>${Math.round(ln.top)}%</td></tr>`; });
+    if (c.cuts.median_score != null) t += `<tr><th scope="row">Median entry</th><td>${num(c.cuts.median_score, 2)}</td><td>${num(c.win - c.cuts.median_score)}</td><td>${int(Math.round(c.entries / 2))}</td><td>50%</td></tr>`;
+    if (c.cuts.top10pct_score != null) t += `<tr><th scope="row">Score to make top 10%</th><td>${num(c.cuts.top10pct_score, 2)}</td><td>${num(c.win - c.cuts.top10pct_score)}</td><td>${int(Math.round(c.entries / 10))}</td><td>10%</td></tr>`;
+    if (c.money.length) t += `<tr class="money"><td colspan="5">Money: ${c.money.map(mm => `${esc(mm.player)} paid ${mm.fee != null ? dollars(mm.fee) : '?'}, won ${mm.won != null ? dollars(mm.won) : 'not logged'}`).join(' · ')}</td></tr>`;
+  });
+  t += '</tbody></table><p class="vnote">Money comes from practice/money.csv in the repo: one row per entry, with what it cost and what it won. Everything else comes from the contest standings file uploaded after each game.</p>';
+  document.getElementById('tbl').innerHTML = t;
+}
+document.addEventListener('click', e => {
+  const v = e.target.closest('.seg button[data-view]');
+  if (v){ VIEW = v.dataset.view; renderBoard(); return; }
+  const h = e.target.closest('.hit'); if (h){ showTip(h); return; }
+  if (!e.target.closest('.tip')) hideTip();
+});
+document.addEventListener('pointerover', e => { const h = e.target.closest && e.target.closest('.hit'); if (h) showTip(h); });
+document.addEventListener('pointerout', e => { if (e.target.closest && e.target.closest('.hit') && e.pointerType === 'mouse') hideTip(); });
+document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('hit')) showTip(e.target); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(renderBoard, 150); });
+renderBoard();
 render();
 setInterval(render, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });

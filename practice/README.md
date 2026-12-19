@@ -41,6 +41,20 @@ salary files) or to `practice/<game id>/`. The hourly rebuild (`pipeline/contest
 A file saved while the game is still on (anyone with time left) is skipped: only the final standings count.
 Run it by hand with `python pipeline/contest_standings.py <file> [--game <id>]`.
 
+## Money: what we paid and what we won (`money.csv`)
+
+The home page scoreboard ("How we're doing") tallies entry fees and winnings from `practice/money.csv`, one row
+per real entry. DraftKings' standings file doesn't include prize money, so this part is typed in by hand:
+
+```
+game_id,player,contest_id,entry_fee,won,note
+2026_15_SF_LAC,Nicole,198824629,1,0,
+```
+
+Leave `won` empty until you know it (the page shows "Not logged"); put `0` for an entry that didn't cash. A free
+ticket is `entry_fee` 0 with a note. Everything else on the scoreboard (field size, winning score, each lineup's
+points and place) comes from the contest standings upload above, so nothing else needs typing.
+
 ## What gets measured
 
 | Measure | What it tells us | Good looks like |
