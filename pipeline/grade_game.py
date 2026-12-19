@@ -175,6 +175,13 @@ def grade(game_id, proj, max_age, note=""):
         "",
         "Biggest misses:",
     ]
+    if "proj_events" in graded and graded.proj_events.notna().any():
+        # scoring-event model (event_model.py), graded beside the pick model; not used for picks unless
+        # settings.json event_model.use_for_picks is on
+        ev = graded.proj_events.fillna(0)
+        lines.insert(lines.index("Biggest misses:") - 1,
+                     f"- Scoring-event model: MAE {(graded.actual - ev).abs().mean():.1f}, rank agreement "
+                     f"{ev.rank().corr(graded.actual.rank()):.2f} (compare with the line above)")
     graded["err"] = graded.actual - graded.proj_used
     for _, r in graded.reindex(graded.err.abs().sort_values(ascending=False).index).head(5).iterrows():
         lines.append(f"- {r.player} ({r.team} {r.pos}): projected {r.proj_used:.1f}, scored {r.actual:.1f}")

@@ -37,6 +37,27 @@ Downloads are cached for 6 hours in `~/.cache/showdown-pipeline` (`--max-age-hou
 3. **After the final injury report** (for a Monday game, typically Saturday) and again on game day: rerun.
    Players ruled Out on the current week's report get a projection of 0.
 
+## Scoring-event projection (`event_model.py`)
+
+A second projection built the way serious projections are: for every DraftKings scoring type, the expected
+number of times it happens x its points, added up. The counts come from the player's own stats, by position
+(QB: pass attempts, completion rate, yards per completion, interception rate, carries; RB: carry share,
+goal-line carries, yards per carry, targets; WR/TE: target share, red-zone targets, catch rate, yards per
+catch; K: the team's expected field goals and extra points; DST: sacks, takeaways and the points-allowed
+tier, half from the defense, half from the opposing offense), the team's expected volume (nudged by the
+spread and implied total), and touchdowns from the Vegas implied total. Small samples are pulled toward the
+league average. The game is simulated 5,000 times to get a range, not just an average.
+
+Columns: `proj_events` (average), `floor_events` / `ceil_events` (15th / 85th percentile),
+`p100_events` (chance of a 100-yard or 300-passing-yard bonus), expected counts (`ev_targets`,
+`ev_carries`, `ev_pass_att`, `ev_tds`) and the points by scoring type (`ev_yards_pts`, `ev_catch_pts`,
+`ev_td_pts`, `ev_bonus_pts`, `ev_neg_pts`, `ev_kick_pts`, `ev_def_pts`).
+
+Switches in `settings.json` -> `event_model`: `on` writes the columns; `use_for_picks` makes the pages and
+lineups use it instead of the baseline (off until it proves itself on live games). `grade_game.py` grades it
+beside the pick model, and `python compare_models.py --weeks 10-15` rebuilds finished games and compares
+the two (writes `practice/model_compare_latest.md`; the 12/18 first look is `practice/model_compare.md`).
+
 ## Columns worth knowing
 
 - `proj_baseline`: a deliberately simple, transparent number: 60% last-4-games DK average + 40% season

@@ -30,6 +30,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import event_model
+
 BASE = "https://github.com/nflverse/nflverse-data/releases/download"
 HERE = Path(__file__).resolve().parent
 CACHE = Path(os.environ.get("SHOWDOWN_CACHE", Path.home() / ".cache" / "showdown-pipeline"))
@@ -438,6 +440,29 @@ def build(args):
     proj = proj + df.bump_pts
     df["proj_baseline"] = proj.round(2)
 
+    # --- scoring-event projection (event_model.py): expected count of each DK scoring type x its points,
+    # simulated for a spread. A separate column so it can be graded against the baseline.
+    ev_cfg = SETTINGS.get("event_model", {})
+    ev_cols = ["proj_events", "floor_events", "ceil_events", "p100_events", "ev_targets", "ev_carries",
+               "ev_pass_att", "ev_tds", "ev_yards_pts", "ev_catch_pts", "ev_td_pts", "ev_bonus_pts",
+               "ev_neg_pts", "ev_kick_pts", "ev_def_pts"]
+    if ev_cfg.get("on"):
+        ev = event_model.project_game(df, stats, pbp, games, tscore, teams, week, season, args.lookback,
+                                      out, SETTINGS, seed=ev_cfg.get("seed", 7))
+        df[ev_cols] = ev[ev_cols]
+        # same backup bump as the baseline, sized off the event projection
+        ev_pre = pd.Series(np.nan, index=df.index)
+        ev_all = event_model.project_game(df, stats, pbp, games, tscore, teams, week, season, args.lookback,
+                                          pd.Series(False, index=df.index), SETTINGS,
+                                          seed=ev_cfg.get("seed", 7)).proj_events if out.any() else df.proj_events
+        ev_pre[:] = ev_all
+        ev_bump, _ = backup_bump(df, ev_pre, out)
+        df["proj_events"] = (df.proj_events + ev_bump).round(2)
+        df["ceil_events"] = (df.ceil_events + ev_bump).round(2)
+    else:
+        for c in ev_cols:
+            df[c] = np.nan
+
     flags = []
     for idx, r in df.iterrows():
         f = []
@@ -472,9 +497,12 @@ def build(args):
         df.loc[is_dst, "_k"] = df.team + "dst|" + df.team
         df["proj_external"] = df._k.map(dict(zip(pj._k, pj.proj)))
         print(f"  outside projections matched: {df.proj_external.notna().sum()} of {len(pj)}")
-    df["proj_used"] = df.proj_external.fillna(df.proj_baseline)
+    use_ev = ev_cfg.get("on") and ev_cfg.get("use_for_picks") and df.proj_events.notna().any()
+    df["proj_used"] = df.proj_external.fillna(df.proj_events if use_ev else df.proj_baseline)
     df["proj_cpt"] = (df.proj_used * 1.5).round(2)
     df["ceil"] = ceiling(df.proj_used, df.dk_pts_lN_max, df.pos)
+    if use_ev:
+        df["ceil"] = df.ceil_events.where(df.proj_external.isna() & df.ceil_events.notna(), df.ceil)
 
     # --- optional: DraftKings salaries
     for c in ["dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt"]:
@@ -515,6 +543,9 @@ def build(args):
             "inj_status", "inj_detail", "practice", "inj_report_week", "inj_current",
             "dk_salary_flex", "dk_salary_cpt", "dk_id_flex", "dk_id_cpt",
             "proj_baseline", "proj_external", "proj_used", "proj_cpt", "ceil", "bump_pts", "fill_for",
+            "proj_events", "floor_events", "ceil_events", "p100_events", "ev_targets", "ev_carries",
+            "ev_pass_att", "ev_tds", "ev_yards_pts", "ev_catch_pts", "ev_td_pts", "ev_bonus_pts",
+            "ev_neg_pts", "ev_kick_pts", "ev_def_pts",
             "value_flex", "value_cpt",
             "spread", "total", "team_implied_total", "opp_implied_total", "moneyline", "team_avg_pts_scored",
             "games_season", "games_lN", "last_week_played", "snap_pct_lN", "snap_pct_last",
