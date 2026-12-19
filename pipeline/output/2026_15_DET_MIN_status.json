@@ -1,0 +1,124 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-19T03:04:29Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Blake Miller",
+   "team": "DET",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-15T00:49Z"
+  },
+  {
+   "name": "Chuck Clark",
+   "team": "DET",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Suspension",
+   "detail": "Suspension",
+   "updated": "2026-12-17T00:24Z"
+  },
+  {
+   "name": "DeAndre Carter",
+   "team": "DET",
+   "pos": "WR",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Abdomen",
+   "updated": "2026-12-19T00:50Z"
+  },
+  {
+   "name": "Devin Cochran",
+   "team": "DET",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-17T01:49Z"
+  },
+  {
+   "name": "Ennis Rakestraw Jr.",
+   "team": "DET",
+   "pos": "CB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Shoulder",
+   "updated": "2026-12-19T02:39Z"
+  },
+  {
+   "name": "Giovanni Manu",
+   "team": "DET",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-19T02:42Z"
+  },
+  {
+   "name": "Isiah Pacheco",
+   "team": "DET",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Ankle",
+   "updated": "2026-12-18T20:52Z"
+  },
+  {
+   "name": "Sione Vaki",
+   "team": "DET",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Concussion",
+   "updated": "2026-12-18T20:54Z"
+  },
+  {
+   "name": "Thomas Harper",
+   "team": "DET",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Ankle",
+   "updated": "2026-12-19T00:53Z"
+  },
+  {
+   "name": "Tyler Lacy",
+   "team": "DET",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Shoulder",
+   "updated": "2026-12-19T02:33Z"
+  },
+  {
+   "name": "Andrew Van Ginkel",
+   "team": "MIN",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Shoulder",
+   "updated": "2026-12-15T22:47Z"
+  },
+  {
+   "name": "Gavin Bartholomew",
+   "team": "MIN",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee - MCL",
+   "updated": "2026-12-15T22:51Z"
+  },
+  {
+   "name": "T.J. Hockenson",
+   "team": "MIN",
+   "pos": "TE",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Illness",
+   "updated": "2026-12-18T19:16Z"
+  }
+ ]
+}

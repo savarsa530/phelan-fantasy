@@ -1,0 +1,142 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-19T03:05:46Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Aaron Banks",
+   "team": "GB",
+   "pos": "G",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Elbow",
+   "updated": "2026-12-19T02:49Z"
+  },
+  {
+   "name": "Brandon Cisse",
+   "team": "GB",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Ankle",
+   "updated": "2026-12-15T19:55Z"
+  },
+  {
+   "name": "Collin Oliver",
+   "team": "GB",
+   "pos": "DE",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Calf",
+   "updated": "2026-12-19T02:48Z"
+  },
+  {
+   "name": "Josh Whyle",
+   "team": "GB",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Concussion",
+   "updated": "2026-12-14T21:52Z"
+  },
+  {
+   "name": "Kamal Hadden",
+   "team": "GB",
+   "pos": "CB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Hamstring",
+   "updated": "2026-12-18T22:02Z"
+  },
+  {
+   "name": "Karl Brooks",
+   "team": "GB",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-18T19:47Z"
+  },
+  {
+   "name": "Skyy Moore",
+   "team": "GB",
+   "pos": "WR",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Ribs",
+   "updated": "2026-12-19T01:31Z"
+  },
+  {
+   "name": "Tucker Kraft",
+   "team": "GB",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee - MCL",
+   "updated": "2026-12-17T16:58Z"
+  },
+  {
+   "name": "Warren Brinson",
+   "team": "GB",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Groin",
+   "updated": "2026-12-19T02:45Z"
+  },
+  {
+   "name": "Chris Johnson",
+   "team": "MIA",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Shoulder",
+   "updated": "2026-12-14T20:19Z"
+  },
+  {
+   "name": "Chukwuebuka Godrick",
+   "team": "MIA",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Elbow",
+   "updated": "2026-12-15T01:43Z"
+  },
+  {
+   "name": "Dante Trader Jr.",
+   "team": "MIA",
+   "pos": "S",
+   "status": "Doubtful",
+   "espn": "Doubtful",
+   "detail": "Groin",
+   "updated": "2026-12-19T01:08Z"
+  },
+  {
+   "name": "Malik Willis",
+   "team": "MIA",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Groin",
+   "updated": "2026-12-18T21:16Z"
+  },
+  {
+   "name": "Ollie Gordon II",
+   "team": "MIA",
+   "pos": "RB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Ankle",
+   "updated": "2026-12-18T21:17Z"
+  },
+  {
+   "name": "Zayne Anderson",
+   "team": "MIA",
+   "pos": "S",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Neck",
+   "updated": "2026-12-18T21:19Z"
+  }
+ ]
+}

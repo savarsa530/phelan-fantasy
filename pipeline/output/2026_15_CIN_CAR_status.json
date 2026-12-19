@@ -1,0 +1,97 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-19T03:04:51Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Damien Lewis",
+   "team": "CAR",
+   "pos": "G",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Ankle",
+   "updated": "2026-12-19T02:11Z"
+  },
+  {
+   "name": "Darren Waller",
+   "team": "CAR",
+   "pos": "TE",
+   "status": "Doubtful",
+   "espn": "Doubtful",
+   "detail": "Knee",
+   "updated": "2026-12-18T18:03Z"
+  },
+  {
+   "name": "Devin Lloyd",
+   "team": "CAR",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Groin",
+   "updated": "2026-12-15T15:42Z"
+  },
+  {
+   "name": "Feleipe Franks",
+   "team": "CAR",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Wrist",
+   "updated": "2026-12-18T22:15Z"
+  },
+  {
+   "name": "Ikem Ekwonu",
+   "team": "CAR",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-19T02:07Z"
+  },
+  {
+   "name": "Jaycee Horn",
+   "team": "CAR",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Quadriceps",
+   "updated": "2026-12-18T22:20Z"
+  },
+  {
+   "name": "Patrick Jones II",
+   "team": "CAR",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Ankle",
+   "updated": "2026-12-19T01:47Z"
+  },
+  {
+   "name": "Xavier Legette",
+   "team": "CAR",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee",
+   "updated": "2026-12-17T17:28Z"
+  },
+  {
+   "name": "Oren Burks",
+   "team": "CIN",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Groin",
+   "updated": "2026-12-17T00:17Z"
+  },
+  {
+   "name": "Samaje Perine",
+   "team": "CIN",
+   "pos": "RB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Hip",
+   "updated": "2026-12-18T17:44Z"
+  }
+ ]
+}

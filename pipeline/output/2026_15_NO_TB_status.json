@@ -1,0 +1,106 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-19T03:05:02Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Barion Brown",
+   "team": "NO",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-19T00:17Z"
+  },
+  {
+   "name": "Isaiah Stalbird",
+   "team": "NO",
+   "pos": "LB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Illness",
+   "updated": "2026-12-16T23:08Z"
+  },
+  {
+   "name": "Jalen Moreno-Cropper",
+   "team": "NO",
+   "pos": "WR",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Concussion",
+   "updated": "2026-12-19T02:01Z"
+  },
+  {
+   "name": "Kaden Elliss",
+   "team": "NO",
+   "pos": "LB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Hamstring",
+   "updated": "2026-12-19T00:22Z"
+  },
+  {
+   "name": "Martin Emerson Jr.",
+   "team": "NO",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Shin",
+   "updated": "2026-12-19T00:31Z"
+  },
+  {
+   "name": "Pete Werner",
+   "team": "NO",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Hamstring",
+   "updated": "2026-12-19T00:27Z"
+  },
+  {
+   "name": "Tyler Shough",
+   "team": "NO",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Shoulder - AC Joint",
+   "updated": "2026-12-16T18:32Z"
+  },
+  {
+   "name": "Alex Anzalone",
+   "team": "TB",
+   "pos": "LB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Ankle",
+   "updated": "2026-12-19T00:21Z"
+  },
+  {
+   "name": "Antoine Winfield Jr.",
+   "team": "TB",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Ankle",
+   "updated": "2026-12-19T00:18Z"
+  },
+  {
+   "name": "Bucky Irving",
+   "team": "TB",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Ankle",
+   "updated": "2026-12-18T16:36Z"
+  },
+  {
+   "name": "Justin Skule",
+   "team": "TB",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Calf",
+   "updated": "2026-12-19T02:09Z"
+  }
+ ]
+}

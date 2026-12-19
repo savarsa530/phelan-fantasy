@@ -1,0 +1,133 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-19T03:04:05Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Dallas Goedert",
+   "team": "PHI",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Shoulder",
+   "updated": "2026-12-17T20:58Z"
+  },
+  {
+   "name": "Darius Cooper",
+   "team": "PHI",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-17T21:12Z"
+  },
+  {
+   "name": "Drew Kendall",
+   "team": "PHI",
+   "pos": "C",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee",
+   "updated": "2026-12-16T00:24Z"
+  },
+  {
+   "name": "Jalyx Hunt",
+   "team": "PHI",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Hand",
+   "updated": "2026-12-16T00:16Z"
+  },
+  {
+   "name": "Jonathan Greenard",
+   "team": "PHI",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Ankle",
+   "updated": "2026-12-16T00:10Z"
+  },
+  {
+   "name": "Jonathan Jones",
+   "team": "PHI",
+   "pos": "CB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Ankle",
+   "updated": "2026-12-16T00:56Z"
+  },
+  {
+   "name": "Kelee Ringo",
+   "team": "PHI",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Hamstring",
+   "updated": "2026-12-18T01:30Z"
+  },
+  {
+   "name": "Mac McWilliams",
+   "team": "PHI",
+   "pos": "CB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Ankle",
+   "updated": "2026-12-17T21:07Z"
+  },
+  {
+   "name": "Riq Woolen",
+   "team": "PHI",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Quadriceps",
+   "updated": "2026-12-17T21:34Z"
+  },
+  {
+   "name": "DeMarcus Lawrence",
+   "team": "SEA",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Shoulder",
+   "updated": "2026-12-18T01:11Z"
+  },
+  {
+   "name": "Jarran Reed",
+   "team": "SEA",
+   "pos": "DT",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Toe",
+   "updated": "2026-12-18T01:15Z"
+  },
+  {
+   "name": "Nehemiah Pritchett",
+   "team": "SEA",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Hamstring",
+   "updated": "2026-12-18T02:04Z"
+  },
+  {
+   "name": "Ty Okada",
+   "team": "SEA",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-18T01:04Z"
+  },
+  {
+   "name": "Zach Charbonnet",
+   "team": "SEA",
+   "pos": "RB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee",
+   "updated": "2026-12-17T21:42Z"
+  }
+ ]
+}

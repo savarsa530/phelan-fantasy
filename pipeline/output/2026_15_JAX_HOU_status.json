@@ -1,0 +1,115 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-19T03:05:24Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Aireontae Ersery",
+   "team": "HOU",
+   "pos": "OT",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Groin",
+   "updated": "2026-12-19T02:34Z"
+  },
+  {
+   "name": "Blake Fisher",
+   "team": "HOU",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Hamstring",
+   "updated": "2026-12-16T01:54Z"
+  },
+  {
+   "name": "Christian Barmore",
+   "team": "HOU",
+   "pos": "DT",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee",
+   "updated": "2026-12-19T01:05Z"
+  },
+  {
+   "name": "Ed Ingram",
+   "team": "HOU",
+   "pos": "G",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Ankle",
+   "updated": "2026-12-19T02:32Z"
+  },
+  {
+   "name": "Henry To'oTo'o",
+   "team": "HOU",
+   "pos": "LB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Hand",
+   "updated": "2026-12-19T00:56Z"
+  },
+  {
+   "name": "Jake Hansen",
+   "team": "HOU",
+   "pos": "LB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Back",
+   "updated": "2026-12-19T01:01Z"
+  },
+  {
+   "name": "Logan Hall",
+   "team": "HOU",
+   "pos": "DE",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee",
+   "updated": "2026-12-16T23:10Z"
+  },
+  {
+   "name": "Marlin Klein",
+   "team": "HOU",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Concussion",
+   "updated": "2026-12-19T00:48Z"
+  },
+  {
+   "name": "Trent Brown",
+   "team": "HOU",
+   "pos": "OT",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Finger",
+   "updated": "2026-12-19T02:33Z"
+  },
+  {
+   "name": "Jalen McLeod",
+   "team": "JAX",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Concussion",
+   "updated": "2026-12-18T20:49Z"
+  },
+  {
+   "name": "Kaevon Merriweather",
+   "team": "JAX",
+   "pos": "S",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Foot",
+   "updated": "2026-12-18T20:50Z"
+  },
+  {
+   "name": "Trevor Lawrence",
+   "team": "JAX",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Concussion",
+   "updated": "2026-12-18T15:42Z"
+  }
+ ]
+}

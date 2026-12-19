@@ -1,0 +1,133 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-19T03:04:18Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Dee Alford",
+   "team": "BUF",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Forearm",
+   "updated": "2026-12-15T19:25Z"
+  },
+  {
+   "name": "Greg Rousseau",
+   "team": "BUF",
+   "pos": "LB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee",
+   "updated": "2026-12-17T18:25Z"
+  },
+  {
+   "name": "Joshua Palmer",
+   "team": "BUF",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Hamstring",
+   "updated": "2026-12-15T20:18Z"
+  },
+  {
+   "name": "Keleki Latu",
+   "team": "BUF",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Thumb",
+   "updated": "2026-12-17T18:27Z"
+  },
+  {
+   "name": "Austin Booker",
+   "team": "CHI",
+   "pos": "DE",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Oblique",
+   "updated": "2026-12-17T18:18Z"
+  },
+  {
+   "name": "Cam Lewis",
+   "team": "CHI",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Ankle",
+   "updated": "2026-12-17T19:46Z"
+  },
+  {
+   "name": "Clark Phillips III",
+   "team": "CHI",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-17T19:39Z"
+  },
+  {
+   "name": "Coby Bryant",
+   "team": "CHI",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee",
+   "updated": "2026-12-17T19:51Z"
+  },
+  {
+   "name": "Cole Kmet",
+   "team": "CHI",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee",
+   "updated": "2026-12-16T01:39Z"
+  },
+  {
+   "name": "Colston Loveland",
+   "team": "CHI",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee - MCL",
+   "updated": "2026-12-15T19:44Z"
+  },
+  {
+   "name": "Devin Bush",
+   "team": "CHI",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee - ACL",
+   "updated": "2026-12-15T22:18Z"
+  },
+  {
+   "name": "Hayden Large",
+   "team": "CHI",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Abdomen",
+   "updated": "2026-12-17T19:40Z"
+  },
+  {
+   "name": "Ozzy Trapilo",
+   "team": "CHI",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Foot",
+   "updated": "2026-12-17T19:42Z"
+  },
+  {
+   "name": "Stephen Carlson",
+   "team": "CHI",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee - ACL",
+   "updated": "2026-12-15T22:31Z"
+  }
+ ]
+}

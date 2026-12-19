@@ -1,0 +1,88 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-19T03:05:35Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Billy Bowman Jr.",
+   "team": "ATL",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Hamstring",
+   "updated": "2026-12-19T01:53Z"
+  },
+  {
+   "name": "Brian Robinson Jr.",
+   "team": "ATL",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Hamstring",
+   "updated": "2026-12-18T18:34Z"
+  },
+  {
+   "name": "DeMarcco Hellams",
+   "team": "ATL",
+   "pos": "S",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Foot",
+   "updated": "2026-12-18T22:55Z"
+  },
+  {
+   "name": "Josh Woods",
+   "team": "ATL",
+   "pos": "LB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Back",
+   "updated": "2026-12-17T20:18Z"
+  },
+  {
+   "name": "LaCale London",
+   "team": "ATL",
+   "pos": "DE",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Hip",
+   "updated": "2026-12-18T23:00Z"
+  },
+  {
+   "name": "Antonio Williams",
+   "team": "WAS",
+   "pos": "WR",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee - Meniscus",
+   "updated": "2026-12-18T21:06Z"
+  },
+  {
+   "name": "Charles Omenihu",
+   "team": "WAS",
+   "pos": "DE",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Calf",
+   "updated": "2026-12-19T01:22Z"
+  },
+  {
+   "name": "Dyami Brown",
+   "team": "WAS",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-14T20:09Z"
+  },
+  {
+   "name": "Sam Cosmi",
+   "team": "WAS",
+   "pos": "G",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Ankle",
+   "updated": "2026-12-19T02:38Z"
+  }
+ ]
+}
