@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T03:05:13Z",
+ "checked": "2026-12-19T17:41:01Z",
  "in_window": false,
  "players": [
   {
@@ -40,24 +40,6 @@
    "updated": "2026-12-18T23:43Z"
   },
   {
-   "name": "Justin Walley",
-   "team": "IND",
-   "pos": "CB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Hip",
-   "updated": "2026-12-19T00:48Z"
-  },
-  {
-   "name": "Micheal Clemons",
-   "team": "IND",
-   "pos": "DE",
-   "status": "Out",
-   "espn": "Injured Reserve",
-   "detail": "Toe",
-   "updated": "2026-12-13T00:22Z"
-  },
-  {
    "name": "Sauce Gardner",
    "team": "IND",
    "pos": "CB",
@@ -71,7 +53,7 @@
    "team": "IND",
    "pos": "TE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Injured Reserve",
    "detail": "Hamstring",
    "updated": "2026-12-18T22:23Z"
   },
