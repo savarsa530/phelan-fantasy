@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T03:05:24Z",
+ "checked": "2026-12-19T17:41:12Z",
  "in_window": false,
  "players": [
   {
@@ -109,7 +109,7 @@
    "status": "Out",
    "espn": "Out",
    "detail": "Concussion",
-   "updated": "2026-12-18T15:42Z"
+   "updated": "2026-12-19T17:17Z"
   }
  ]
 }

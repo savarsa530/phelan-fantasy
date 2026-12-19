@@ -155,7 +155,7 @@ def project_game(df, stats, pbp, games, tscore, teams, week, season, lookback, o
     rng = np.random.default_rng(seed)
     L = league_rates(stats, games, season, week)
     res = pd.DataFrame(index=df.index, columns=[
-        "proj_events", "floor_events", "ceil_events", "p100_events",
+        "proj_events", "floor_events", "ceil_events", "p100_events", "p_td_events",
         "ev_targets", "ev_carries", "ev_pass_att", "ev_tds",
         "ev_yards_pts", "ev_catch_pts", "ev_td_pts", "ev_bonus_pts", "ev_neg_pts", "ev_kick_pts", "ev_def_pts"],
         dtype=float)
@@ -293,9 +293,9 @@ def project_game(df, stats, pbp, games, tscore, teams, week, season, lookback, o
             sims[i] = tot
             hit = (ryds >= 100) | (uyds >= 100) | (pyds >= 300)
             res.loc[i, ["ev_targets", "ev_carries", "ev_pass_att", "ev_tds", "ev_yards_pts", "ev_catch_pts",
-                        "ev_td_pts", "ev_bonus_pts", "ev_neg_pts", "p100_events"]] = [
+                        "ev_td_pts", "ev_bonus_pts", "ev_neg_pts", "p100_events", "p_td_events"]] = [
                 e_tgt, e_car, pa.mean(), (np.asarray(td) + ptd).mean(), yards_pts.mean(), catch_pts.mean(),
-                td_pts.mean(), bonus.mean(), neg.mean(), hit.mean()]
+                td_pts.mean(), bonus.mean(), neg.mean(), hit.mean(), ((np.asarray(td) + ptd) > 0).mean()]
 
         # kicker
         ks = rows[(rows.pos == "K") & ~out_mask.loc[rows.index]].sort_values("depth_rank")
@@ -332,7 +332,7 @@ def project_game(df, stats, pbp, games, tscore, teams, week, season, lookback, o
         tier = np.select([pa < 0.5, pa <= 6, pa <= 13, pa <= 20, pa <= 27, pa <= 34], [10, 7, 4, 1, 0, -1], -4)
         tot = sk + 2 * it + 2 * fr + 6 * td + 2 * sf + tier
         sims[i] = tot.astype(float)
-        res.loc[i, ["ev_def_pts", "ev_tds"]] = [tot.mean(), td.mean()]
+        res.loc[i, ["ev_def_pts", "ev_tds", "p_td_events"]] = [tot.mean(), td.mean(), (td > 0).mean()]
 
     for i, s in sims.items():
         res.loc[i, "proj_events"] = s.mean()
