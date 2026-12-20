@@ -1,0 +1,52 @@
+{
+ "game_id": "2026_15_CHI_BUF",
+ "entries": 23781,
+ "winning_score": 168.18,
+ "winner": "Contest winner (1st jacdaniels304, 168.18)",
+ "score_cuts": {
+  "top1pct_score": 159.15,
+  "top10pct_score": 144.88,
+  "top25pct_score": 135.25,
+  "median_score": 122.78
+ },
+ "lineups": [
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 3 of our games: Captain from the favored team)",
+   "group": "Winners' pattern test",
+   "points": 128.03,
+   "place": 9142,
+   "top_pct": 38.4,
+   "entered_rank": 9142,
+   "missing": []
+  },
+  {
+   "label": "Steph final (human picks; Shakir Captain; entered 3 times in the First Down)",
+   "group": "Human pick",
+   "points": 136.38,
+   "place": 5329,
+   "top_pct": 22.4,
+   "entered_rank": 5329,
+   "missing": []
+  },
+  {
+   "label": "Steph second lineup (human picks; Odunze Captain; 3 times in the First Down + her Singleback entry)",
+   "group": "Human pick",
+   "points": 122.53,
+   "place": 12056,
+   "top_pct": 50.7,
+   "entered_rank": 12056,
+   "missing": []
+  },
+  {
+   "label": "Event projector test (not used for picks; top projected lineup under the cap)",
+   "group": "Event projector test",
+   "points": 128.03,
+   "place": 9142,
+   "top_pct": 38.4,
+   "entered_rank": 9142,
+   "missing": []
+  }
+ ],
+ "source": "contest-standings-198839830.zip",
+ "source_bytes": 434415
+}
