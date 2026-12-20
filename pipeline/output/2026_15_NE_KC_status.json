@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T21:17:23Z",
+ "checked": "2026-12-20T01:04:46Z",
  "in_window": false,
  "players": [
   {
@@ -29,6 +29,15 @@
    "espn": "Questionable",
    "detail": "Ankle",
    "updated": "2026-12-17T22:07Z"
+  },
+  {
+   "name": "L'Jarius Sneed",
+   "team": "KC",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee",
+   "updated": "2026-12-19T23:50Z"
   },
   {
    "name": "Melvin Smith Jr.",

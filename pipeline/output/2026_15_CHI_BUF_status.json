@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T23:56:04Z",
+ "checked": "2026-12-20T01:04:28Z",
  "in_window": true,
  "players": [
   {
@@ -16,10 +16,19 @@
    "name": "Greg Rousseau",
    "team": "BUF",
    "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
+   "status": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-19T16:09Z"
+   "updated": "2026-12-20T00:02Z"
+  },
+  {
+   "name": "Jalon Kilgore",
+   "team": "BUF",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T23:54Z"
   },
   {
    "name": "Joshua Palmer",
@@ -31,31 +40,76 @@
    "updated": "2026-12-15T20:18Z"
   },
   {
+   "name": "Jude Bowry",
+   "team": "BUF",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T23:54Z"
+  },
+  {
    "name": "Keleki Latu",
    "team": "BUF",
    "pos": "TE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Thumb",
-   "updated": "2026-12-17T18:27Z"
+   "updated": "2026-12-19T23:54Z"
+  },
+  {
+   "name": "Skyler Bell",
+   "team": "BUF",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T23:54Z"
+  },
+  {
+   "name": "T.J. Sanders",
+   "team": "BUF",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T23:54Z"
+  },
+  {
+   "name": "Austin Booker",
+   "team": "CHI",
+   "pos": "DE",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Oblique",
+   "updated": "2026-12-20T00:10Z"
   },
   {
    "name": "Cam Lewis",
    "team": "CHI",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Ankle",
-   "updated": "2026-12-17T19:46Z"
+   "updated": "2026-12-19T23:52Z"
+  },
+  {
+   "name": "Case Keenum",
+   "team": "CHI",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T00:06Z"
   },
   {
    "name": "Clark Phillips III",
    "team": "CHI",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-17T19:39Z"
+   "updated": "2026-12-19T23:52Z"
   },
   {
    "name": "Coby Bryant",
@@ -80,9 +134,9 @@
    "team": "CHI",
    "pos": "TE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee - MCL",
-   "updated": "2026-12-15T19:44Z"
+   "updated": "2026-12-19T23:52Z"
   },
   {
    "name": "Devin Bush",
@@ -94,13 +148,13 @@
    "updated": "2026-12-15T22:18Z"
   },
   {
-   "name": "Hayden Large",
+   "name": "Jordan van den Berg",
    "team": "CHI",
-   "pos": "TE",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Abdomen",
-   "updated": "2026-12-19T21:45Z"
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-19T23:52Z"
   },
   {
    "name": "Ozzy Trapilo",
@@ -110,6 +164,15 @@
    "espn": "Injured Reserve",
    "detail": "Foot",
    "updated": "2026-12-19T21:52Z"
+  },
+  {
+   "name": "Salvon Ahmed",
+   "team": "CHI",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T00:12Z"
   },
   {
    "name": "Stephen Carlson",
