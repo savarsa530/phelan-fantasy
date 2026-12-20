@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T15:55:42Z",
- "in_window": false,
+ "checked": "2026-12-20T17:56:16Z",
+ "in_window": true,
  "players": [
   {
    "name": "Carson Beck",
@@ -56,6 +56,15 @@
    "espn": "Injured Reserve",
    "detail": "Back",
    "updated": "2026-12-16T01:31Z"
+  },
+  {
+   "name": "Marcelino McCrary-Ball",
+   "team": "NYJ",
+   "pos": "LB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Ankle",
+   "updated": "2026-12-20T01:32Z"
   },
   {
    "name": "Max Mitchell",

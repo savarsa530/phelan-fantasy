@@ -1,97 +1,115 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T16:09:57Z",
+ "checked": "2026-12-20T17:55:00Z",
  "in_window": true,
  "players": [
+  {
+   "name": "Asim Richards",
+   "team": "NO",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:35Z"
+  },
   {
    "name": "Barion Brown",
    "team": "NO",
    "pos": "WR",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-19T00:17Z"
+   "updated": "2026-12-20T16:35Z"
   },
   {
-   "name": "Isaiah Stalbird",
+   "name": "Bryce Lance",
    "team": "NO",
-   "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Illness",
-   "updated": "2026-12-16T23:08Z"
-  },
-  {
-   "name": "Kaden Elliss",
-   "team": "NO",
-   "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Hamstring",
-   "updated": "2026-12-19T00:22Z"
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:56Z"
   },
   {
    "name": "Martin Emerson Jr.",
    "team": "NO",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Shin",
-   "updated": "2026-12-19T00:31Z"
+   "updated": "2026-12-20T16:35Z"
+  },
+  {
+   "name": "Nathan Shepherd",
+   "team": "NO",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:35Z"
   },
   {
    "name": "Pete Werner",
    "team": "NO",
    "pos": "LB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Hamstring",
-   "updated": "2026-12-19T00:27Z"
+   "updated": "2026-12-20T16:35Z"
   },
   {
    "name": "Tyler Shough",
    "team": "NO",
    "pos": "QB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Shoulder - AC Joint",
-   "updated": "2026-12-16T18:32Z"
-  },
-  {
-   "name": "Alex Anzalone",
-   "team": "TB",
-   "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Ankle",
-   "updated": "2026-12-19T00:21Z"
+   "updated": "2026-12-20T16:35Z"
   },
   {
    "name": "Antoine Winfield Jr.",
    "team": "TB",
    "pos": "S",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Ankle",
-   "updated": "2026-12-19T00:18Z"
+   "updated": "2026-12-20T16:44Z"
   },
   {
    "name": "Bucky Irving",
    "team": "TB",
    "pos": "RB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Ankle",
-   "updated": "2026-12-20T14:16Z"
+   "updated": "2026-12-20T16:44Z"
+  },
+  {
+   "name": "Easton Stick",
+   "team": "TB",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T17:09Z"
+  },
+  {
+   "name": "Elijah Roberts",
+   "team": "TB",
+   "pos": "DE",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:44Z"
   },
   {
    "name": "Justin Skule",
    "team": "TB",
    "pos": "OT",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Calf",
-   "updated": "2026-12-19T02:09Z"
+   "updated": "2026-12-20T16:44Z"
   }
  ]
 }

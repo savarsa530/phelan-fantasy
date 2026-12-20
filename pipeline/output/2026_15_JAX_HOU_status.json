@@ -1,17 +1,8 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T16:10:20Z",
+ "checked": "2026-12-20T17:55:21Z",
  "in_window": true,
  "players": [
-  {
-   "name": "Aireontae Ersery",
-   "team": "HOU",
-   "pos": "OT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Groin",
-   "updated": "2026-12-19T02:34Z"
-  },
   {
    "name": "Blake Fisher",
    "team": "HOU",
@@ -22,94 +13,112 @@
    "updated": "2026-12-16T01:54Z"
   },
   {
-   "name": "Christian Barmore",
-   "team": "HOU",
-   "pos": "DT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Knee",
-   "updated": "2026-12-20T15:15Z"
-  },
-  {
    "name": "Ed Ingram",
    "team": "HOU",
    "pos": "G",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Ankle",
-   "updated": "2026-12-19T02:32Z"
-  },
-  {
-   "name": "Henry To'oTo'o",
-   "team": "HOU",
-   "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Hand",
-   "updated": "2026-12-20T00:15Z"
+   "updated": "2026-12-20T16:34Z"
   },
   {
    "name": "Jake Hansen",
    "team": "HOU",
    "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
+   "status": "Out",
+   "espn": "Inactive",
    "detail": "Back",
-   "updated": "2026-12-19T01:01Z"
+   "updated": "2026-12-20T17:36Z"
+  },
+  {
+   "name": "Kayshon Boutte",
+   "team": "HOU",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:43Z"
   },
   {
    "name": "Logan Hall",
    "team": "HOU",
    "pos": "DE",
-   "status": "Questionable",
-   "espn": "Questionable",
+   "status": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-16T23:10Z"
+   "updated": "2026-12-20T17:44Z"
   },
   {
    "name": "Marlin Klein",
    "team": "HOU",
    "pos": "TE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Concussion",
-   "updated": "2026-12-19T00:48Z"
+   "updated": "2026-12-20T16:34Z"
   },
   {
-   "name": "Trent Brown",
+   "name": "Wyatt Teller",
    "team": "HOU",
-   "pos": "OT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Finger",
-   "updated": "2026-12-19T02:33Z"
+   "pos": "G",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:34Z"
+  },
+  {
+   "name": "Albert Regis",
+   "team": "JAX",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:39Z"
+  },
+  {
+   "name": "Bryan Thomas Jr.",
+   "team": "JAX",
+   "pos": "DE",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:39Z"
+  },
+  {
+   "name": "CJ Williams",
+   "team": "JAX",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T17:25Z"
+  },
+  {
+   "name": "Jalen Huskey",
+   "team": "JAX",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:39Z"
   },
   {
    "name": "Jalen McLeod",
    "team": "JAX",
    "pos": "LB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Concussion",
-   "updated": "2026-12-18T20:49Z"
+   "updated": "2026-12-20T16:39Z"
   },
   {
    "name": "Kaevon Merriweather",
    "team": "JAX",
    "pos": "S",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Foot",
-   "updated": "2026-12-18T20:50Z"
-  },
-  {
-   "name": "Trevor Lawrence",
-   "team": "JAX",
-   "pos": "QB",
    "status": "Out",
-   "espn": "Out",
-   "detail": "Concussion",
-   "updated": "2026-12-19T17:17Z"
+   "espn": "Inactive",
+   "detail": "Foot",
+   "updated": "2026-12-20T17:24Z"
   }
  ]
 }

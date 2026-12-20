@@ -1,34 +1,25 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T16:09:46Z",
+ "checked": "2026-12-20T17:54:48Z",
  "in_window": true,
  "players": [
-  {
-   "name": "Damien Lewis",
-   "team": "CAR",
-   "pos": "G",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Ankle",
-   "updated": "2026-12-19T02:11Z"
-  },
   {
    "name": "Darren Waller",
    "team": "CAR",
    "pos": "TE",
-   "status": "Doubtful",
-   "espn": "Doubtful",
+   "status": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-18T18:03Z"
+   "updated": "2026-12-20T16:41Z"
   },
   {
    "name": "Devin Lloyd",
    "team": "CAR",
    "pos": "LB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Groin",
-   "updated": "2026-12-15T15:42Z"
+   "updated": "2026-12-20T16:42Z"
   },
   {
    "name": "Feleipe Franks",
@@ -38,6 +29,15 @@
    "espn": "Injured Reserve",
    "detail": "Wrist",
    "updated": "2026-12-20T00:55Z"
+  },
+  {
+   "name": "Haynes King",
+   "team": "CAR",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T17:07Z"
   },
   {
    "name": "Ikem Ekwonu",
@@ -62,9 +62,27 @@
    "team": "CAR",
    "pos": "LB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Ankle",
-   "updated": "2026-12-19T01:47Z"
+   "updated": "2026-12-20T16:42Z"
+  },
+  {
+   "name": "Sam Hecht",
+   "team": "CAR",
+   "pos": "C",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:42Z"
+  },
+  {
+   "name": "TeRah Edwards",
+   "team": "CAR",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:42Z"
   },
   {
    "name": "Xavier Legette",
@@ -76,6 +94,51 @@
    "updated": "2026-12-17T17:28Z"
   },
   {
+   "name": "Brian Parker II",
+   "team": "CIN",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:36Z"
+  },
+  {
+   "name": "Jacob Bayer",
+   "team": "CIN",
+   "pos": "C",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:36Z"
+  },
+  {
+   "name": "Jalen Davis",
+   "team": "CIN",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:36Z"
+  },
+  {
+   "name": "Landon Robinson",
+   "team": "CIN",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:36Z"
+  },
+  {
+   "name": "Mitchell Tinsley",
+   "team": "CIN",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:36Z"
+  },
+  {
    "name": "Oren Burks",
    "team": "CIN",
    "pos": "LB",
@@ -83,15 +146,6 @@
    "espn": "Injured Reserve",
    "detail": "Groin",
    "updated": "2026-12-20T01:48Z"
-  },
-  {
-   "name": "Samaje Perine",
-   "team": "CIN",
-   "pos": "RB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Hip",
-   "updated": "2026-12-20T13:10Z"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T16:10:31Z",
+ "checked": "2026-12-20T17:55:31Z",
  "in_window": true,
  "players": [
   {
@@ -8,54 +8,72 @@
    "team": "ATL",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Hamstring",
-   "updated": "2026-12-19T01:53Z"
+   "updated": "2026-12-20T16:44Z"
   },
   {
-   "name": "DeMarcco Hellams",
+   "name": "Cameron Williams",
    "team": "ATL",
-   "pos": "S",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Foot",
-   "updated": "2026-12-18T22:55Z"
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:44Z"
   },
   {
-   "name": "Josh Woods",
+   "name": "Jack Strand",
    "team": "ATL",
-   "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Back",
-   "updated": "2026-12-17T20:18Z"
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:44Z"
   },
   {
-   "name": "LaCale London",
+   "name": "Jam Miller",
    "team": "ATL",
-   "pos": "DE",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Hip",
-   "updated": "2026-12-18T23:00Z"
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:44Z"
   },
   {
-   "name": "Antonio Williams",
-   "team": "WAS",
+   "name": "Olamide Zaccheaus",
+   "team": "ATL",
    "pos": "WR",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Knee - Meniscus",
-   "updated": "2026-12-20T12:49Z"
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:52Z"
+  },
+  {
+   "name": "Robert Longerbeam",
+   "team": "ATL",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:44Z"
+  },
+  {
+   "name": "Athan Kaliakmanis",
+   "team": "WAS",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T17:08Z"
   },
   {
    "name": "Charles Omenihu",
    "team": "WAS",
    "pos": "DE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Calf",
-   "updated": "2026-12-19T01:22Z"
+   "updated": "2026-12-20T16:40Z"
   },
   {
    "name": "Dyami Brown",
@@ -67,13 +85,40 @@
    "updated": "2026-12-19T21:58Z"
   },
   {
-   "name": "Sam Cosmi",
+   "name": "Esa Pole",
+   "team": "WAS",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:40Z"
+  },
+  {
+   "name": "Fabian Moreau",
+   "team": "WAS",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:40Z"
+  },
+  {
+   "name": "Robert Henry Jr.",
+   "team": "WAS",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:40Z"
+  },
+  {
+   "name": "Tanoa Togiai",
    "team": "WAS",
    "pos": "G",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Ankle",
-   "updated": "2026-12-19T02:38Z"
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:40Z"
   }
  ]
 }

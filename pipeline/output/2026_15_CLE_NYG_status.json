@@ -1,34 +1,70 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T16:10:54Z",
+ "checked": "2026-12-20T17:55:52Z",
  "in_window": true,
  "players": [
   {
-   "name": "Denzel Boston",
+   "name": "Isaiah Bond",
    "team": "CLE",
    "pos": "WR",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Quadriceps",
-   "updated": "2026-12-20T12:08Z"
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:53Z"
+  },
+  {
+   "name": "Justin Jefferson",
+   "team": "CLE",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:36Z"
   },
   {
    "name": "Mike Hall Jr.",
    "team": "CLE",
    "pos": "DT",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Concussion",
-   "updated": "2026-12-19T01:59Z"
+   "updated": "2026-12-20T16:36Z"
+  },
+  {
+   "name": "Parker Brailsford",
+   "team": "CLE",
+   "pos": "C",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:36Z"
   },
   {
    "name": "Quinshon Judkins",
    "team": "CLE",
    "pos": "RB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Concussion",
-   "updated": "2026-12-18T17:14Z"
+   "updated": "2026-12-20T16:36Z"
+  },
+  {
+   "name": "Taylen Green",
+   "team": "CLE",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T17:22Z"
+  },
+  {
+   "name": "Toriano Pride Jr.",
+   "team": "CLE",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:36Z"
   },
   {
    "name": "Bryan Hudson",
@@ -53,18 +89,36 @@
    "team": "NYG",
    "pos": "WR",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-18T21:13Z"
+   "updated": "2026-12-20T16:43Z"
+  },
+  {
+   "name": "Dominic Zvada",
+   "team": "NYG",
+   "pos": "K",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:48Z"
   },
   {
    "name": "Francis Mauigoa",
    "team": "NYG",
    "pos": "OT",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Shoulder",
-   "updated": "2026-12-19T02:41Z"
+   "updated": "2026-12-20T16:43Z"
+  },
+  {
+   "name": "J.C. Davis",
+   "team": "NYG",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:43Z"
   },
   {
    "name": "Korie Black",
@@ -74,6 +128,24 @@
    "espn": "Injured Reserve",
    "detail": "Groin",
    "updated": "2026-12-20T02:09Z"
+  },
+  {
+   "name": "Tavierre Thomas",
+   "team": "NYG",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:43Z"
+  },
+  {
+   "name": "Von Miller",
+   "team": "NYG",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T17:04Z"
   }
  ]
 }

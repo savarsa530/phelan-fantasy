@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T16:10:09Z",
+ "checked": "2026-12-20T17:55:11Z",
  "in_window": true,
  "players": [
   {
@@ -17,27 +17,36 @@
    "team": "IND",
    "pos": "DE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Ankle",
-   "updated": "2026-12-18T22:34Z"
+   "updated": "2026-12-20T16:43Z"
   },
   {
    "name": "Drew Ogletree",
    "team": "IND",
    "pos": "TE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-18T22:28Z"
+   "updated": "2026-12-20T16:43Z"
   },
   {
-   "name": "Johnathan Edwards",
+   "name": "Easton Kilty",
+   "team": "IND",
+   "pos": "G",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:43Z"
+  },
+  {
+   "name": "Kenneth Harris",
    "team": "IND",
    "pos": "CB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Illness",
-   "updated": "2026-12-18T23:43Z"
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:43Z"
   },
   {
    "name": "Sauce Gardner",
@@ -49,6 +58,33 @@
    "updated": "2026-12-17T00:15Z"
   },
   {
+   "name": "Shane Buechele",
+   "team": "IND",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T17:06Z"
+  },
+  {
+   "name": "Tim Smith",
+   "team": "IND",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:43Z"
+  },
+  {
+   "name": "Wanya Morris",
+   "team": "IND",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:43Z"
+  },
+  {
    "name": "Will Mallory",
    "team": "IND",
    "pos": "TE",
@@ -58,13 +94,31 @@
    "updated": "2026-12-19T22:35Z"
   },
   {
-   "name": "JC Latham",
+   "name": "Chandler Zavala",
    "team": "TEN",
-   "pos": "OT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Shoulder - AC Joint",
-   "updated": "2026-12-19T02:22Z"
+   "pos": "G",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T17:41Z"
+  },
+  {
+   "name": "Corey Thornton",
+   "team": "TEN",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:41Z"
+  },
+  {
+   "name": "DeMonte Capehart",
+   "team": "TEN",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:41Z"
   },
   {
    "name": "Jackson Slater",
@@ -85,13 +139,13 @@
    "updated": "2026-12-20T02:17Z"
   },
   {
-   "name": "Peter Skoronski",
+   "name": "Tatum Bethune",
    "team": "TEN",
-   "pos": "G",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Hamstring",
-   "updated": "2026-12-20T01:40Z"
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:41Z"
   },
   {
    "name": "Tommy Townsend",
@@ -107,9 +161,9 @@
    "team": "TEN",
    "pos": "DE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Hamstring",
-   "updated": "2026-12-19T02:20Z"
+   "updated": "2026-12-20T16:41Z"
   }
  ]
 }

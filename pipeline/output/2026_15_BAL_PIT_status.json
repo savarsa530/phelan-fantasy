@@ -1,8 +1,26 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T16:11:05Z",
+ "checked": "2026-12-20T17:56:05Z",
  "in_window": true,
  "players": [
+  {
+   "name": "Adam Randall",
+   "team": "BAL",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:40Z"
+  },
+  {
+   "name": "Aeneas Peebles",
+   "team": "BAL",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:32Z"
+  },
   {
    "name": "Bilhal Kone",
    "team": "BAL",
@@ -22,13 +40,31 @@
    "updated": "2026-12-20T00:26Z"
   },
   {
+   "name": "Emery Jones Jr.",
+   "team": "BAL",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:32Z"
+  },
+  {
+   "name": "John Jenkins",
+   "team": "BAL",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:32Z"
+  },
+  {
    "name": "Keyon Martin",
    "team": "BAL",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Concussion",
-   "updated": "2026-12-19T02:04Z"
+   "updated": "2026-12-20T16:32Z"
   },
   {
    "name": "Lamar Jackson",
@@ -40,22 +76,22 @@
    "updated": "2026-12-16T01:44Z"
   },
   {
-   "name": "Mike Green",
-   "team": "BAL",
-   "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Foot",
-   "updated": "2026-12-19T00:38Z"
-  },
-  {
    "name": "Nate Wiggins",
    "team": "BAL",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Concussion",
-   "updated": "2026-12-18T22:43Z"
+   "updated": "2026-12-20T16:32Z"
+  },
+  {
+   "name": "Rayshawn Jenkins",
+   "team": "BAL",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:32Z"
   },
   {
    "name": "Trey Hendrickson",
@@ -67,20 +103,11 @@
    "updated": "2026-12-18T19:10Z"
   },
   {
-   "name": "Tyler Loop",
-   "team": "BAL",
-   "pos": "K",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Groin",
-   "updated": "2026-12-19T21:33Z"
-  },
-  {
    "name": "Chris Boswell",
    "team": "PIT",
    "pos": "K",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Back",
    "updated": "2026-12-20T16:05Z"
   },
@@ -94,13 +121,49 @@
    "updated": "2026-12-19T02:17Z"
   },
   {
+   "name": "Drew Allar",
+   "team": "PIT",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:55Z"
+  },
+  {
+   "name": "Eli Heidenreich",
+   "team": "PIT",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:59Z"
+  },
+  {
+   "name": "Esezi Otomewo",
+   "team": "PIT",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:40Z"
+  },
+  {
    "name": "Jack Sawyer",
    "team": "PIT",
    "pos": "LB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-19T02:17Z"
+   "updated": "2026-12-20T16:40Z"
+  },
+  {
+   "name": "Kaden Wetjen",
+   "team": "PIT",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T16:57Z"
   },
   {
    "name": "Mason McCormick",
@@ -116,9 +179,9 @@
    "team": "PIT",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Quadriceps",
-   "updated": "2026-12-19T02:13Z"
+   "updated": "2026-12-20T16:40Z"
   },
   {
    "name": "Travis Homer",
