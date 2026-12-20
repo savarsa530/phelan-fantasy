@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T03:04:51Z",
+ "checked": "2026-12-19T23:58:08Z",
  "in_window": false,
  "players": [
   {
@@ -35,7 +35,7 @@
    "team": "CAR",
    "pos": "TE",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Injured Reserve",
    "detail": "Wrist",
    "updated": "2026-12-18T22:15Z"
   },
@@ -91,7 +91,7 @@
    "status": "Questionable",
    "espn": "Questionable",
    "detail": "Hip",
-   "updated": "2026-12-18T17:44Z"
+   "updated": "2026-12-19T22:20Z"
   }
  ]
 }

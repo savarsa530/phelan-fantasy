@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T21:17:44Z",
+ "checked": "2026-12-19T23:59:33Z",
  "in_window": false,
  "players": [
   {
@@ -55,7 +55,7 @@
    "status": "Out",
    "espn": "Injured Reserve",
    "detail": "Hamstring",
-   "updated": "2026-12-18T22:23Z"
+   "updated": "2026-12-19T22:35Z"
   },
   {
    "name": "JC Latham",

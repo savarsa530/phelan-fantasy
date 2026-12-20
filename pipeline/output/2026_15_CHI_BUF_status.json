@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T22:29:48Z",
+ "checked": "2026-12-19T23:56:04Z",
  "in_window": true,
  "players": [
   {
@@ -38,15 +38,6 @@
    "espn": "Out",
    "detail": "Thumb",
    "updated": "2026-12-17T18:27Z"
-  },
-  {
-   "name": "Austin Booker",
-   "team": "CHI",
-   "pos": "DE",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Oblique",
-   "updated": "2026-12-17T18:18Z"
   },
   {
    "name": "Cam Lewis",

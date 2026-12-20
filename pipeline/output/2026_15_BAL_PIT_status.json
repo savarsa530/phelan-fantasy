@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T21:23:12Z",
+ "checked": "2026-12-20T00:03:00Z",
  "in_window": false,
  "players": [
   {
@@ -8,9 +8,9 @@
    "team": "BAL",
    "pos": "WR",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Injured Reserve",
    "detail": "Knee",
-   "updated": "2026-12-18T23:03Z"
+   "updated": "2026-12-19T21:13Z"
   },
   {
    "name": "Keyon Martin",
@@ -61,10 +61,10 @@
    "name": "Tyler Loop",
    "team": "BAL",
    "pos": "K",
-   "status": "Out",
-   "espn": "Injured Reserve",
-   "detail": "",
-   "updated": "2026-12-18T18:44Z"
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Groin",
+   "updated": "2026-12-19T21:33Z"
   },
   {
    "name": "Chris Boswell",
