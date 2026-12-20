@@ -4,10 +4,10 @@ game_id,player,contest_id,entry_fee,won,note
 2026_15_SF_LAC,Steph,198824629,1,0,
 2026_15_SF_LAC,Nicole,198824629,1,0,
 2026_15_SEA_PHI,Steph,198839791,1,0,$10K First Down; finished 5491 of 11890 (paid top 3080)
-2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 1/6 (Shakir CPT); finished 5329 of 23781; Steph saw no winnings
-2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 4/6 (Shakir CPT); finished 5329 of 23781; Steph saw no winnings
-2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 6/6 (Shakir CPT); finished 5329 of 23781; Steph saw no winnings
-2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 2/6 (Odunze CPT); finished 12056 of 23781; Steph saw no winnings
-2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 3/6 (Odunze CPT); finished 12056 of 23781; Steph saw no winnings
-2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 5/6 (Odunze CPT); finished 12056 of 23781; Steph saw no winnings
+2026_15_CHI_BUF,Steph,198839830,1,1.5,$20K First Down entry 1/6 (Shakir CPT); finished 5329 of 23781; won $1.50 (Steph 12/20)
+2026_15_CHI_BUF,Steph,198839830,1,1.5,$20K First Down entry 4/6 (Shakir CPT); finished 5329 of 23781; won $1.50 (Steph 12/20)
+2026_15_CHI_BUF,Steph,198839830,1,1.5,$20K First Down entry 6/6 (Shakir CPT); finished 5329 of 23781; won $1.50 (Steph 12/20)
+2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 2/6 (Odunze CPT); finished 12056 of 23781; no winnings
+2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 3/6 (Odunze CPT); finished 12056 of 23781; no winnings
+2026_15_CHI_BUF,Steph,198839830,1,0,$20K First Down entry 5/6 (Odunze CPT); finished 12056 of 23781; no winnings
 2026_15_CHI_BUF,Steph,198839837,1,0,$1K Singleback; finished 638 of 1189 (paid top 285)
