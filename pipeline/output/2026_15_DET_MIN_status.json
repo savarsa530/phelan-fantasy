@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T23:56:46Z",
+ "checked": "2026-12-20T15:53:49Z",
  "in_window": false,
  "players": [
   {
@@ -36,7 +36,7 @@
    "pos": "OT",
    "status": "Out",
    "espn": "Out",
-   "detail": "Knee",
+   "detail": "Knee - Meniscus",
    "updated": "2026-12-17T01:49Z"
   },
   {
@@ -118,7 +118,7 @@
    "status": "Questionable",
    "espn": "Questionable",
    "detail": "Illness",
-   "updated": "2026-12-18T19:16Z"
+   "updated": "2026-12-20T12:20Z"
   }
  ]
 }

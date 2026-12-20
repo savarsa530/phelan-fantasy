@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T02:48:35Z",
- "in_window": false,
+ "checked": "2026-12-20T15:55:19Z",
+ "in_window": true,
  "players": [
   {
    "name": "Denzel Boston",
@@ -10,7 +10,7 @@
    "status": "Questionable",
    "espn": "Questionable",
    "detail": "Quadriceps",
-   "updated": "2026-12-19T19:07Z"
+   "updated": "2026-12-20T12:08Z"
   },
   {
    "name": "Mike Hall Jr.",

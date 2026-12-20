@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T02:48:26Z",
- "in_window": false,
+ "checked": "2026-12-20T15:55:08Z",
+ "in_window": true,
  "players": [
   {
    "name": "Aaron Banks",
@@ -127,7 +127,7 @@
    "status": "Questionable",
    "espn": "Questionable",
    "detail": "Ankle",
-   "updated": "2026-12-18T21:17Z"
+   "updated": "2026-12-20T12:32Z"
   },
   {
    "name": "Trey Moore",

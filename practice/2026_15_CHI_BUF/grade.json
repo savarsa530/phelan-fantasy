@@ -1,0 +1,732 @@
+{
+ "game_id": "2026_15_CHI_BUF",
+ "final": "CHI 28 @ BUF 34",
+ "line": "spread +3.0 (home), total 56.5",
+ "total_pts": 62,
+ "note": "",
+ "salaries": true,
+ "mae": 4.86,
+ "bias": 1.83,
+ "spearman": 0.83,
+ "naive_mae": 4.82,
+ "naive_spearman": 0.815,
+ "top6_overlap": 4,
+ "top_proj": "Josh Allen",
+ "top_proj_finish": 2,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Keon Coleman",
+   "flex": [
+    "Caleb Williams",
+    "Josh Allen",
+    "DJ Moore",
+    "Khalil Shakir",
+    "Luther Burden III"
+   ],
+   "points": 167.53,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Keon Coleman",
+     "cpt": true,
+     "proj": 3.96,
+     "actual": 11.3
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "DJ Moore",
+     "cpt": false,
+     "proj": 13.18,
+     "actual": 32.3
+    },
+    {
+     "name": "Khalil Shakir",
+     "cpt": false,
+     "proj": 14.4,
+     "actual": 28.0
+    },
+    {
+     "name": "Luther Burden III",
+     "cpt": false,
+     "proj": 10.1,
+     "actual": 21.2
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Rome Odunze",
+   "flex": [
+    "Josh Allen",
+    "James Cook III",
+    "Caleb Williams",
+    "Tyler Bass",
+    "Roschon Johnson"
+   ],
+   "points": 119.88,
+   "pct": 0.716,
+   "players": [
+    {
+     "name": "Rome Odunze",
+     "cpt": true,
+     "proj": 16.47,
+     "actual": 18.2
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "James Cook III",
+     "cpt": false,
+     "proj": 20.18,
+     "actual": 14.5
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "Tyler Bass",
+     "cpt": false,
+     "proj": 10.16,
+     "actual": 9.0
+    },
+    {
+     "name": "Roschon Johnson",
+     "cpt": false,
+     "proj": 4.51,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 3 of our games: Captain from the favored team)",
+   "cpt": "James Cook III",
+   "flex": [
+    "Josh Allen",
+    "Caleb Williams",
+    "Khalil Shakir",
+    "Tyler Bass",
+    "Roschon Johnson"
+   ],
+   "points": 127.83,
+   "pct": 0.763,
+   "players": [
+    {
+     "name": "James Cook III",
+     "cpt": true,
+     "proj": 20.18,
+     "actual": 14.5
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "Khalil Shakir",
+     "cpt": false,
+     "proj": 14.4,
+     "actual": 28.0
+    },
+    {
+     "name": "Tyler Bass",
+     "cpt": false,
+     "proj": 10.16,
+     "actual": 9.0
+    },
+    {
+     "name": "Roschon Johnson",
+     "cpt": false,
+     "proj": 4.51,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Shakir Captain; entered 3 times in the First Down)",
+   "cpt": "Khalil Shakir",
+   "flex": [
+    "Josh Allen",
+    "Caleb Williams",
+    "James Cook III",
+    "Tyler Bass",
+    "Zavion Thomas"
+   ],
+   "points": 136.18,
+   "pct": 0.813,
+   "players": [
+    {
+     "name": "Khalil Shakir",
+     "cpt": true,
+     "proj": 14.4,
+     "actual": 28.0
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "James Cook III",
+     "cpt": false,
+     "proj": 20.18,
+     "actual": 14.5
+    },
+    {
+     "name": "Tyler Bass",
+     "cpt": false,
+     "proj": 10.16,
+     "actual": 9.0
+    },
+    {
+     "name": "Zavion Thomas",
+     "cpt": false,
+     "proj": 5.65,
+     "actual": 1.6
+    }
+   ]
+  },
+  {
+   "label": "Steph second lineup (human picks; Odunze Captain; 3 times in the First Down + her Singleback entry)",
+   "cpt": "Rome Odunze",
+   "flex": [
+    "Josh Allen",
+    "Caleb Williams",
+    "James Cook III",
+    "Kalif Raymond",
+    "Zavion Thomas"
+   ],
+   "points": 120.08,
+   "pct": 0.717,
+   "players": [
+    {
+     "name": "Rome Odunze",
+     "cpt": true,
+     "proj": 16.47,
+     "actual": 18.2
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "James Cook III",
+     "cpt": false,
+     "proj": 20.18,
+     "actual": 14.5
+    },
+    {
+     "name": "Kalif Raymond",
+     "cpt": false,
+     "proj": 6.63,
+     "actual": 7.6
+    },
+    {
+     "name": "Zavion Thomas",
+     "cpt": false,
+     "proj": 5.65,
+     "actual": 1.6
+    }
+   ]
+  },
+  {
+   "label": "Event projector test (not used for picks; top projected lineup under the cap)",
+   "cpt": "James Cook III",
+   "flex": [
+    "Josh Allen",
+    "Caleb Williams",
+    "Khalil Shakir",
+    "Tyler Bass",
+    "Roschon Johnson"
+   ],
+   "points": 127.83,
+   "pct": 0.763,
+   "players": [
+    {
+     "name": "James Cook III",
+     "cpt": true,
+     "proj": 20.18,
+     "actual": 14.5
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "Khalil Shakir",
+     "cpt": false,
+     "proj": 14.4,
+     "actual": 28.0
+    },
+    {
+     "name": "Tyler Bass",
+     "cpt": false,
+     "proj": 10.16,
+     "actual": 9.0
+    },
+    {
+     "name": "Roschon Johnson",
+     "cpt": false,
+     "proj": 4.51,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st jacdaniels304, 168.18)",
+   "cpt": "Khalil Shakir",
+   "flex": [
+    "Josh Allen",
+    "Caleb Williams",
+    "DJ Moore",
+    "Rome Odunze",
+    "Jahdae Walker"
+   ],
+   "points": 166.48,
+   "pct": 0.994,
+   "players": [
+    {
+     "name": "Khalil Shakir",
+     "cpt": true,
+     "proj": 14.4,
+     "actual": 28.0
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "DJ Moore",
+     "cpt": false,
+     "proj": 13.18,
+     "actual": 32.3
+    },
+    {
+     "name": "Rome Odunze",
+     "cpt": false,
+     "proj": 16.47,
+     "actual": 18.2
+    },
+    {
+     "name": "Jahdae Walker",
+     "cpt": false,
+     "proj": 0.35,
+     "actual": 4.9
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (2nd astella2004 and 6 more, 168.03)",
+   "cpt": "DJ Moore",
+   "flex": [
+    "Josh Allen",
+    "Caleb Williams",
+    "Rome Odunze",
+    "Khalil Shakir",
+    "Hayden Large"
+   ],
+   "points": 166.33,
+   "pct": 0.993,
+   "players": [
+    {
+     "name": "DJ Moore",
+     "cpt": true,
+     "proj": 13.18,
+     "actual": 32.3
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "Rome Odunze",
+     "cpt": false,
+     "proj": 16.47,
+     "actual": 18.2
+    },
+    {
+     "name": "Khalil Shakir",
+     "cpt": false,
+     "proj": 14.4,
+     "actual": 28.0
+    },
+    {
+     "name": "Hayden Large",
+     "cpt": false,
+     "proj": NaN,
+     "actual": 2.6
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (9th peanutman53 and 4 more, 167.73)",
+   "cpt": "Keon Coleman",
+   "flex": [
+    "Josh Allen",
+    "Caleb Williams",
+    "Luther Burden III",
+    "DJ Moore",
+    "Khalil Shakir"
+   ],
+   "points": 167.53,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Keon Coleman",
+     "cpt": true,
+     "proj": 3.96,
+     "actual": 11.3
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "Luther Burden III",
+     "cpt": false,
+     "proj": 10.1,
+     "actual": 21.2
+    },
+    {
+     "name": "DJ Moore",
+     "cpt": false,
+     "proj": 13.18,
+     "actual": 32.3
+    },
+    {
+     "name": "Khalil Shakir",
+     "cpt": false,
+     "proj": 14.4,
+     "actual": 28.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (14th blink182roo and 5 more, 167.38)",
+   "cpt": "Khalil Shakir",
+   "flex": [
+    "Josh Allen",
+    "Caleb Williams",
+    "Luther Burden III",
+    "DJ Moore",
+    "Hayden Large"
+   ],
+   "points": 167.18,
+   "pct": 0.998,
+   "players": [
+    {
+     "name": "Khalil Shakir",
+     "cpt": true,
+     "proj": 14.4,
+     "actual": 28.0
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "Caleb Williams",
+     "cpt": false,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "Luther Burden III",
+     "cpt": false,
+     "proj": 10.1,
+     "actual": 21.2
+    },
+    {
+     "name": "DJ Moore",
+     "cpt": false,
+     "proj": 13.18,
+     "actual": 32.3
+    },
+    {
+     "name": "Hayden Large",
+     "cpt": false,
+     "proj": NaN,
+     "actual": 2.6
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (20th sponsljp, 166.35)",
+   "cpt": "Caleb Williams",
+   "flex": [
+    "Josh Allen",
+    "DJ Moore",
+    "Khalil Shakir",
+    "Kalif Raymond",
+    "Keon Coleman"
+   ],
+   "points": 166.05,
+   "pct": 0.991,
+   "players": [
+    {
+     "name": "Caleb Williams",
+     "cpt": true,
+     "proj": 20.0,
+     "actual": 35.54
+    },
+    {
+     "name": "Josh Allen",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 33.54
+    },
+    {
+     "name": "DJ Moore",
+     "cpt": false,
+     "proj": 13.18,
+     "actual": 32.3
+    },
+    {
+     "name": "Khalil Shakir",
+     "cpt": false,
+     "proj": 14.4,
+     "actual": 28.0
+    },
+    {
+     "name": "Kalif Raymond",
+     "cpt": false,
+     "proj": 6.63,
+     "actual": 7.6
+    },
+    {
+     "name": "Keon Coleman",
+     "cpt": false,
+     "proj": 3.96,
+     "actual": 11.3
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "DJ Moore",
+   "team": "BUF",
+   "pos": "WR",
+   "proj": 13.18,
+   "actual": 32.3
+  },
+  {
+   "player": "Caleb Williams",
+   "team": "CHI",
+   "pos": "QB",
+   "proj": 20.0,
+   "actual": 35.54
+  },
+  {
+   "player": "Khalil Shakir",
+   "team": "BUF",
+   "pos": "WR",
+   "proj": 14.4,
+   "actual": 28.0
+  },
+  {
+   "player": "Josh Allen",
+   "team": "BUF",
+   "pos": "QB",
+   "proj": 21.84,
+   "actual": 33.54
+  },
+  {
+   "player": "Luther Burden III",
+   "team": "CHI",
+   "pos": "WR",
+   "proj": 10.1,
+   "actual": 21.2
+  }
+ ],
+ "contest": {
+  "entries": 23781,
+  "winning_score": 168.18,
+  "top1pct_score": 159.15,
+  "top10pct_score": 144.88,
+  "top25pct_score": 135.25,
+  "median_score": 122.78,
+  "standings_file": "contest-standings-198839830.zip",
+  "steph_place": 5329,
+  "steph_score": 136.38
+ },
+ "captain_rules": {
+  "total_band": "high",
+  "best_cpt": "Keon Coleman",
+  "best_cpt_pos": "WR",
+  "best_cpt_team": "BUF",
+  "cpt_rule_match": "yes",
+  "spread_rule_match": "",
+  "favored_pos": "WR",
+  "favorite": "BUF",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.259,
+  "players": 27,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.667,
+    "players": 3
+   },
+   "RB": {
+    "hit_rate": 0.0,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.0,
+    "players": 4
+   },
+   "WR": {
+    "hit_rate": 0.5,
+    "players": 10
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Roschon Johnson",
+   "team": "CHI",
+   "pos": "RB",
+   "fill_for": "Salvon Ahmed",
+   "bump": 2.91,
+   "proj": 4.51,
+   "actual": 0.0
+  }
+ ],
+ "field": {
+  "game_id": "2026_15_CHI_BUF",
+  "entries": 23781,
+  "winning_score": 168.18,
+  "winner": "Contest winner (1st jacdaniels304, 168.18)",
+  "score_cuts": {
+   "top1pct_score": 159.15,
+   "top10pct_score": 144.88,
+   "top25pct_score": 135.25,
+   "median_score": 122.78
+  },
+  "lineups": [
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 3 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 128.03,
+    "place": 9142,
+    "top_pct": 38.4,
+    "entered_rank": 9142,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Shakir Captain; entered 3 times in the First Down)",
+    "group": "Human pick",
+    "points": 136.38,
+    "place": 5329,
+    "top_pct": 22.4,
+    "entered_rank": 5329,
+    "missing": []
+   },
+   {
+    "label": "Steph second lineup (human picks; Odunze Captain; 3 times in the First Down + her Singleback entry)",
+    "group": "Human pick",
+    "points": 122.53,
+    "place": 12056,
+    "top_pct": 50.7,
+    "entered_rank": 12056,
+    "missing": []
+   },
+   {
+    "label": "Event projector test (not used for picks; top projected lineup under the cap)",
+    "group": "Event projector test",
+    "points": 128.03,
+    "place": 9142,
+    "top_pct": 38.4,
+    "entered_rank": 9142,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839830.zip",
+  "source_bytes": 434415
+ }
+}

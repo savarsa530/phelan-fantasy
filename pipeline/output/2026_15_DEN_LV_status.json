@@ -1,0 +1,61 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-20T15:56:05Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Jonathon Cooper",
+   "team": "DEN",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Ankle",
+   "updated": "2026-12-19T01:25Z"
+  },
+  {
+   "name": "Darrell Luter Jr.",
+   "team": "LV",
+   "pos": "CB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Hamstring",
+   "updated": "2026-12-19T02:56Z"
+  },
+  {
+   "name": "JJ Pegues",
+   "team": "LV",
+   "pos": "DT",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Elbow",
+   "updated": "2026-12-18T22:18Z"
+  },
+  {
+   "name": "Jack Bech",
+   "team": "LV",
+   "pos": "WR",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Concussion",
+   "updated": "2026-12-18T20:38Z"
+  },
+  {
+   "name": "Jeremy Chinn",
+   "team": "LV",
+   "pos": "S",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Back",
+   "updated": "2026-12-20T04:14Z"
+  },
+  {
+   "name": "Trey Zuhn III",
+   "team": "LV",
+   "pos": "C",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Illness",
+   "updated": "2026-12-19T02:51Z"
+  }
+ ]
+}

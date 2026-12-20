@@ -1,0 +1,79 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-20T15:55:54Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Jake Ferguson",
+   "team": "DAL",
+   "pos": "TE",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee - MCL",
+   "updated": "2026-12-20T13:00Z"
+  },
+  {
+   "name": "KaVontae Turpin",
+   "team": "DAL",
+   "pos": "WR",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Toe",
+   "updated": "2026-12-19T01:30Z"
+  },
+  {
+   "name": "Davante Adams",
+   "team": "LA",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Hamstring",
+   "updated": "2026-12-16T21:26Z"
+  },
+  {
+   "name": "Josh Wallace",
+   "team": "LA",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Hamstring",
+   "updated": "2026-12-18T23:59Z"
+  },
+  {
+   "name": "Myles Garrett",
+   "team": "LA",
+   "pos": "DE",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee",
+   "updated": "2026-12-18T19:33Z"
+  },
+  {
+   "name": "Omar Speights",
+   "team": "LA",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee - MCL",
+   "updated": "2026-12-18T23:55Z"
+  },
+  {
+   "name": "Puka Nacua",
+   "team": "LA",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Knee - MCL",
+   "updated": "2026-12-14T22:39Z"
+  },
+  {
+   "name": "Warren McClendon Jr.",
+   "team": "LA",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Triceps",
+   "updated": "2026-12-17T01:58Z"
+  }
+ ]
+}

@@ -71,7 +71,9 @@ Model picks and human picks are listed apart.
 
 | Lineup | Kind | DK pts | Would have placed | Top % |
 |---|---|---|---|---|
+| Top-projection lineup | Model | 81.49 | 3,450 of 11,890 (this exact lineup was entered) | 29.0% |
 | Winners' pattern (rules from the 163-game study + 3 of our games: Captain from the favored team) | Winners' pattern test | 81.49 | 3,450 of 11,890 (this exact lineup was entered) | 29.0% |
 | Steph final (human picks) | Human pick | 76.89 | 5,491 of 11,890 (this exact lineup was entered) | 46.2% |
+| Hindsight best | Best possible (hindsight) | 114.04 | 1 of 11,890 | under 0.1% |
 
 <!-- field:end -->

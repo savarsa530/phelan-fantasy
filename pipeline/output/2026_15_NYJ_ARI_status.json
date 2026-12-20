@@ -1,0 +1,79 @@
+{
+ "source": "ESPN",
+ "checked": "2026-12-20T15:55:42Z",
+ "in_window": false,
+ "players": [
+  {
+   "name": "Carson Beck",
+   "team": "ARI",
+   "pos": "QB",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Back",
+   "updated": "2026-12-20T13:26Z"
+  },
+  {
+   "name": "Jeremiyah Love",
+   "team": "ARI",
+   "pos": "RB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Ankle",
+   "updated": "2026-12-19T21:06Z"
+  },
+  {
+   "name": "Teagan Quitoriano",
+   "team": "ARI",
+   "pos": "TE",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Hamstring",
+   "updated": "2026-12-18T22:08Z"
+  },
+  {
+   "name": "Wydett Williams Jr.",
+   "team": "ARI",
+   "pos": "S",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Knee",
+   "updated": "2026-12-19T01:39Z"
+  },
+  {
+   "name": "Anez Cooper",
+   "team": "NYJ",
+   "pos": "G",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Shoulder",
+   "updated": "2026-12-13T00:41Z"
+  },
+  {
+   "name": "Blake Freeland",
+   "team": "NYJ",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Back",
+   "updated": "2026-12-16T01:31Z"
+  },
+  {
+   "name": "Max Mitchell",
+   "team": "NYJ",
+   "pos": "OT",
+   "status": "Questionable",
+   "espn": "Questionable",
+   "detail": "Concussion",
+   "updated": "2026-12-20T01:34Z"
+  },
+  {
+   "name": "Tyler Baron",
+   "team": "NYJ",
+   "pos": "DE",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Knee",
+   "updated": "2026-12-19T02:26Z"
+  }
+ ]
+}

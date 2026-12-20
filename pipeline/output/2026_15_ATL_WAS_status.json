@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T00:01:00Z",
- "in_window": false,
+ "checked": "2026-12-20T15:54:57Z",
+ "in_window": true,
  "players": [
   {
    "name": "Billy Bowman Jr.",
@@ -46,7 +46,7 @@
    "status": "Questionable",
    "espn": "Questionable",
    "detail": "Knee - Meniscus",
-   "updated": "2026-12-18T21:06Z"
+   "updated": "2026-12-20T12:49Z"
   },
   {
    "name": "Charles Omenihu",
