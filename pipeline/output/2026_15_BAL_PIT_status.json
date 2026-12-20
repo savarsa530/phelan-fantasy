@@ -1,8 +1,17 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T01:05:50Z",
+ "checked": "2026-12-20T02:48:44Z",
  "in_window": false,
  "players": [
+  {
+   "name": "Bilhal Kone",
+   "team": "BAL",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Quadriceps",
+   "updated": "2026-12-20T01:59Z"
+  },
   {
    "name": "Devontez Walker",
    "team": "BAL",

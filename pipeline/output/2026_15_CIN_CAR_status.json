@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T01:04:54Z",
+ "checked": "2026-12-20T02:47:39Z",
  "in_window": false,
  "players": [
   {
@@ -37,7 +37,7 @@
    "status": "Out",
    "espn": "Injured Reserve",
    "detail": "Wrist",
-   "updated": "2026-12-18T22:15Z"
+   "updated": "2026-12-20T00:55Z"
   },
   {
    "name": "Ikem Ekwonu",
@@ -46,7 +46,7 @@
    "status": "Out",
    "espn": "Out",
    "detail": "Knee",
-   "updated": "2026-12-19T02:07Z"
+   "updated": "2026-12-20T01:52Z"
   },
   {
    "name": "Jaycee Horn",
@@ -82,7 +82,7 @@
    "status": "Out",
    "espn": "Injured Reserve",
    "detail": "Groin",
-   "updated": "2026-12-17T00:17Z"
+   "updated": "2026-12-20T01:48Z"
   },
   {
    "name": "Samaje Perine",

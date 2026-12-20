@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-19T21:18:11Z",
+ "checked": "2026-12-20T02:48:35Z",
  "in_window": false,
  "players": [
   {
@@ -65,6 +65,15 @@
    "espn": "Out",
    "detail": "Shoulder",
    "updated": "2026-12-19T02:41Z"
+  },
+  {
+   "name": "Korie Black",
+   "team": "NYG",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Groin",
+   "updated": "2026-12-20T02:09Z"
   }
  ]
 }

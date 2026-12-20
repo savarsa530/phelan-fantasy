@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T01:05:34Z",
+ "checked": "2026-12-20T02:48:26Z",
  "in_window": false,
  "players": [
   {
@@ -128,6 +128,15 @@
    "espn": "Questionable",
    "detail": "Ankle",
    "updated": "2026-12-18T21:17Z"
+  },
+  {
+   "name": "Trey Moore",
+   "team": "MIA",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Injured Reserve",
+   "detail": "Ankle",
+   "updated": "2026-12-20T02:02Z"
   },
   {
    "name": "Zayne Anderson",
