@@ -15,3 +15,4 @@ game_id,mode,final,total_pts,total_line,players,mae,bias,spearman,naive_mae,naiv
 2026_14_BUF_GB,backtest,BUF 40 @ GB 37,77,51.5,33,4.25,0.75,0.682,4.28,0.687,5,2,0.955,False,,,,,,,
 2026_14_PIT_JAX,live,PIT 9 @ JAX 27,36,37.5,32,2.68,-0.16,0.804,3.64,0.642,2,8,0.705,True,92.4,,,,,,
 2026_15_SF_LAC,live,SF 31 @ LAC 21,52,50.5,33,4.83,-0.15,0.485,4.85,0.474,3,2,0.62,True,146.02,99.08,high,RB,no,yes,0.188
+2026_15_SEA_PHI,live,SEA 25 @ PHI 17,42,40.5,27,3.08,0.44,0.887,3.1,0.811,4,3,0.715,True,109.74,,low,QB,no,no,0.115

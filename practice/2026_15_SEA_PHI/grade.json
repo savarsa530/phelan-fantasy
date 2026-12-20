@@ -1,0 +1,672 @@
+{
+ "game_id": "2026_15_SEA_PHI",
+ "final": "SEA 25 @ PHI 17",
+ "line": "spread -11.5 (home), total 40.5",
+ "total_pts": 42,
+ "note": "",
+ "salaries": true,
+ "mae": 3.08,
+ "bias": 0.44,
+ "spearman": 0.887,
+ "naive_mae": 3.1,
+ "naive_spearman": 0.811,
+ "top6_overlap": 4,
+ "top_proj": "Jaxon Smith-Njigba",
+ "top_proj_finish": 3,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Joe Milton III",
+   "flex": [
+    "DeVonta Smith",
+    "Sam Darnold",
+    "Cooper Kupp",
+    "Jason Myers",
+    "Emanuel Wilson"
+   ],
+   "points": 114.04,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Joe Milton III",
+     "cpt": true,
+     "proj": 10.78,
+     "actual": 22.8
+    },
+    {
+     "name": "DeVonta Smith",
+     "cpt": false,
+     "proj": 13.74,
+     "actual": 19.9
+    },
+    {
+     "name": "Sam Darnold",
+     "cpt": false,
+     "proj": 18.07,
+     "actual": 16.74
+    },
+    {
+     "name": "Cooper Kupp",
+     "cpt": false,
+     "proj": 8.44,
+     "actual": 16.6
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    },
+    {
+     "name": "Emanuel Wilson",
+     "cpt": false,
+     "proj": 10.57,
+     "actual": 11.6
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Jaxon Smith-Njigba",
+   "flex": [
+    "Sam Darnold",
+    "Zach Charbonnet",
+    "Emanuel Wilson",
+    "Jason Myers",
+    "Elijah Moore"
+   ],
+   "points": 81.49,
+   "pct": 0.715,
+   "players": [
+    {
+     "name": "Jaxon Smith-Njigba",
+     "cpt": true,
+     "proj": 30.54,
+     "actual": 17.5
+    },
+    {
+     "name": "Sam Darnold",
+     "cpt": false,
+     "proj": 18.07,
+     "actual": 16.74
+    },
+    {
+     "name": "Zach Charbonnet",
+     "cpt": false,
+     "proj": 16.43,
+     "actual": 7.7
+    },
+    {
+     "name": "Emanuel Wilson",
+     "cpt": false,
+     "proj": 10.57,
+     "actual": 11.6
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    },
+    {
+     "name": "Elijah Moore",
+     "cpt": false,
+     "proj": 4.91,
+     "actual": 4.2
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 3 of our games: Captain from the favored team)",
+   "cpt": "Jaxon Smith-Njigba",
+   "flex": [
+    "Sam Darnold",
+    "Zach Charbonnet",
+    "Emanuel Wilson",
+    "Jason Myers",
+    "Elijah Moore"
+   ],
+   "points": 81.49,
+   "pct": 0.715,
+   "players": [
+    {
+     "name": "Jaxon Smith-Njigba",
+     "cpt": true,
+     "proj": 30.54,
+     "actual": 17.5
+    },
+    {
+     "name": "Sam Darnold",
+     "cpt": false,
+     "proj": 18.07,
+     "actual": 16.74
+    },
+    {
+     "name": "Zach Charbonnet",
+     "cpt": false,
+     "proj": 16.43,
+     "actual": 7.7
+    },
+    {
+     "name": "Emanuel Wilson",
+     "cpt": false,
+     "proj": 10.57,
+     "actual": 11.6
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    },
+    {
+     "name": "Elijah Moore",
+     "cpt": false,
+     "proj": 4.91,
+     "actual": 4.2
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks)",
+   "cpt": "Jaxon Smith-Njigba",
+   "flex": [
+    "Sam Darnold",
+    "Zach Charbonnet",
+    "SEA DST",
+    "Jason Myers",
+    "Elijah Moore"
+   ],
+   "points": 76.89,
+   "pct": 0.674,
+   "players": [
+    {
+     "name": "Jaxon Smith-Njigba",
+     "cpt": true,
+     "proj": 30.54,
+     "actual": 17.5
+    },
+    {
+     "name": "Sam Darnold",
+     "cpt": false,
+     "proj": 18.07,
+     "actual": 16.74
+    },
+    {
+     "name": "Zach Charbonnet",
+     "cpt": false,
+     "proj": 16.43,
+     "actual": 7.7
+    },
+    {
+     "name": "SEA DST",
+     "cpt": false,
+     "proj": 6.69,
+     "actual": 7.0
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    },
+    {
+     "name": "Elijah Moore",
+     "cpt": false,
+     "proj": 4.91,
+     "actual": 4.2
+    }
+   ]
+  },
+  {
+   "label": "Event projector test (not used for picks; top projected lineup under the cap)",
+   "cpt": "Jaxon Smith-Njigba",
+   "flex": [
+    "DeVonta Smith",
+    "Zach Charbonnet",
+    "Jason Myers",
+    "SEA DST",
+    "Elijah Moore"
+   ],
+   "points": 80.05,
+   "pct": 0.702,
+   "players": [
+    {
+     "name": "Jaxon Smith-Njigba",
+     "cpt": true,
+     "proj": 30.54,
+     "actual": 17.5
+    },
+    {
+     "name": "DeVonta Smith",
+     "cpt": false,
+     "proj": 13.74,
+     "actual": 19.9
+    },
+    {
+     "name": "Zach Charbonnet",
+     "cpt": false,
+     "proj": 16.43,
+     "actual": 7.7
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    },
+    {
+     "name": "SEA DST",
+     "cpt": false,
+     "proj": 6.69,
+     "actual": 7.0
+    },
+    {
+     "name": "Elijah Moore",
+     "cpt": false,
+     "proj": 4.91,
+     "actual": 4.2
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st ronmartinez, 109.74)",
+   "cpt": "Cooper Kupp",
+   "flex": [
+    "Sam Darnold",
+    "DeVonta Smith",
+    "Joe Milton III",
+    "Makai Lemon",
+    "Jason Myers"
+   ],
+   "points": 109.74,
+   "pct": 0.962,
+   "players": [
+    {
+     "name": "Cooper Kupp",
+     "cpt": true,
+     "proj": 8.44,
+     "actual": 16.6
+    },
+    {
+     "name": "Sam Darnold",
+     "cpt": false,
+     "proj": 18.07,
+     "actual": 16.74
+    },
+    {
+     "name": "DeVonta Smith",
+     "cpt": false,
+     "proj": 13.74,
+     "actual": 19.9
+    },
+    {
+     "name": "Joe Milton III",
+     "cpt": false,
+     "proj": 10.78,
+     "actual": 22.8
+    },
+    {
+     "name": "Makai Lemon",
+     "cpt": false,
+     "proj": 6.1,
+     "actual": 10.4
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (2nd ronmartinez and 2 more, 108.99)",
+   "cpt": "DeVonta Smith",
+   "flex": [
+    "Sam Darnold",
+    "Joe Milton III",
+    "Cooper Kupp",
+    "Jason Myers",
+    "AJ Barner"
+   ],
+   "points": 108.99,
+   "pct": 0.956,
+   "players": [
+    {
+     "name": "DeVonta Smith",
+     "cpt": true,
+     "proj": 13.74,
+     "actual": 19.9
+    },
+    {
+     "name": "Sam Darnold",
+     "cpt": false,
+     "proj": 18.07,
+     "actual": 16.74
+    },
+    {
+     "name": "Joe Milton III",
+     "cpt": false,
+     "proj": 10.78,
+     "actual": 22.8
+    },
+    {
+     "name": "Cooper Kupp",
+     "cpt": false,
+     "proj": 8.44,
+     "actual": 16.6
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    },
+    {
+     "name": "AJ Barner",
+     "cpt": false,
+     "proj": 7.73,
+     "actual": 8.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (5th FootballFoolery and 2 more, 107.99)",
+   "cpt": "DeVonta Smith",
+   "flex": [
+    "Sam Darnold",
+    "Joe Milton III",
+    "Cooper Kupp",
+    "SEA DST",
+    "Jason Myers"
+   ],
+   "points": 107.99,
+   "pct": 0.947,
+   "players": [
+    {
+     "name": "DeVonta Smith",
+     "cpt": true,
+     "proj": 13.74,
+     "actual": 19.9
+    },
+    {
+     "name": "Sam Darnold",
+     "cpt": false,
+     "proj": 18.07,
+     "actual": 16.74
+    },
+    {
+     "name": "Joe Milton III",
+     "cpt": false,
+     "proj": 10.78,
+     "actual": 22.8
+    },
+    {
+     "name": "Cooper Kupp",
+     "cpt": false,
+     "proj": 8.44,
+     "actual": 16.6
+    },
+    {
+     "name": "SEA DST",
+     "cpt": false,
+     "proj": 6.69,
+     "actual": 7.0
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (8th SeanDre, 107.84)",
+   "cpt": "Joe Milton III",
+   "flex": [
+    "Sam Darnold",
+    "DeVonta Smith",
+    "Makai Lemon",
+    "Emanuel Wilson",
+    "Jason Myers"
+   ],
+   "points": 107.84,
+   "pct": 0.946,
+   "players": [
+    {
+     "name": "Joe Milton III",
+     "cpt": true,
+     "proj": 10.78,
+     "actual": 22.8
+    },
+    {
+     "name": "Sam Darnold",
+     "cpt": false,
+     "proj": 18.07,
+     "actual": 16.74
+    },
+    {
+     "name": "DeVonta Smith",
+     "cpt": false,
+     "proj": 13.74,
+     "actual": 19.9
+    },
+    {
+     "name": "Makai Lemon",
+     "cpt": false,
+     "proj": 6.1,
+     "actual": 10.4
+    },
+    {
+     "name": "Emanuel Wilson",
+     "cpt": false,
+     "proj": 10.57,
+     "actual": 11.6
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (9th De3j, 107.70)",
+   "cpt": "Joe Milton III",
+   "flex": [
+    "DeVonta Smith",
+    "Makai Lemon",
+    "Cooper Kupp",
+    "Emanuel Wilson",
+    "Jason Myers"
+   ],
+   "points": 107.7,
+   "pct": 0.944,
+   "players": [
+    {
+     "name": "Joe Milton III",
+     "cpt": true,
+     "proj": 10.78,
+     "actual": 22.8
+    },
+    {
+     "name": "DeVonta Smith",
+     "cpt": false,
+     "proj": 13.74,
+     "actual": 19.9
+    },
+    {
+     "name": "Makai Lemon",
+     "cpt": false,
+     "proj": 6.1,
+     "actual": 10.4
+    },
+    {
+     "name": "Cooper Kupp",
+     "cpt": false,
+     "proj": 8.44,
+     "actual": 16.6
+    },
+    {
+     "name": "Emanuel Wilson",
+     "cpt": false,
+     "proj": 10.57,
+     "actual": 11.6
+    },
+    {
+     "name": "Jason Myers",
+     "cpt": false,
+     "proj": 8.37,
+     "actual": 15.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Jaxon Smith-Njigba",
+   "team": "SEA",
+   "pos": "WR",
+   "proj": 30.54,
+   "actual": 17.5
+  },
+  {
+   "player": "Joe Milton III",
+   "team": "PHI",
+   "pos": "QB",
+   "proj": 10.78,
+   "actual": 22.8
+  },
+  {
+   "player": "Zach Charbonnet",
+   "team": "SEA",
+   "pos": "RB",
+   "proj": 16.43,
+   "actual": 7.7
+  },
+  {
+   "player": "Cooper Kupp",
+   "team": "SEA",
+   "pos": "WR",
+   "proj": 8.44,
+   "actual": 16.6
+  },
+  {
+   "player": "Jason Myers",
+   "team": "SEA",
+   "pos": "K",
+   "proj": 8.37,
+   "actual": 15.0
+  }
+ ],
+ "contest": {
+  "entries": 11890,
+  "winning_score": 109.74,
+  "top1pct_score": 99.24,
+  "top10pct_score": 89.14,
+  "top25pct_score": 82.4,
+  "median_score": 76.65,
+  "standings_file": "contest-standings-198839791.zip",
+  "steph_place": 5491,
+  "steph_score": 76.89
+ },
+ "captain_rules": {
+  "total_band": "low",
+  "best_cpt": "Joe Milton III",
+  "best_cpt_pos": "QB",
+  "best_cpt_team": "PHI",
+  "cpt_rule_match": "no",
+  "spread_rule_match": "no",
+  "favored_pos": "RB",
+  "favorite": "SEA",
+  "big_spread": true
+ },
+ "ceiling": {
+  "hit_rate": 0.115,
+  "players": 26,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 3
+   },
+   "RB": {
+    "hit_rate": 0.0,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.2,
+    "players": 5
+   },
+   "WR": {
+    "hit_rate": 0.125,
+    "players": 8
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Elijah Moore",
+   "team": "PHI",
+   "pos": "WR",
+   "fill_for": "Darius Cooper",
+   "bump": 1.83,
+   "proj": 4.91,
+   "actual": 4.2
+  }
+ ],
+ "field": {
+  "game_id": "2026_15_SEA_PHI",
+  "entries": 11890,
+  "winning_score": 109.74,
+  "winner": "Contest winner (1st ronmartinez, 109.74)",
+  "score_cuts": {
+   "top1pct_score": 99.24,
+   "top10pct_score": 89.14,
+   "top25pct_score": 82.4,
+   "median_score": 76.65
+  },
+  "lineups": [
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 3 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 81.49,
+    "place": 3450,
+    "top_pct": 29.0,
+    "entered_rank": 3395,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks)",
+    "group": "Human pick",
+    "points": 76.89,
+    "place": 5491,
+    "top_pct": 46.2,
+    "entered_rank": 5491,
+    "missing": []
+   },
+   {
+    "label": "Event projector test (not used for picks; top projected lineup under the cap)",
+    "group": "Event projector test",
+    "points": 80.05,
+    "place": 3969,
+    "top_pct": 33.4,
+    "entered_rank": 3969,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839791.zip",
+  "source_bytes": 215153
+ }
+}
