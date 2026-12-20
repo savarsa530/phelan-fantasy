@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T15:53:49Z",
- "in_window": false,
+ "checked": "2026-12-20T23:34:21Z",
+ "in_window": true,
  "players": [
   {
    "name": "Blake Miller",
@@ -101,6 +101,15 @@
    "espn": "Injured Reserve",
    "detail": "Shoulder",
    "updated": "2026-12-15T22:47Z"
+  },
+  {
+   "name": "Carson Wentz",
+   "team": "MIN",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Out",
+   "detail": "Back",
+   "updated": "2026-12-20T22:04Z"
   },
   {
    "name": "Gavin Bartholomew",
