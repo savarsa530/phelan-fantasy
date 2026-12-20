@@ -11,6 +11,24 @@
  },
  "lineups": [
   {
+   "label": "Hindsight best",
+   "group": "Best possible (hindsight)",
+   "points": 167.73,
+   "place": 9,
+   "top_pct": 0.0,
+   "entered_rank": 9,
+   "missing": []
+  },
+  {
+   "label": "Top-projection lineup",
+   "group": "Model",
+   "points": 122.33,
+   "place": 12393,
+   "top_pct": 52.1,
+   "entered_rank": 12393,
+   "missing": []
+  },
+  {
    "label": "Winners' pattern (rules from the 163-game study + 3 of our games: Captain from the favored team)",
    "group": "Winners' pattern test",
    "points": 128.03,

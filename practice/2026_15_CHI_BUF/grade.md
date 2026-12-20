@@ -71,8 +71,10 @@ Model picks and human picks are listed apart.
 
 | Lineup | Kind | DK pts | Would have placed | Top % |
 |---|---|---|---|---|
+| Top-projection lineup | Model | 122.33 | 12,393 of 23,781 (this exact lineup was entered) | 52.1% |
 | Winners' pattern (rules from the 163-game study + 3 of our games: Captain from the favored team) | Winners' pattern test | 128.03 | 9,142 of 23,781 (this exact lineup was entered) | 38.4% |
 | Steph final (human picks; Shakir Captain; entered 3 times in the First Down) | Human pick | 136.38 | 5,329 of 23,781 (this exact lineup was entered) | 22.4% |
 | Steph second lineup (human picks; Odunze Captain; 3 times in the First Down + her Singleback entry) | Human pick | 122.53 | 12,056 of 23,781 (this exact lineup was entered) | 50.7% |
+| Hindsight best | Best possible (hindsight) | 167.73 | 9 of 23,781 (this exact lineup was entered) | under 0.1% |
 
 <!-- field:end -->

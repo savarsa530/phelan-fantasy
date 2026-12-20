@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T15:55:30Z",
+ "checked": "2026-12-20T16:11:05Z",
  "in_window": true,
  "players": [
   {
@@ -79,10 +79,10 @@
    "name": "Chris Boswell",
    "team": "PIT",
    "pos": "K",
-   "status": "Questionable",
-   "espn": "Questionable",
+   "status": "Out",
+   "espn": "Out",
    "detail": "Back",
-   "updated": "2026-12-18T20:22Z"
+   "updated": "2026-12-20T16:05Z"
   },
   {
    "name": "Donte Kent",
