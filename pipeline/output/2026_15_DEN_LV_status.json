@@ -1,25 +1,115 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T20:06:03Z",
+ "checked": "2026-12-20T21:24:58Z",
  "in_window": true,
  "players": [
   {
-   "name": "Jeremy Chinn",
-   "team": "LV",
-   "pos": "S",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "",
-   "updated": "2026-12-20T04:14Z"
+   "name": "Dallen Bentley",
+   "team": "DEN",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:58Z"
   },
   {
-   "name": "Trey Zuhn III",
+   "name": "Jonathon Cooper",
+   "team": "DEN",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Ankle",
+   "updated": "2026-12-20T19:58Z"
+  },
+  {
+   "name": "Kage Casey",
+   "team": "DEN",
+   "pos": "OT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:58Z"
+  },
+  {
+   "name": "Lil'Jordan Humphrey",
+   "team": "DEN",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T20:09Z"
+  },
+  {
+   "name": "Sam Ehlinger",
+   "team": "DEN",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T20:06Z"
+  },
+  {
+   "name": "Taylor Rapp",
+   "team": "DEN",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:58Z"
+  },
+  {
+   "name": "Carter Runyon",
    "team": "LV",
-   "pos": "C",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Illness",
-   "updated": "2026-12-19T02:51Z"
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:58Z"
+  },
+  {
+   "name": "Dalton Johnson",
+   "team": "LV",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:58Z"
+  },
+  {
+   "name": "Darrell Luter Jr.",
+   "team": "LV",
+   "pos": "CB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Hamstring",
+   "updated": "2026-12-20T20:07Z"
+  },
+  {
+   "name": "Dont'e Thornton Jr.",
+   "team": "LV",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:58Z"
+  },
+  {
+   "name": "JJ Pegues",
+   "team": "LV",
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Elbow",
+   "updated": "2026-12-20T20:21Z"
+  },
+  {
+   "name": "Jack Bech",
+   "team": "LV",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Concussion",
+   "updated": "2026-12-20T20:03Z"
   }
  ]
 }

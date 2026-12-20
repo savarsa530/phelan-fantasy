@@ -1,21 +1,12 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T20:05:53Z",
+ "checked": "2026-12-20T21:24:44Z",
  "in_window": true,
  "players": [
   {
    "name": "Alijah Clark",
    "team": "DAL",
    "pos": "S",
-   "status": "Out",
-   "espn": "Inactive",
-   "detail": "Coach's Decision",
-   "updated": "2026-12-20T19:59Z"
-  },
-  {
-   "name": "Anthony Smith",
-   "team": "DAL",
-   "pos": "WR",
    "status": "Out",
    "espn": "Inactive",
    "detail": "Coach's Decision",
@@ -43,10 +34,10 @@
    "name": "Jake Ferguson",
    "team": "DAL",
    "pos": "TE",
-   "status": "Questionable",
-   "espn": "Questionable",
+   "status": "Out",
+   "espn": "Inactive",
    "detail": "Knee - MCL",
-   "updated": "2026-12-20T13:00Z"
+   "updated": "2026-12-20T19:57Z"
   },
   {
    "name": "Justin Barron",
@@ -58,6 +49,15 @@
    "updated": "2026-12-20T19:59Z"
   },
   {
+   "name": "Brennan Presley",
+   "team": "LA",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T20:04Z"
+  },
+  {
    "name": "Davante Adams",
    "team": "LA",
    "pos": "WR",
@@ -67,31 +67,49 @@
    "updated": "2026-12-16T21:26Z"
   },
   {
+   "name": "Desjuan Johnson",
+   "team": "LA",
+   "pos": "DE",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T20:04Z"
+  },
+  {
    "name": "Josh Wallace",
    "team": "LA",
    "pos": "CB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Hamstring",
-   "updated": "2026-12-18T23:59Z"
+   "updated": "2026-12-20T20:04Z"
   },
   {
-   "name": "Myles Garrett",
+   "name": "Larrell Murchison",
    "team": "LA",
    "pos": "DE",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Knee",
-   "updated": "2026-12-18T19:33Z"
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T20:04Z"
+  },
+  {
+   "name": "Maximus Pulley",
+   "team": "LA",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T20:04Z"
   },
   {
    "name": "Omar Speights",
    "team": "LA",
    "pos": "LB",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Inactive",
    "detail": "Knee - MCL",
-   "updated": "2026-12-18T23:55Z"
+   "updated": "2026-12-20T20:04Z"
   },
   {
    "name": "Puka Nacua",
@@ -101,6 +119,15 @@
    "espn": "Injured Reserve",
    "detail": "Knee - MCL",
    "updated": "2026-12-14T22:39Z"
+  },
+  {
+   "name": "Ty Simpson",
+   "team": "LA",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T20:21Z"
   },
   {
    "name": "Warren McClendon Jr.",
