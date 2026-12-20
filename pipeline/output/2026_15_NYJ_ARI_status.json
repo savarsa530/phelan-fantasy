@@ -1,16 +1,25 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T17:56:16Z",
+ "checked": "2026-12-20T20:05:44Z",
  "in_window": true,
  "players": [
   {
-   "name": "Carson Beck",
+   "name": "Hayden Conner",
    "team": "ARI",
-   "pos": "QB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Back",
-   "updated": "2026-12-20T13:26Z"
+   "pos": "G",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:37Z"
+  },
+  {
+   "name": "Jared Harrison-Hunte",
+   "team": "ARI",
+   "pos": "DE",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:37Z"
   },
   {
    "name": "Jeremiyah Love",
@@ -22,22 +31,49 @@
    "updated": "2026-12-19T21:06Z"
   },
   {
+   "name": "Joey Aguilar",
+   "team": "ARI",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:37Z"
+  },
+  {
+   "name": "Josh Johnson",
+   "team": "ARI",
+   "pos": "QB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:37Z"
+  },
+  {
+   "name": "Riley Wilson",
+   "team": "ARI",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:37Z"
+  },
+  {
    "name": "Teagan Quitoriano",
    "team": "ARI",
    "pos": "TE",
-   "status": "Questionable",
-   "espn": "Questionable",
+   "status": "Out",
+   "espn": "Inactive",
    "detail": "Hamstring",
-   "updated": "2026-12-18T22:08Z"
+   "updated": "2026-12-20T19:37Z"
   },
   {
    "name": "Wydett Williams Jr.",
    "team": "ARI",
    "pos": "S",
-   "status": "Questionable",
-   "espn": "Questionable",
+   "status": "Out",
+   "espn": "Inactive",
    "detail": "Knee",
-   "updated": "2026-12-19T01:39Z"
+   "updated": "2026-12-20T19:37Z"
   },
   {
    "name": "Anez Cooper",
@@ -58,22 +94,49 @@
    "updated": "2026-12-16T01:31Z"
   },
   {
-   "name": "Marcelino McCrary-Ball",
+   "name": "Jack Heflin",
    "team": "NYJ",
-   "pos": "LB",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Ankle",
-   "updated": "2026-12-20T01:32Z"
+   "pos": "DT",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:39Z"
   },
   {
-   "name": "Max Mitchell",
+   "name": "Jaden Keller",
    "team": "NYJ",
-   "pos": "OT",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Concussion",
-   "updated": "2026-12-20T01:34Z"
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:39Z"
+  },
+  {
+   "name": "Jelani Woods",
+   "team": "NYJ",
+   "pos": "TE",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:39Z"
+  },
+  {
+   "name": "Tim Patrick",
+   "team": "NYJ",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:39Z"
+  },
+  {
+   "name": "Trevin Wallace",
+   "team": "NYJ",
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:39Z"
   },
   {
    "name": "Tyler Baron",

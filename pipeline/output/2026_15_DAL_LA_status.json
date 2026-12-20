@@ -1,8 +1,44 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T15:55:54Z",
- "in_window": false,
+ "checked": "2026-12-20T20:05:53Z",
+ "in_window": true,
  "players": [
+  {
+   "name": "Alijah Clark",
+   "team": "DAL",
+   "pos": "S",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:59Z"
+  },
+  {
+   "name": "Anthony Smith",
+   "team": "DAL",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:59Z"
+  },
+  {
+   "name": "Camden Brown",
+   "team": "DAL",
+   "pos": "WR",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:59Z"
+  },
+  {
+   "name": "Elijah Klein",
+   "team": "DAL",
+   "pos": "G",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:59Z"
+  },
   {
    "name": "Jake Ferguson",
    "team": "DAL",
@@ -13,13 +49,13 @@
    "updated": "2026-12-20T13:00Z"
   },
   {
-   "name": "KaVontae Turpin",
+   "name": "Justin Barron",
    "team": "DAL",
-   "pos": "WR",
-   "status": "Questionable",
-   "espn": "Questionable",
-   "detail": "Toe",
-   "updated": "2026-12-19T01:30Z"
+   "pos": "LB",
+   "status": "Out",
+   "espn": "Inactive",
+   "detail": "Coach's Decision",
+   "updated": "2026-12-20T19:59Z"
   },
   {
    "name": "Davante Adams",

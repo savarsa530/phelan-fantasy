@@ -1,6 +1,6 @@
 {
  "source": "ESPN",
- "checked": "2026-12-20T02:47:29Z",
+ "checked": "2026-12-20T20:05:32Z",
  "in_window": false,
  "players": [
   {
@@ -118,7 +118,7 @@
    "status": "Out",
    "espn": "Injured Reserve",
    "detail": "Illness",
-   "updated": "2026-12-19T20:16Z"
+   "updated": "2026-12-20T18:50Z"
   }
  ]
 }
