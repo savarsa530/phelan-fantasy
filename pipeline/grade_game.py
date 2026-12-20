@@ -48,15 +48,16 @@ def actual_points(game_id, max_age):
         columns={"player_id": "gsis_id", "player_display_name": "player"})
     score = {g.home_team: g.home_score, g.away_team: g.away_score}
     opp = {g.home_team: g.away_team, g.away_team: g.home_team}
+    dw = bs.dst_weeks(s).set_index("team")
     dst = []
     for team in (g.home_team, g.away_team):
-        t = s[s.team == team]
-        non_pa = (t.def_sacks.sum() + 2 * t.def_interceptions.sum() + 2 * t.fumble_recovery_opp.sum()
-                  + 6 * t.def_tds.sum() + 2 * t.def_safeties.sum() + 2 * t.def_fg_blocks.sum())
-        # special-teams TDs are already in the returner's player row; DK also credits the DST
-        non_pa += 6 * t.special_teams_tds.sum()
+        o = opp[team]
+        # special-teams TDs are in the returner's player row too; DK credits both him and the DST
+        non_pa = float(dw.non_pa.get(team, 0))
+        # DK points allowed leave out the opponent's defensive TDs and safeties
+        pa = score[o] - float(dw.not_pa.get(o, 0))
         dst.append(dict(gsis_id=f"DST_{team}", player=f"{team} DST", team=team,
-                        actual=round(non_pa + bs.pa_points(score[opp[team]]), 2)))
+                        actual=round(non_pa + bs.pa_points(pa), 2)))
     rows = pd.concat([rows, pd.DataFrame(dst)], ignore_index=True)
     final = f"{g.away_team} {int(g.away_score)} @ {g.home_team} {int(g.home_score)}"
     line = f"spread {g.spread_line:+} (home), total {g.total_line}" if pd.notna(g.total_line) else "no line"

@@ -164,6 +164,8 @@ def dk_points(s):
         + z("receptions") + 0.1 * z("receiving_yards") + 6 * z("receiving_tds")
         + 3 * (z("receiving_yards") >= 100) + 2 * z("receiving_2pt_conversions")
         - z("fumbles_lost_total") + 6 * z("special_teams_tds")
+        # offensive fumble recovery TD (own team's fumble). nflverse keeps these in fumble_recovery_tds only.
+        + 6 * (z("fumble_recovery_tds") * (z("fumble_recovery_own") > 0))
         # kicker
         + 3 * (z("fg_made_0_19") + z("fg_made_20_29") + z("fg_made_30_39"))
         + 4 * z("fg_made_40_49") + 5 * (z("fg_made_50_59") + z("fg_made_60_"))
@@ -181,6 +183,30 @@ def pa_points(pa):
     if pa <= 27: return 0
     if pa <= 34: return -1
     return -4
+
+
+def dst_weeks(stats):
+    """Per team and week: the DST's non-points-allowed DK points, and the points that team's defense
+    scored that DK does NOT count against the other DST (defensive TDs and safeties).
+
+    DK points allowed count offensive TDs, return TDs (punt, kick, FG, blocked kick), 2-pt conversions,
+    2-pt/extra-point returns, extra points and field goals. They leave out interception and fumble return
+    TDs and safeties, so those come off the final score before the tier is looked up.
+    nflverse puts defensive fumble-return TDs in fumble_recovery_tds, not def_tds, so both are counted."""
+    z = lambda c: stats[c].fillna(0) if c in stats else pd.Series(0, index=stats.index)
+    s = pd.DataFrame({
+        "team": stats.team, "week": stats.week, "opponent": stats.opponent_team,
+        "sacks": z("def_sacks"), "ints": z("def_interceptions"), "fr": z("fumble_recovery_opp"),
+        "dtd": z("def_tds") + z("fumble_recovery_tds") * (z("fumble_recovery_opp") > 0),
+        "sty": z("def_safeties"), "st_td": z("special_teams_tds"),
+        "blk": z("def_fg_blocks") + z("def_punt_blocks") + z("def_pat_blocks"),
+        "ret2": z("def_2pt_made")})
+    wk = s.groupby(["team", "week"]).agg(opponent=("opponent", "first"), **{
+        c: (c, "sum") for c in ["sacks", "ints", "fr", "dtd", "sty", "st_td", "blk", "ret2"]}).reset_index()
+    wk["non_pa"] = (wk.sacks + 2 * wk.ints + 2 * wk.fr + 6 * wk.dtd + 2 * wk.sty + 6 * wk.st_td
+                    + 2 * wk.blk + 2 * wk.ret2)
+    wk["not_pa"] = 6 * wk.dtd + 2 * wk.sty
+    return wk
 
 
 # ---------------------------------------------------------------- helpers
@@ -434,16 +460,14 @@ def build(args):
 
     # --- DST rows
     dst_rows = []
+    dw = dst_weeks(stats)
+    not_pa = dw.set_index(["team", "week"]).not_pa
     for team in teams:
-        ts = stats[(stats.team == team)]
-        wk = ts.groupby("week").agg(
-            sacks=("def_sacks", "sum"), ints=("def_interceptions", "sum"),
-            fr=("fumble_recovery_opp", "sum"), dtd=("def_tds", "sum"),
-            sty=("def_safeties", "sum"), st_td=("special_teams_tds", "sum"),
-            blk=("def_fg_blocks", "sum")).reset_index()
+        wk = dw[dw.team == team].copy()
         pa = tscore[tscore.team == team][["week", "pa"]]
         wk = wk.merge(pa, on="week")
-        wk["non_pa"] = wk.sacks + 2 * wk.ints + 2 * wk.fr + 6 * wk.dtd + 2 * wk.sty + 6 * wk.st_td + 2 * wk.blk
+        # the opponent's defensive TDs and safeties don't count as points allowed on DK
+        wk["pa"] = wk.pa - [not_pa.get((o, w), 0) for o, w in zip(wk.opponent, wk.week)]
         wk["dk_pts"] = wk.non_pa + wk.pa.apply(pa_points)
         win = sorted(wk.week)[-args.lookback:]
         ww = wk[wk.week.isin(win)]

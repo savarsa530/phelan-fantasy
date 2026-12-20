@@ -83,9 +83,13 @@ def league_rates(stats, games, season, week):
                     + 5 * (t("fg_made_50_59") + t("fg_made_60_"))) / max(fgm, 1),
         fum_per_touch=(rec_rows.fumbles_lost_total.sum()) / max(rec_rows.carries.sum() + rec_rows.receptions.sum(), 1),
         qb_fum_pg=qb.fumbles_lost_total.sum() / max(len(qb), 1),
-        dst_td_pg=(t("def_tds") + t("special_teams_tds")) / max(team_games, 1),
+        # nflverse keeps defensive fumble-return TDs in fumble_recovery_tds, not def_tds
+        dst_td_pg=(t("def_tds") + t("special_teams_tds")
+                   + float((s.fumble_recovery_tds.fillna(0) * (s.fumble_recovery_opp.fillna(0) > 0)).sum()))
+                  / max(team_games, 1),
         dst_saf_pg=t("def_safeties") / max(team_games, 1),
-        dst_blk_pg=t("def_fg_blocks") / max(team_games, 1),
+        dst_blk_pg=(t("def_fg_blocks") + t("def_punt_blocks") + t("def_pat_blocks") + t("def_2pt_made"))
+                   / max(team_games, 1),
         dst_fr_pg=t("fumble_recovery_opp") / max(team_games, 1),
         two_pt_pg=(t("passing_2pt_conversions")) / max(team_games, 1),
     )
@@ -328,7 +332,7 @@ def project_game(df, stats, pbp, games, tscore, teams, week, season, lookback, o
         fr = rng.poisson(0.5 * L["dst_fr_pg"] + 0.5 * _blend(me["vr"].def_fr.mean(), me["vs"].def_fr.mean()).iloc[0], nsim)
         td = rng.poisson(L["dst_td_pg"], nsim)
         sf = rng.poisson(L["dst_saf_pg"] + L["dst_blk_pg"], nsim)
-        pa = team_sim[opp]["pts"]
+        pa = np.round(team_sim[opp]["pts"])  # DK tiers are whole points; 6.4 is "1-6", not "7-13"
         tier = np.select([pa < 0.5, pa <= 6, pa <= 13, pa <= 20, pa <= 27, pa <= 34], [10, 7, 4, 1, 0, -1], -4)
         tot = sk + 2 * it + 2 * fr + 6 * td + 2 * sf + tier
         sims[i] = tot.astype(float)
