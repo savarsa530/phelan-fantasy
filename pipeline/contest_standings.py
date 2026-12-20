@@ -208,6 +208,8 @@ def group_of(label):
     lab = label.lower()
     if lab.startswith("winners' pattern"):
         return "Winners' pattern test"
+    if lab.startswith("event projector"):
+        return "Event projector test"
     if lab in ("top-projection lineup",) or lab.startswith(("model", "page pick")):
         return "Model"
     if lab == "hindsight best":
@@ -379,7 +381,9 @@ def auto():
         gdir = PRACTICE / gid if gid else None
         if gdir and (gdir / "field.json").exists():
             done = json.loads((gdir / "field.json").read_text())
-            if done.get("source") == f.name and done.get("source_bytes") == f.stat().st_size:
+            graded_since = (gdir / "grade.json").exists() and not any(
+                l.get("label") == "Top-projection lineup" for l in done.get("lineups", []))
+            if done.get("source") == f.name and done.get("source_bytes") == f.stat().st_size and not graded_since:
                 continue
         try:
             got = import_standings(f, gid)
