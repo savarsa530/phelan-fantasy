@@ -1,0 +1,34 @@
+{
+ "game_id": "2026_15_ATL_WAS",
+ "entries": 1486,
+ "winning_score": 115.590004,
+ "winner": "Contest winner (1st Elev11, 115.59)",
+ "score_cuts": {
+  "top1pct_score": 103.97,
+  "top10pct_score": 88.11,
+  "top25pct_score": 77.06,
+  "median_score": 64.53
+ },
+ "lineups": [
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "group": "Winners' pattern test",
+   "points": 65.66,
+   "place": 709,
+   "top_pct": 47.7,
+   "entered_rank": null,
+   "missing": []
+  },
+  {
+   "label": "Steph final (human picks; London Captain; injury-affected: London (Captain) concussed early in the game)",
+   "group": "Human pick",
+   "points": 78.56,
+   "place": 331,
+   "top_pct": 22.3,
+   "entered_rank": 327,
+   "missing": []
+  }
+ ],
+ "source": "contest-standings-198839953.zip",
+ "source_bytes": 30924
+}

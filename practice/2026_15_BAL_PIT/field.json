@@ -1,0 +1,34 @@
+{
+ "game_id": "2026_15_BAL_PIT",
+ "entries": 1486,
+ "winning_score": 79.85999,
+ "winner": "Contest winner (1st ljohnny64, 79.86)",
+ "score_cuts": {
+  "top1pct_score": 76.66,
+  "top10pct_score": 69.61,
+  "top25pct_score": 66.0,
+  "median_score": 60.8
+ },
+ "lineups": [
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "group": "Winners' pattern test",
+   "points": 55.19,
+   "place": 1153,
+   "top_pct": 77.6,
+   "entered_rank": 1153,
+   "missing": []
+  },
+  {
+   "label": "Steph final (human picks; Freiermuth Captain; injury-affected: Boswell ruled out after she picked)",
+   "group": "Human pick",
+   "points": 49.14,
+   "place": 1406,
+   "top_pct": 94.6,
+   "entered_rank": 1406,
+   "missing": []
+  }
+ ],
+ "source": "contest-standings-198839899.zip",
+ "source_bytes": 28833
+}
