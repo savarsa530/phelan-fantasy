@@ -1,7 +1,7 @@
 {
  "source": "ESPN",
- "checked": "2026-12-21T15:17:58Z",
- "in_window": false,
+ "checked": "2026-12-21T22:58:30Z",
+ "in_window": true,
  "players": [
   {
    "name": "Bryson Eason",
@@ -34,10 +34,10 @@
    "name": "L'Jarius Sneed",
    "team": "KC",
    "pos": "CB",
-   "status": "Out",
-   "espn": "Injured Reserve",
+   "status": "Questionable",
+   "espn": "Questionable",
    "detail": "Knee",
-   "updated": "2026-12-19T23:50Z"
+   "updated": "2026-12-21T21:06Z"
   },
   {
    "name": "Melvin Smith Jr.",
@@ -71,9 +71,9 @@
    "team": "NE",
    "pos": "OT",
    "status": "Out",
-   "espn": "Out",
+   "espn": "Injured Reserve",
    "detail": "Knee",
-   "updated": "2026-12-20T01:27Z"
+   "updated": "2026-12-21T21:05Z"
   },
   {
    "name": "DeMario Douglas",
