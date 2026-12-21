@@ -1,0 +1,25 @@
+{
+ "game_id": "2026_15_DAL_LA",
+ "entries": 535,
+ "winning_score": 120.44,
+ "winner": "Contest winner (1st joeystorey813 and 1 more, 120.44)",
+ "score_cuts": {
+  "top1pct_score": 114.34,
+  "top10pct_score": 102.74,
+  "top25pct_score": 92.8,
+  "median_score": 83.16
+ },
+ "lineups": [
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "group": "Winners' pattern test",
+   "points": 102.74,
+   "place": 55,
+   "top_pct": 10.3,
+   "entered_rank": 53,
+   "missing": []
+  }
+ ],
+ "source": "contest-standings-199046756.zip",
+ "source_bytes": 12373
+}
