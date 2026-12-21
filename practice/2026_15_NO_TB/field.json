@@ -1,0 +1,34 @@
+{
+ "game_id": "2026_15_NO_TB",
+ "entries": 1486,
+ "winning_score": 107.14,
+ "winner": "Contest winner (1st LetEmKnow and 4 more, 107.14)",
+ "score_cuts": {
+  "top1pct_score": 106.12,
+  "top10pct_score": 91.53,
+  "top25pct_score": 83.07,
+  "median_score": 74.62
+ },
+ "lineups": [
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "group": "Winners' pattern test",
+   "points": 69.12,
+   "place": 994,
+   "top_pct": 66.9,
+   "entered_rank": 994,
+   "missing": []
+  },
+  {
+   "label": "Steph final (human picks; Mayfield Captain)",
+   "group": "Human pick",
+   "points": 69.12,
+   "place": 994,
+   "top_pct": 66.9,
+   "entered_rank": 994,
+   "missing": []
+  }
+ ],
+ "source": "contest-standings-198839874.zip",
+ "source_bytes": 27996
+}

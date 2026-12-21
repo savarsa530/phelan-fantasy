@@ -1,0 +1,34 @@
+{
+ "game_id": "2026_15_NYJ_ARI",
+ "entries": 297,
+ "winning_score": 110.14,
+ "winner": "Contest winner (1st nruss630, 110.14)",
+ "score_cuts": {
+  "top1pct_score": 104.94,
+  "top10pct_score": 88.11,
+  "top25pct_score": 80.21,
+  "median_score": 74.06
+ },
+ "lineups": [
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "group": "Winners' pattern test",
+   "points": 74.09,
+   "place": 148,
+   "top_pct": 49.8,
+   "entered_rank": null,
+   "missing": []
+  },
+  {
+   "label": "Steph final (human picks; Wilson Captain)",
+   "group": "Human pick",
+   "points": 88.57,
+   "place": 29,
+   "top_pct": 9.8,
+   "entered_rank": 29,
+   "missing": []
+  }
+ ],
+ "source": "contest-standings-198915142.zip",
+ "source_bytes": 8203
+}
