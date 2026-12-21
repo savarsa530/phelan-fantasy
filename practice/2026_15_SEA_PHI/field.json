@@ -54,6 +54,33 @@
    "top_pct": 33.4,
    "entered_rank": 3969,
    "missing": []
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "group": "Model suggestion",
+   "points": 89.89,
+   "place": 1050,
+   "top_pct": 8.8,
+   "entered_rank": 1050,
+   "missing": []
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "group": "Model suggestion",
+   "points": 89.5,
+   "place": 1132,
+   "top_pct": 9.5,
+   "entered_rank": 1132,
+   "missing": []
+  },
+  {
+   "label": "Suggested lineup 3 (Ride the big favorite; model pick 3 of 3)",
+   "group": "Model suggestion",
+   "points": 93.14,
+   "place": 616,
+   "top_pct": 5.2,
+   "entered_rank": 616,
+   "missing": []
   }
  ],
  "source": "contest-standings-198839791.zip",

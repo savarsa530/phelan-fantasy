@@ -81,7 +81,7 @@ section+section{margin-top:28px}
 /* Scoreboard: how our lineups did against the real contests, over time */
 .board{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;margin-bottom:24px;
 --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
---s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--ref:light-dark(#8a9088,#6b7690);--grid:light-dark(#e4e7df,rgba(255,255,255,.07))}
+--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#8a4fd6,#a77bea);--s8:light-dark(#8a6a3c,#c9a26b);--ref:light-dark(#8a9088,#6b7690);--grid:light-dark(#e4e7df,rgba(255,255,255,.07))}
 .board h2{margin:0 0 2px}
 .bsum{cursor:pointer;list-style:none;display:grid;gap:10px}
 .bsum::-webkit-details-marker{display:none}
@@ -288,12 +288,16 @@ function render(){
 /* ---------- Scoreboard ---------- */
 // Fixed colors and marker shapes per line, so a name always keeps its look as lines are added.
 const SERIES = [
-  {k: 'Model', name: 'Model pick', short: 'Model', c: 'var(--s1)', shape: 'circle', dash: '6 4', what: 'the lineup with the highest projected points on the page'},
+  {k: 'Model', name: 'Top projection', short: 'Top projection', c: 'var(--s1)', shape: 'circle', dash: '6 4', what: 'the lineup with the most projected points under the cap, no Captain rules'},
+  // the game page's three suggested lineups ("Model pick 1/2/3 of 3")
+  {k: 'Pick 1', name: 'Model pick 1', short: 'Model pick 1', c: 'var(--s5)', shape: 'circle', dash: '', what: 'suggested lineup 1, Go for first place'},
+  {k: 'Pick 2', name: 'Model pick 2', short: 'Model pick 2', c: 'var(--s6)', shape: 'square', dash: '', what: 'suggested lineup 2, Same bet, different star'},
+  {k: 'Pick 3', name: 'Model pick 3', short: 'Model pick 3', c: 'var(--s7)', shape: 'triangle', dash: '', what: 'suggested lineup 3, the underdog (or big-favorite) Captain'},
   {k: "Winners' pattern", name: "Winners' pattern test", short: 'Pattern test', c: 'var(--s2)', shape: 'square', dash: '2 4', what: 'the lineup built only from what past winners did'},
   {k: 'Steph', name: 'Steph', c: 'var(--s3)', shape: 'diamond', dash: '', what: 'the lineup Steph entered'},
   {k: 'Nicole', name: 'Nicole', c: 'var(--s4)', shape: 'triangle', dash: '', what: 'the lineup Nicole entered'},
 ];
-const EXTRA = ['var(--s5)', 'var(--s6)'];
+const EXTRA = ['var(--s8)', 'var(--ref)'];
 let VIEW = 'behind';
 const num = (n, d = 1) => (+n).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d});
 const int = n => (+n).toLocaleString('en-US');
@@ -558,7 +562,7 @@ function renderKpis(rec){
   const model = rec.filter(c => c.lines.Model).map(c => c.lines.Model.top);
   const best = rec.map(c => Math.min(...Object.values(c.lines).map(ln => ln.top)));
   const k = [`<span class="kpi"><span class="k">Games tracked</span><span class="v">${rec.length}</span><span class="t">${int(rec.reduce((t, c) => t + (c.entries || 0), 0))} entries faced</span></span>`];
-  if (model.length) { const t = trend(model); k.push(`<span class="kpi"><span class="k">Model finish</span><span class="v">top ${Math.round(avg(model))}%</span><span class="t">average · ${t}</span></span>`); }
+  if (model.length) { const t = trend(model); k.push(`<span class="kpi"><span class="k">Top projection finish</span><span class="v">top ${Math.round(avg(model))}%</span><span class="t">average · ${t}</span></span>`); }
   if (best.length) { const t = trend(best); k.push(`<span class="kpi"><span class="k">Our best lineup</span><span class="v">top ${Math.round(avg(best))}%</span><span class="t">average · ${t}</span></span>`); }
   document.getElementById('kpis').innerHTML = k.join('');
 }
@@ -596,7 +600,7 @@ function renderBoard(){
     const both = rec.filter(c => c.lines[s.k] && c.lines.Model);
     if (!both.length) return;
     const beat = both.filter(c => c.lines[s.k].pts > c.lines.Model.pts).length;
-    takes.push(`${esc(s.name)} beat the model pick in <b>${beat} of ${both.length}</b> contest${both.length === 1 ? '' : 's'}.`);
+    takes.push(`${esc(s.name)} beat the top-projection lineup in <b>${beat} of ${both.length}</b> contest${both.length === 1 ? '' : 's'}.`);
   });
   const cut10 = rec.filter(c => Object.values(c.lines).some(ln => ln.top <= 10)).length;
   takes.push(cut10 ? `A lineup of ours reached the top 10% in ${cut10} contest${cut10 === 1 ? '' : 's'}.` : `None of our lineups has reached the top 10% yet. That's roughly where big tournaments start paying.`);

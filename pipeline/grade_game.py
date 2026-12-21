@@ -26,6 +26,7 @@ import pandas as pd
 
 import build_slate as bs
 import contest_standings as cs
+import suggested as sg
 import winners_pattern as wp
 
 HERE = Path(__file__).resolve().parent
@@ -299,6 +300,18 @@ def lock_pattern_lineup(game_id, df):
     print(f"Locked {row['label']}: CPT {row['cpt']}")
 
 
+def backfill_suggested():
+    """Suggested lineups 1-3 for games locked before they were graded (from the same locked projections)."""
+    for f in sorted(PRACTICE.glob("*/projections_frozen.csv")):
+        gid, lf = f.parent.name, f.parent / "lineups.csv"
+        if lf.exists() and pd.read_csv(lf).label.astype(str).str.startswith(sg.LABEL).any():
+            continue
+        sg.lock(gid, pd.read_csv(f))
+        st = sorted(f.parent.glob("contest-standings*"))
+        if st and (f.parent / "field.json").exists():
+            cs.import_standings(st[-1], gid)
+
+
 def auto(game_id, max_age):
     """Lock picks shortly before kickoff and grade the next day, so every game is tracked."""
     from datetime import datetime, timedelta
@@ -328,6 +341,7 @@ def auto(game_id, max_age):
         print(f"auto: {'re-' if frozen else ''}froze {game_id} ({mins} min before kickoff)" if before else
               f"auto: froze {game_id} late ({-mins} min after kickoff) from the last pre-kickoff build")
         lock_pattern_lineup(game_id, df)
+        sg.lock(game_id, df)
     elif frozen and not (gdir / "grade.json").exists() and now - kick >= timedelta(hours=10):
         try:
             grade(game_id, pd.read_csv(gdir / "projections_frozen.csv"), max_age)
@@ -379,11 +393,16 @@ def main():
     ap.add_argument("--max-age-hours", type=float, default=6)
     ap.add_argument("--auto", metavar="GAME_ID", help="hourly job: freeze within 90 min of kickoff, "
                     "grade once the game is 10+ hours old; does nothing otherwise")
+    ap.add_argument("--backfill-suggested", action="store_true",
+                    help="add the page's three suggested lineups to locked games that don't have them yet, "
+                         "and re-score them against any contest standings already imported")
     ap.add_argument("--ceiling-check", action="store_true",
                     help="how often players beat their ceiling across all practice games")
     a = ap.parse_args()
     if a.ceiling_check:
         return ceiling_check(a.max_age_hours)
+    if a.backfill_suggested:
+        return backfill_suggested()
     if a.auto:
         return auto(a.auto, a.max_age_hours)
     if a.freeze:
@@ -395,6 +414,7 @@ def main():
         (dst / "projections_frozen.csv").write_bytes(src.read_bytes())
         print(f"Frozen {src.name} -> {dst / 'projections_frozen.csv'}")
         lock_pattern_lineup(a.freeze, pd.read_csv(src))
+        sg.lock(a.freeze, pd.read_csv(src))
     elif a.grade:
         f = PRACTICE / a.grade / "projections_frozen.csv"
         if not f.exists():

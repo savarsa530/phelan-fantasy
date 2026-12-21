@@ -210,6 +210,8 @@ def group_of(label):
         return "Winners' pattern test"
     if lab.startswith("event projector"):
         return "Event projector test"
+    if lab.startswith("suggested lineup"):
+        return "Model suggestion"
     if lab in ("top-projection lineup",) or lab.startswith(("model", "page pick")):
         return "Model"
     if lab == "hindsight best":
