@@ -27,6 +27,15 @@
    "top_pct": 10.3,
    "entered_rank": 53,
    "missing": []
+  },
+  {
+   "label": "Nicole (human picks; Prescott Captain; entered in the $4K First Down, 4,756 entries, not this contest)",
+   "group": "Human pick",
+   "points": 86.36,
+   "place": 219,
+   "top_pct": 40.9,
+   "entered_rank": null,
+   "missing": []
   }
  ],
  "source": "contest-standings-199046756.zip",
