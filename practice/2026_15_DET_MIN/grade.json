@@ -1,0 +1,517 @@
+{
+ "game_id": "2026_15_DET_MIN",
+ "final": "DET 27 @ MIN 24",
+ "line": "spread +3.5 (home), total 47.5",
+ "total_pts": 51,
+ "note": "",
+ "salaries": true,
+ "mae": 4.43,
+ "bias": -0.8,
+ "spearman": 0.729,
+ "naive_mae": 4.66,
+ "naive_spearman": 0.624,
+ "top6_overlap": 4,
+ "top_proj": "Justin Jefferson",
+ "top_proj_finish": 4,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Jordan Addison",
+   "flex": [
+    "Jahmyr Gibbs",
+    "Kirk Cousins",
+    "Justin Jefferson",
+    "DET DST",
+    "T.J. Hockenson"
+   ],
+   "points": 140.98,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Jordan Addison",
+     "cpt": true,
+     "proj": 10.18,
+     "actual": 23.6
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "cpt": false,
+     "proj": 24.59,
+     "actual": 33.2
+    },
+    {
+     "name": "Kirk Cousins",
+     "cpt": false,
+     "proj": 16.62,
+     "actual": 20.78
+    },
+    {
+     "name": "Justin Jefferson",
+     "cpt": false,
+     "proj": 25.75,
+     "actual": 19.4
+    },
+    {
+     "name": "DET DST",
+     "cpt": false,
+     "proj": 5.46,
+     "actual": 17.0
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 15.64,
+     "actual": 15.2
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Justin Jefferson",
+   "flex": [
+    "Jahmyr Gibbs",
+    "Aaron Jones Sr.",
+    "T.J. Hockenson",
+    "Will Reichard",
+    "MIN DST"
+   ],
+   "points": 94.8,
+   "pct": 0.672,
+   "players": [
+    {
+     "name": "Justin Jefferson",
+     "cpt": true,
+     "proj": 25.75,
+     "actual": 19.4
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "cpt": false,
+     "proj": 24.59,
+     "actual": 33.2
+    },
+    {
+     "name": "Aaron Jones Sr.",
+     "cpt": false,
+     "proj": 16.04,
+     "actual": 9.3
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 15.64,
+     "actual": 15.2
+    },
+    {
+     "name": "Will Reichard",
+     "cpt": false,
+     "proj": 10.78,
+     "actual": 7.0
+    },
+    {
+     "name": "MIN DST",
+     "cpt": false,
+     "proj": 8.23,
+     "actual": 1.0
+    }
+   ]
+  },
+  {
+   "label": "Nicole (human picks; TeSlaa Captain; $30K First Down, 35,671 entries)",
+   "cpt": "Isaac TeSlaa",
+   "flex": [
+    "Jordan Addison",
+    "Jahmyr Gibbs",
+    "Justin Jefferson",
+    "Aaron Jones Sr.",
+    "Amon-Ra St. Brown"
+   ],
+   "points": 94.6,
+   "pct": 0.671,
+   "players": [
+    {
+     "name": "Isaac TeSlaa",
+     "cpt": true,
+     "proj": 2.68,
+     "actual": 1.8
+    },
+    {
+     "name": "Jordan Addison",
+     "cpt": false,
+     "proj": 10.18,
+     "actual": 23.6
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "cpt": false,
+     "proj": 24.59,
+     "actual": 33.2
+    },
+    {
+     "name": "Justin Jefferson",
+     "cpt": false,
+     "proj": 25.75,
+     "actual": 19.4
+    },
+    {
+     "name": "Aaron Jones Sr.",
+     "cpt": false,
+     "proj": 16.04,
+     "actual": 9.3
+    },
+    {
+     "name": "Amon-Ra St. Brown",
+     "cpt": false,
+     "proj": 14.69,
+     "actual": 6.4
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Jefferson Captain; same lineup as the page's pattern test pick; entered in 3 contests)",
+   "cpt": "Justin Jefferson",
+   "flex": [
+    "Jahmyr Gibbs",
+    "T.J. Hockenson",
+    "Aaron Jones Sr.",
+    "Will Reichard",
+    "MIN DST"
+   ],
+   "points": 94.8,
+   "pct": 0.672,
+   "players": [
+    {
+     "name": "Justin Jefferson",
+     "cpt": true,
+     "proj": 25.75,
+     "actual": 19.4
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "cpt": false,
+     "proj": 24.59,
+     "actual": 33.2
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 15.64,
+     "actual": 15.2
+    },
+    {
+     "name": "Aaron Jones Sr.",
+     "cpt": false,
+     "proj": 16.04,
+     "actual": 9.3
+    },
+    {
+     "name": "Will Reichard",
+     "cpt": false,
+     "proj": 10.78,
+     "actual": 7.0
+    },
+    {
+     "name": "MIN DST",
+     "cpt": false,
+     "proj": 8.23,
+     "actual": 1.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 15 of our games: Captain from the favored team)",
+   "cpt": "Justin Jefferson",
+   "flex": [
+    "Jahmyr Gibbs",
+    "Aaron Jones Sr.",
+    "T.J. Hockenson",
+    "Will Reichard",
+    "MIN DST"
+   ],
+   "points": 94.8,
+   "pct": 0.672,
+   "players": [
+    {
+     "name": "Justin Jefferson",
+     "cpt": true,
+     "proj": 25.75,
+     "actual": 19.4
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "cpt": false,
+     "proj": 24.59,
+     "actual": 33.2
+    },
+    {
+     "name": "Aaron Jones Sr.",
+     "cpt": false,
+     "proj": 16.04,
+     "actual": 9.3
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 15.64,
+     "actual": 15.2
+    },
+    {
+     "name": "Will Reichard",
+     "cpt": false,
+     "proj": 10.78,
+     "actual": 7.0
+    },
+    {
+     "name": "MIN DST",
+     "cpt": false,
+     "proj": 8.23,
+     "actual": 1.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Justin Jefferson",
+   "flex": [
+    "Jahmyr Gibbs",
+    "Kirk Cousins",
+    "T.J. Hockenson",
+    "Jordan Addison",
+    "Ben Yurosek"
+   ],
+   "points": 124.88,
+   "pct": 0.886,
+   "players": [
+    {
+     "name": "Justin Jefferson",
+     "cpt": true,
+     "proj": 25.75,
+     "actual": 19.4
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "cpt": false,
+     "proj": 24.59,
+     "actual": 33.2
+    },
+    {
+     "name": "Kirk Cousins",
+     "cpt": false,
+     "proj": 16.62,
+     "actual": 20.78
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 15.64,
+     "actual": 15.2
+    },
+    {
+     "name": "Jordan Addison",
+     "cpt": false,
+     "proj": 10.18,
+     "actual": 23.6
+    },
+    {
+     "name": "Ben Yurosek",
+     "cpt": false,
+     "proj": 4.37,
+     "actual": 3.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Aaron Jones Sr.",
+   "flex": [
+    "Justin Jefferson",
+    "Jahmyr Gibbs",
+    "Kirk Cousins",
+    "T.J. Hockenson",
+    "Ben Yurosek"
+   ],
+   "points": 105.53,
+   "pct": 0.749,
+   "players": [
+    {
+     "name": "Aaron Jones Sr.",
+     "cpt": true,
+     "proj": 16.04,
+     "actual": 9.3
+    },
+    {
+     "name": "Justin Jefferson",
+     "cpt": false,
+     "proj": 25.75,
+     "actual": 19.4
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "cpt": false,
+     "proj": 24.59,
+     "actual": 33.2
+    },
+    {
+     "name": "Kirk Cousins",
+     "cpt": false,
+     "proj": 16.62,
+     "actual": 20.78
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 15.64,
+     "actual": 15.2
+    },
+    {
+     "name": "Ben Yurosek",
+     "cpt": false,
+     "proj": 4.37,
+     "actual": 3.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Jahmyr Gibbs",
+   "flex": [
+    "Justin Jefferson",
+    "Kirk Cousins",
+    "T.J. Hockenson",
+    "MIN DST",
+    "Ben Yurosek"
+   ],
+   "points": 109.18,
+   "pct": 0.774,
+   "players": [
+    {
+     "name": "Jahmyr Gibbs",
+     "cpt": true,
+     "proj": 24.59,
+     "actual": 33.2
+    },
+    {
+     "name": "Justin Jefferson",
+     "cpt": false,
+     "proj": 25.75,
+     "actual": 19.4
+    },
+    {
+     "name": "Kirk Cousins",
+     "cpt": false,
+     "proj": 16.62,
+     "actual": 20.78
+    },
+    {
+     "name": "T.J. Hockenson",
+     "cpt": false,
+     "proj": 15.64,
+     "actual": 15.2
+    },
+    {
+     "name": "MIN DST",
+     "cpt": false,
+     "proj": 8.23,
+     "actual": 1.0
+    },
+    {
+     "name": "Ben Yurosek",
+     "cpt": false,
+     "proj": 4.37,
+     "actual": 3.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Jordan Addison",
+   "team": "MIN",
+   "pos": "WR",
+   "proj": 10.18,
+   "actual": 23.6
+  },
+  {
+   "player": "DET DST",
+   "team": "DET",
+   "pos": "DST",
+   "proj": 5.46,
+   "actual": 17.0
+  },
+  {
+   "player": "Jared Goff",
+   "team": "DET",
+   "pos": "QB",
+   "proj": 15.22,
+   "actual": 6.58
+  },
+  {
+   "player": "Jahmyr Gibbs",
+   "team": "DET",
+   "pos": "RB",
+   "proj": 24.59,
+   "actual": 33.2
+  },
+  {
+   "player": "Amon-Ra St. Brown",
+   "team": "DET",
+   "pos": "WR",
+   "proj": 14.69,
+   "actual": 6.4
+  }
+ ],
+ "contest": {},
+ "captain_rules": {
+  "total_band": "mid",
+  "best_cpt": "Jordan Addison",
+  "best_cpt_pos": "WR",
+  "best_cpt_team": "MIN",
+  "cpt_rule_match": "",
+  "spread_rule_match": "",
+  "favored_pos": "",
+  "favorite": "MIN",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.154,
+  "players": 26,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 4
+   },
+   "RB": {
+    "hit_rate": 0.0,
+    "players": 5
+   },
+   "TE": {
+    "hit_rate": 0.2,
+    "players": 5
+   },
+   "WR": {
+    "hit_rate": 0.125,
+    "players": 8
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Jacob Saylors",
+   "team": "DET",
+   "pos": "RB",
+   "fill_for": "Sione Vaki",
+   "bump": 1.99,
+   "proj": 2.22,
+   "actual": 0.3
+  }
+ ]
+}

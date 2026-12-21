@@ -28,3 +28,4 @@ game_id,mode,final,total_pts,total_line,players,mae,bias,spearman,naive_mae,naiv
 2026_15_MIA_GB,live,MIA 7 @ GB 28,35,45.5,29,4.13,-2.01,0.676,3.62,0.706,3,1,0.671,True,113.85,,mid,QB,,yes,0.207
 2026_15_NO_TB,live,NO 32 @ TB 20,52,43.5,29,4.58,-0.23,0.539,4.37,0.445,3,12,0.579,True,107.14,,mid,WR,,,0.214
 2026_15_NYJ_ARI,live,NYJ 35 @ ARI 14,49,43.5,28,4.77,-0.72,0.614,4.8,0.515,3,3,0.745,True,110.14,,mid,RB,,,0.286
+2026_15_DET_MIN,live,DET 27 @ MIN 24,51,47.5,27,4.43,-0.8,0.729,4.66,0.624,4,4,0.672,True,,,mid,WR,,,0.154
