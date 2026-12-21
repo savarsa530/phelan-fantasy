@@ -121,6 +121,12 @@ section+section{margin-top:28px}
 .chartwrap svg{display:block;width:100%;height:auto;overflow:visible}
 .chartwrap text{font:13px var(--font-sans);fill:var(--mute)}
 .chartwrap .lab{font-weight:700;fill:var(--ink)}
+.chartwrap .day{font:700 12px var(--font-heading);letter-spacing:.06em;text-transform:uppercase;fill:var(--mute)}
+.chartwrap .small{font-size:12px}
+.chartwrap .big{font:700 20px var(--font-heading);fill:var(--ink);font-variant-numeric:tabular-nums}
+.chartwrap .chh{margin:14px 0 4px;font:700 14px var(--font-heading);color:var(--ink)}
+.chartwrap .chh:first-child{margin-top:4px}
+.chartwrap .chs{font:400 12px var(--font-sans);color:var(--mute)}
 .chartwrap .hit{fill:transparent;cursor:pointer}
 .chartwrap .hit:focus{outline:none}.chartwrap .hit:focus-visible,.chartwrap .hit.on{fill:light-dark(rgba(16,28,46,.05),rgba(255,255,255,.05))}
 .tip{position:absolute;z-index:5;pointer-events:none;max-width:min(340px,100%);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 24px -10px rgba(0,0,0,.45);}
@@ -311,10 +317,28 @@ function shape(s, x, y, r = 5){
 }
 const val = (c, ln) => VIEW === 'behind' ? ln.behind : ln.top;
 const fmtVal = v => VIEW === 'behind' ? `${num(v)} pts behind` : `top ${Math.round(v)}%`;
+function placeLabels(labels, GAP){
+  labels.sort((a, b) => a.y - b.y);
+  let cl = labels.map(L => ({items: [L], y0: L.y}));
+  const top = c => c.mid - (c.items.length - 1) * GAP / 2;
+  cl.forEach(c => c.mid = c.y0);
+  for (let moved = true; moved;){
+    moved = false;
+    for (let k = 1; k < cl.length; k++){
+      const a = cl[k - 1], b = cl[k];
+      if (top(b) - (top(a) + (a.items.length - 1) * GAP) < GAP){
+        const items = a.items.concat(b.items);
+        const mid = items.reduce((t, L) => t + L.y, 0) / items.length;
+        cl.splice(k - 1, 2, {items, mid}); moved = true; break;
+      }
+    }
+  }
+  cl.forEach(c => c.items.forEach((L, j) => { L.ly = top(c) + j * GAP; }));
+}
 function drawChart(rec, ser){
   const box = document.getElementById('chart');
   const W = Math.max(300, Math.min(840, box.clientWidth || 600)), H = W < 480 ? 250 : 280;
-  const m = {t: 26, r: W < 480 ? 92 : 120, b: 42, l: 40};
+  const m = {t: 26, r: W < 480 ? 104 : 120, b: 42, l: 40};
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   // Reference: the median entry (half the field scored more). In "Finish" view that's 50% by definition.
   const refs = rec.map(c => VIEW === 'behind' ? (c.cuts.median_score != null ? +(c.win - c.cuts.median_score).toFixed(2) : null) : 50);
@@ -362,27 +386,146 @@ function drawChart(rec, ser){
   });
   // direct labels at each line's last point, nudged apart so they never overlap
   // (overlapping labels form a cluster that is centered on its points, then clusters merge until none overlap)
-  labels.sort((a, b) => a.y - b.y);
-  const GAP = 16;
-  let cl = labels.map(L => ({items: [L], y0: L.y}));
-  const top = c => c.mid - (c.items.length - 1) * GAP / 2;
-  cl.forEach(c => c.mid = c.y0);
-  for (let moved = true; moved;){
-    moved = false;
-    for (let k = 1; k < cl.length; k++){
-      const a = cl[k - 1], b = cl[k];
-      if (top(b) - (top(a) + (a.items.length - 1) * GAP) < GAP){
-        const items = a.items.concat(b.items);
-        const mid = items.reduce((t, L) => t + L.y, 0) / items.length;
-        cl.splice(k - 1, 2, {items, mid}); moved = true; break;
-      }
-    }
-  }
-  cl.forEach(c => c.items.forEach((L, j) => { L.ly = top(c) + j * GAP; }));
+  placeLabels(labels, 16);
   labels.forEach(L => { g += `<text x="${m.l + pw + 12}" y="${L.ly + 4}" class="${L.ref ? '' : 'lab'}">${esc(L.txt)}</text>`; });
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${VIEW === 'behind' ? 'Points behind the winning score' : 'Where each lineup finished'}, by contest">${g}${hits}</svg><div class="tip" id="tip" hidden></div>`;
 }
+// With many contests a time-line chart crams the game names on top of each other and zigzags
+// between unrelated games. Then each contest gets its own row instead: newest on top, grouped by
+// day, every lineup's dot on one shared scale where further right is better.
+const ROW_MIN = 72;   // px per contest the line chart needs for its game names to stay readable
+function useRows(n){
+  const W = Math.max(300, Math.min(840, document.getElementById('chart').clientWidth || 600));
+  return n > 1 && (W - 40 - (W < 480 ? 104 : 120)) / (n - 1) < ROW_MIN;
+}
+function dayOf(c){
+  const t = Date.parse(c.kickoff || '');
+  return isNaN(t) ? `Week ${c.week}` : new Date(t).toLocaleDateString('en-US', {weekday: 'short', month: 'numeric', day: 'numeric', timeZone: 'America/New_York'}).replace(',', '');
+}
+// The rows show every game; this small chart above them keeps the result over time: each line is that
+// lineup's average so far, after each day of games, so one bad game doesn't zigzag the picture.
+let TREND = [];
+function trendSvg(rec, ser, W){
+  const days = []; let last = null;
+  rec.forEach(c => { const d = dayOf(c); if (d !== last) days.push({d, cs: []}); last = d; days[days.length - 1].cs.push(c); });
+  const mean = a => a.reduce((t, v) => t + v, 0) / a.length;
+  let seen = [];
+  TREND = days.map(D => {
+    seen = seen.concat(D.cs);
+    const lines = {};
+    ser.forEach(s => { const vs = seen.filter(c => c.lines[s.k]).map(c => val(c, c.lines[s.k])); if (vs.length) lines[s.k] = {v: mean(vs), n: vs.length}; });
+    const meds = seen.map(c => VIEW === 'behind' ? (c.cuts.median_score != null ? c.win - c.cuts.median_score : null) : 50).filter(v => v != null);
+    return {d: D.d, n: seen.length, today: D.cs.length, lines, ref: meds.length ? mean(meds) : null};
+  });
+  // One small panel per lineup (overlapping lines near the median were unreadable): its average so far
+  // as a big number, and a sparkline of how that average moved day by day. All panels share one scale.
+  const narrow = W < 480, lw = narrow ? 118 : 150, x0 = lw + 8, rpad = 8, pw = W - x0 - rpad;
+  const PH = 74, GAPP = 10, AXH = 20, n = TREND.length;
+  const shown = ser.filter(s => TREND.some(t => t.lines[s.k]));
+  const vals = TREND.flatMap(t => Object.values(t.lines).map(l => l.v).concat(t.ref == null ? [] : [t.ref]));
+  // zoom to where the numbers are, with a little room, in steps that read well
+  const step = VIEW === 'behind' ? 5 : 10;
+  const lo = Math.max(0, Math.floor((Math.min(...vals) - 2) / step) * step), hi = Math.ceil((Math.max(...vals) + 2) / step) * step;
+  const x = i => x0 + (n === 1 ? pw / 2 : (i / (n - 1)) * pw);
+  const fmt = v => VIEW === 'behind' ? `${num(v)} behind` : `top ${Math.round(v)}%`;
+  const H = shown.length * (PH + GAPP) + AXH;
+  let g = '', hits = '';
+  shown.forEach((s, j) => {
+    const top = j * (PH + GAPP), y = v => top + 8 + ((v - lo) / (hi - lo)) * (PH - 16);   // better = higher
+    const lastT = [...TREND].reverse().find(t => t.lines[s.k]);
+    g += `<rect x="0" y="${top}" width="${W}" height="${PH}" rx="8" fill="var(--raised)" opacity=".55"/>`;
+    g += `<svg x="8" y="${top + 8}" width="14" height="14" overflow="visible">${shape(s, 7, 7, 5)}</svg>`;
+    g += `<text x="28" y="${top + 20}" class="lab">${esc(s.short || s.name)}</text>`;
+    g += `<text x="8" y="${top + 44}" class="big">${esc(fmt(lastT.lines[s.k].v))}</text>`;
+    g += `<text x="8" y="${top + 63}" class="small">over ${lastT.lines[s.k].n} game${lastT.lines[s.k].n === 1 ? '' : 's'}</text>`;
+    // median entry for reference, then this lineup's average-so-far line
+    const rp = TREND.map((t, i) => t.ref == null ? null : [x(i), y(t.ref)]).filter(Boolean);
+    if (rp.length) g += `<path d="M${rp.map(p => p.join(' ')).join('L')}" fill="none" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/>`;
+    // a marker only on days this lineup actually played; on other days its average just carries over
+    const pts = TREND.map((t, i) => t.lines[s.k] ? [x(i), y(t.lines[s.k].v), !i || !TREND[i - 1].lines[s.k] || TREND[i - 1].lines[s.k].n < t.lines[s.k].n] : null).filter(Boolean);
+    g += `<path d="M${pts.map(p => p[0] + ' ' + p[1]).join('L')}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p, k) => { if (p[2]) g += shape(s, p[0], p[1], k === pts.length - 1 ? 5 : 3.5); });
+  });
+  // day names once, under the last panel (thinned if they would touch)
+  const every = Math.max(1, Math.ceil(44 / (n > 1 ? pw / (n - 1) : 999)));
+  TREND.forEach((t, i) => {
+    if (i % every && i !== n - 1) return;
+    const a = i === 0 && n > 1 ? 'start' : i === n - 1 && n > 1 ? 'end' : 'middle';
+    g += `<text x="${x(i)}" y="${H - 4}" text-anchor="${a}" class="small">${esc(t.d.replace(/^\w{3} /, '').replace('Week ', 'Wk '))}</text>`;
+  });
+  const half = n === 1 ? pw / 2 : pw / (n - 1) / 2;
+  TREND.forEach((t, i) => {
+    hits += `<rect class="hit" x="${Math.max(x0 - 8, x(i) - half)}" y="0" width="${Math.min(2 * half, pw + 16)}" height="${H - AXH}" tabindex="0" role="img" data-day="${i}" data-tipy="1" aria-label="Averages through ${esc(t.d)}"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${VIEW === 'behind' ? 'Average points behind the winner' : 'Average finish'} so far for each lineup, after each day of games">${g}${hits}</svg>`;
+}
+function drawRows(rec, ser){
+  const box = document.getElementById('chart');
+  const W = Math.max(300, Math.min(840, box.clientWidth || 600));
+  const narrow = W < 480, lw = narrow ? 84 : 120, rpad = 14;
+  const x0 = lw + 8, pw = W - x0 - rpad;
+  const lane = 6, RH = Math.max(34, ser.length * lane + 18), HD = 26, AX = 22;
+  const refs = rec.map(c => VIEW === 'behind' ? (c.cuts.median_score != null ? +(c.win - c.cuts.median_score).toFixed(2) : null) : 50);
+  const vals = rec.flatMap(c => ser.map(s => c.lines[s.k] ? val(c, c.lines[s.k]) : null)).concat(refs).filter(v => v != null);
+  let max = VIEW === 'behind' ? Math.max(10, ...vals) : 100;
+  const step = VIEW === 'behind' ? (max > 60 ? 20 : 10) : 25;
+  max = Math.ceil(max / step) * step;
+  const x = v => x0 + pw - (v / max) * pw;                 // 0 = winner, at the right: right is better
+  // newest first, with a header each time the day changes
+  const items = []; let last = null;
+  rec.map((c, i) => ({c, i})).reverse().forEach(o => { const d = dayOf(o.c); if (d !== last) items.push({hd: d}); last = d; items.push(o); });
+  let yy = AX + 6, g = '', hits = '', rowsY = [];
+  items.forEach(it => { if (it.hd) { it.y = yy; yy += HD; } else { it.y = yy; yy += RH; } });
+  const H = yy + AX;
+  const axis = (ay, below) => {
+    let a = '';
+    for (let v = 0; v <= max; v += step){
+      const t = v === 0 ? (VIEW === 'behind' ? '🏆' : '1st') : VIEW === 'behind' ? v : v + '%';
+      a += `<text x="${x(v)}" y="${below ? ay + 14 : ay - 6}" text-anchor="${v === 0 ? 'end' : v === max ? 'start' : 'middle'}"${v === 0 ? ' class="lab"' : ''}>${t}</text>`;
+    }
+    return a;
+  };
+  for (let v = 0; v <= max; v += step)
+    g += `<line x1="${x(v)}" x2="${x(v)}" y1="${AX}" y2="${H - AX}" stroke="${v === 0 ? 'var(--ink)' : 'var(--grid)'}" stroke-width="${v === 0 ? 1.5 : 1}"/>`;
+  g += axis(AX, false) + axis(H - AX, true);
+  items.forEach(it => {
+    if (it.hd){
+      g += `<text x="0" y="${it.y + 18}" class="day">${esc(it.hd)}</text>`;
+      return;
+    }
+    const {c, i} = it, cy = it.y + RH / 2;
+    g += `<line x1="0" x2="${W}" y1="${it.y}" y2="${it.y}" stroke="var(--grid)" stroke-width="1" opacity=".6"/>`;
+    g += `<text x="0" y="${cy - 1}" class="lab">${esc(c.label)}</text>`;
+    g += `<text x="0" y="${cy + 14}" class="small">${int(c.entries)} entries</text>`;
+    const present = ser.filter(s => c.lines[s.k]);
+    const xs = present.map(s => x(val(c, c.lines[s.k])));
+    if (xs.length > 1) g += `<line x1="${Math.min(...xs)}" x2="${Math.max(...xs)}" y1="${cy}" y2="${cy}" stroke="var(--mute)" stroke-width="2" opacity=".35" stroke-linecap="round"/>`;
+    if (refs[i] != null) g += `<line x1="${x(refs[i])}" x2="${x(refs[i])}" y1="${cy - RH / 2 + 5}" y2="${cy + RH / 2 - 5}" stroke="var(--ref)" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round"/>`;
+    // each line keeps its own small lane, so equal finishes sit side by side instead of hiding each other
+    ser.forEach((s, j) => {
+      if (!c.lines[s.k]) return;
+      g += shape(s, x(val(c, c.lines[s.k])), cy + (j - (ser.length - 1) / 2) * lane, 5);
+    });
+    const desc = present.map(s => `${s.name} ${num(c.lines[s.k].pts, 2)} points, finished ${int(c.lines[s.k].place)}`).join('; ');
+    hits += `<rect class="hit" x="0" y="${it.y}" width="${W}" height="${RH}" tabindex="0" role="img" data-c="${esc(c.id)}" data-tipy="${it.y + RH}" aria-label="${esc(c.label)}, winner ${num(c.win, 2)}: ${esc(desc)}"/>`;
+  });
+  box.innerHTML = `<h4 class="chh">Average so far, day by day <span class="chs">(dotted line = median entry; higher is better)</span></h4>${trendSvg(rec, ser, W)}<h4 class="chh">Every game, newest first</h4><svg class="rows" viewBox="0 0 ${W} ${H}" role="group" aria-label="${VIEW === 'behind' ? 'Points behind the winning score' : 'Where each lineup finished'}, one row per contest, newest first">${g}${hits}</svg><div class="tip" id="tip" hidden></div>`;
+}
 function showTip(el){
+  if (el.dataset.day != null){
+    const t = TREND[+el.dataset.day], ser = seriesList(HUB.record).filter(s => t.lines[s.k]).sort((a, b) => t.lines[a.k].v - t.lines[b.k].v);
+    if (!t) return;
+    document.querySelectorAll('.hit.on').forEach(h => h.classList.remove('on')); el.classList.add('on');
+    const tip = document.getElementById('tip');
+    tip.innerHTML = `<b>Through ${esc(t.d)}</b> · ${t.n} contest${t.n === 1 ? '' : 's'} so far (${t.today} that day)<br>Average ${VIEW === 'behind' ? 'points behind the winner' : 'finish'}:` +
+      ser.map(s => `<br>${shapeIcon(s)} ${esc(s.name)}: ${VIEW === 'behind' ? num(t.lines[s.k].v) + ' pts behind' : 'top ' + Math.round(t.lines[s.k].v) + '%'} <span style="color:var(--mute)">(${t.lines[s.k].n} game${t.lines[s.k].n === 1 ? '' : 's'})</span>`).join('');
+    tip.hidden = false;
+    const box = document.getElementById('chart').getBoundingClientRect(), r = el.getBoundingClientRect();
+    let left = r.left - box.left + r.width / 2 - tip.offsetWidth / 2;
+    tip.style.left = Math.max(0, Math.min(box.width - tip.offsetWidth, left)) + 'px';
+    tip.style.top = (r.bottom - box.top + 4) + 'px';
+    return;
+  }
   const rec = HUB.record, c = rec.find(r => r.id === el.dataset.c);
   if (!c) return;
   document.querySelectorAll('.hit.on').forEach(h => h.classList.remove('on')); el.classList.add('on');
@@ -394,7 +537,9 @@ function showTip(el){
   const box = document.getElementById('chart').getBoundingClientRect(), r = el.getBoundingClientRect();
   let left = r.left - box.left + r.width / 2 - tip.offsetWidth / 2;
   left = Math.max(0, Math.min(box.width - tip.offsetWidth, left));
-  tip.style.left = left + 'px'; tip.style.top = '28px';
+  tip.style.left = left + 'px';
+  // in the row view the box drops below the tapped row, so it never covers it
+  tip.style.top = el.dataset.tipy ? (r.bottom - box.top + 4) + 'px' : '28px';
 }
 const shapeIcon = s => `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px">${shape(s, 6, 6, 4)}</svg>`;
 function hideTip(){ const t = document.getElementById('tip'); if (t) t.hidden = true; document.querySelectorAll('.hit.on').forEach(h => h.classList.remove('on')); }
@@ -459,12 +604,19 @@ function renderBoard(){
   document.getElementById('takes').innerHTML = takes.map(t => `<li>${t}</li>`).join('');
   document.getElementById('vtitle').textContent = VIEW === 'behind' ? 'Points behind the winning score' : 'Where each lineup finished';
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === VIEW)));
-  document.getElementById('legend').innerHTML = ser.map(s => `<li><svg width="30" height="14" aria-hidden="true"><line x1="1" x2="29" y1="7" y2="7" stroke="${s.c}" stroke-width="2"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}/>${shape(s, 15, 7, 4)}</svg>${esc(s.name)}</li>`).join('')
+  const ROWS = useRows(rec.length);
+  document.getElementById('legend').innerHTML = ROWS
+    ? ser.map(s => `<li><svg width="14" height="14" aria-hidden="true">${shape(s, 7, 7, 5)}</svg>${esc(s.name)}</li>`).join('')
+      + `<li><svg width="14" height="14" aria-hidden="true"><line x1="7" x2="7" y1="1" y2="13" stroke="var(--ref)" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round"/></svg>Median entry</li>`
+    : ser.map(s => `<li><svg width="30" height="14" aria-hidden="true"><line x1="1" x2="29" y1="7" y2="7" stroke="${s.c}" stroke-width="2"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}/>${shape(s, 15, 7, 4)}</svg>${esc(s.name)}</li>`).join('')
     + `<li><svg width="30" height="14" aria-hidden="true"><line x1="1" x2="29" y1="7" y2="7" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/></svg>Median entry</li>`;
-  document.getElementById('vnote').textContent = VIEW === 'behind'
+  document.getElementById('vnote').textContent = ROWS ? (VIEW === 'behind'
+    ? 'The top chart is each lineup\'s average so far after each day; higher is better. Below it, one row per contest, newest on top, where further right is better: the right edge is the winning score. Games score differently (the winner had 92 in one and 146 in another), so tap Finish to compare across games fairly. The dashed tick is the median entry. Tap a game for details.'
+    : 'The top chart is each lineup\'s average finish so far after each day; higher is better. Below it, one row per contest, newest on top, where further right is better. Top 10% means only 1 in 10 entries scored more. The dashed tick is the median entry, always at 50%. Tap a game for details.')
+    : VIEW === 'behind'
     ? 'Higher on the chart is better: the top line is the winning score. Games score differently (the winner had 92 in one and 146 in another), so tap Finish to compare across games fairly. Tap a game on the chart for details.'
     : 'Higher is better: top 10% means only 1 in 10 entries scored more. The median entry is always at 50%. Tap a game on the chart for details.';
-  drawChart(rec, ser);
+  if (ROWS) drawRows(rec, ser); else drawChart(rec, ser);
   // table view: every number, by contest
   let t = '<table><thead><tr><th scope="col">Lineup</th><th scope="col">Points</th><th scope="col">Behind</th><th scope="col">Place</th><th scope="col">Top %</th></tr></thead><tbody>';
   rec.slice().reverse().forEach(c => {
