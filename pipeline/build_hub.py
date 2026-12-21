@@ -55,13 +55,16 @@ def _f(x):
 
 def series_of(lu):
     """Which line on the chart a graded lineup belongs to, or None to leave it off.
-    The model and the winners' pattern test are machine picks; people are listed by first name,
+    The model (top projection and the page's three suggested lineups) and the winners' pattern test are machine picks; people are listed by first name,
     and only the lineup they actually entered (DK found it in the standings) counts."""
     g, label = lu.get("group", ""), lu.get("label", "")
     if g == "Model":
         return "Model"
     if g.startswith("Winners"):
         return "Winners' pattern"
+    if g == "Model suggestion":   # "Suggested lineup N (...)": the game page's model pick N of 3
+        n = label.split()[2] if len(label.split()) > 2 else ""
+        return f"Pick {n}" if n in ("1", "2", "3") else None
     if g == "Human pick" and lu.get("entered_rank") is not None:
         return label.split()[0].split("(")[0].strip() or None
     return None
