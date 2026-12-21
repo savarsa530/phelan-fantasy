@@ -1,0 +1,860 @@
+{
+ "game_id": "2026_15_DAL_LA",
+ "final": "DAL 23 @ LA 30",
+ "line": "spread +4.5 (home), total 51.5",
+ "total_pts": 53,
+ "note": "",
+ "salaries": true,
+ "mae": 3.69,
+ "bias": -1.22,
+ "spearman": 0.792,
+ "naive_mae": 4.38,
+ "naive_spearman": 0.712,
+ "top6_overlap": 4,
+ "top_proj": "Blake Corum",
+ "top_proj_finish": 2,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Dak Prescott",
+   "flex": [
+    "Blake Corum",
+    "Konata Mumpfield",
+    "Colby Parkinson",
+    "Matthew Stafford",
+    "Xavier Smith"
+   ],
+   "points": 124.76,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Dak Prescott",
+     "cpt": true,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "Blake Corum",
+     "cpt": false,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Konata Mumpfield",
+     "cpt": false,
+     "proj": 9.91,
+     "actual": 16.9
+    },
+    {
+     "name": "Colby Parkinson",
+     "cpt": false,
+     "proj": 6.21,
+     "actual": 15.1
+    },
+    {
+     "name": "Matthew Stafford",
+     "cpt": false,
+     "proj": 15.66,
+     "actual": 15.0
+    },
+    {
+     "name": "Xavier Smith",
+     "cpt": false,
+     "proj": 4.58,
+     "actual": 7.8
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Dak Prescott",
+   "flex": [
+    "Blake Corum",
+    "Matthew Stafford",
+    "Brandon McManus",
+    "Kyren Williams",
+    "Max Klare"
+   ],
+   "points": 109.36,
+   "pct": 0.877,
+   "players": [
+    {
+     "name": "Dak Prescott",
+     "cpt": true,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "Blake Corum",
+     "cpt": false,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Matthew Stafford",
+     "cpt": false,
+     "proj": 15.66,
+     "actual": 15.0
+    },
+    {
+     "name": "Brandon McManus",
+     "cpt": false,
+     "proj": 12.78,
+     "actual": 6.0
+    },
+    {
+     "name": "Kyren Williams",
+     "cpt": false,
+     "proj": 12.23,
+     "actual": 13.9
+    },
+    {
+     "name": "Max Klare",
+     "cpt": false,
+     "proj": 6.57,
+     "actual": 4.5
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Blake Corum",
+   "flex": [
+    "Dak Prescott",
+    "George Pickens",
+    "Brandon McManus",
+    "Kyren Williams",
+    "KaVontae Turpin"
+   ],
+   "points": 102.74,
+   "pct": 0.824,
+   "players": [
+    {
+     "name": "Blake Corum",
+     "cpt": true,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "George Pickens",
+     "cpt": false,
+     "proj": 15.99,
+     "actual": 14.0
+    },
+    {
+     "name": "Brandon McManus",
+     "cpt": false,
+     "proj": 12.78,
+     "actual": 6.0
+    },
+    {
+     "name": "Kyren Williams",
+     "cpt": false,
+     "proj": 12.23,
+     "actual": 13.9
+    },
+    {
+     "name": "KaVontae Turpin",
+     "cpt": false,
+     "proj": 5.17,
+     "actual": 0.2
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Corum Captain; same lineup as the page's pattern test pick)",
+   "cpt": "Blake Corum",
+   "flex": [
+    "Dak Prescott",
+    "George Pickens",
+    "Kyren Williams",
+    "Brandon McManus",
+    "KaVontae Turpin"
+   ],
+   "points": 102.74,
+   "pct": 0.824,
+   "players": [
+    {
+     "name": "Blake Corum",
+     "cpt": true,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "George Pickens",
+     "cpt": false,
+     "proj": 15.99,
+     "actual": 14.0
+    },
+    {
+     "name": "Kyren Williams",
+     "cpt": false,
+     "proj": 12.23,
+     "actual": 13.9
+    },
+    {
+     "name": "Brandon McManus",
+     "cpt": false,
+     "proj": 12.78,
+     "actual": 6.0
+    },
+    {
+     "name": "KaVontae Turpin",
+     "cpt": false,
+     "proj": 5.17,
+     "actual": 0.2
+    }
+   ]
+  },
+  {
+   "label": "Nicole (human picks; Prescott Captain; entered in the $4K First Down, 4,756 entries, not this contest)",
+   "cpt": "Dak Prescott",
+   "flex": [
+    "Tutu Atwell",
+    "CeeDee Lamb",
+    "Konata Mumpfield",
+    "George Pickens",
+    "Xavier Smith"
+   ],
+   "points": 86.36,
+   "pct": 0.692,
+   "players": [
+    {
+     "name": "Dak Prescott",
+     "cpt": true,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "Tutu Atwell",
+     "cpt": false,
+     "proj": 5.34,
+     "actual": 0.0
+    },
+    {
+     "name": "CeeDee Lamb",
+     "cpt": false,
+     "proj": 19.27,
+     "actual": 4.1
+    },
+    {
+     "name": "Konata Mumpfield",
+     "cpt": false,
+     "proj": 9.91,
+     "actual": 16.9
+    },
+    {
+     "name": "George Pickens",
+     "cpt": false,
+     "proj": 15.99,
+     "actual": 14.0
+    },
+    {
+     "name": "Xavier Smith",
+     "cpt": false,
+     "proj": 4.58,
+     "actual": 7.8
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Blake Corum",
+   "flex": [
+    "Dak Prescott",
+    "George Pickens",
+    "Brandon McManus",
+    "Kyren Williams",
+    "KaVontae Turpin"
+   ],
+   "points": 102.74,
+   "pct": 0.824,
+   "players": [
+    {
+     "name": "Blake Corum",
+     "cpt": true,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "George Pickens",
+     "cpt": false,
+     "proj": 15.99,
+     "actual": 14.0
+    },
+    {
+     "name": "Brandon McManus",
+     "cpt": false,
+     "proj": 12.78,
+     "actual": 6.0
+    },
+    {
+     "name": "Kyren Williams",
+     "cpt": false,
+     "proj": 12.23,
+     "actual": 13.9
+    },
+    {
+     "name": "KaVontae Turpin",
+     "cpt": false,
+     "proj": 5.17,
+     "actual": 0.2
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Max Klare",
+   "flex": [
+    "Blake Corum",
+    "Dak Prescott",
+    "George Pickens",
+    "Javonte Williams",
+    "Brandon McManus"
+   ],
+   "points": 91.99,
+   "pct": 0.737,
+   "players": [
+    {
+     "name": "Max Klare",
+     "cpt": true,
+     "proj": 6.57,
+     "actual": 4.5
+    },
+    {
+     "name": "Blake Corum",
+     "cpt": false,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "George Pickens",
+     "cpt": false,
+     "proj": 15.99,
+     "actual": 14.0
+    },
+    {
+     "name": "Javonte Williams",
+     "cpt": false,
+     "proj": 14.91,
+     "actual": 9.8
+    },
+    {
+     "name": "Brandon McManus",
+     "cpt": false,
+     "proj": 12.78,
+     "actual": 6.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "George Pickens",
+   "flex": [
+    "Blake Corum",
+    "Dak Prescott",
+    "CeeDee Lamb",
+    "KaVontae Turpin",
+    "James Mitchell"
+   ],
+   "points": 80.74,
+   "pct": 0.647,
+   "players": [
+    {
+     "name": "George Pickens",
+     "cpt": true,
+     "proj": 15.99,
+     "actual": 14.0
+    },
+    {
+     "name": "Blake Corum",
+     "cpt": false,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "CeeDee Lamb",
+     "cpt": false,
+     "proj": 19.27,
+     "actual": 4.1
+    },
+    {
+     "name": "KaVontae Turpin",
+     "cpt": false,
+     "proj": 5.17,
+     "actual": 0.2
+    },
+    {
+     "name": "James Mitchell",
+     "cpt": false,
+     "proj": 4.76,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st joeystorey813 and 1 more, 120.44)",
+   "cpt": "Blake Corum",
+   "flex": [
+    "Dak Prescott",
+    "Matthew Stafford",
+    "Kyren Williams",
+    "Colby Parkinson",
+    "Xavier Smith"
+   ],
+   "points": 120.44,
+   "pct": 0.965,
+   "players": [
+    {
+     "name": "Blake Corum",
+     "cpt": true,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "Matthew Stafford",
+     "cpt": false,
+     "proj": 15.66,
+     "actual": 15.0
+    },
+    {
+     "name": "Kyren Williams",
+     "cpt": false,
+     "proj": 12.23,
+     "actual": 13.9
+    },
+    {
+     "name": "Colby Parkinson",
+     "cpt": false,
+     "proj": 6.21,
+     "actual": 15.1
+    },
+    {
+     "name": "Xavier Smith",
+     "cpt": false,
+     "proj": 4.58,
+     "actual": 7.8
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (3rd AstroPepper, 116.89)",
+   "cpt": "Konata Mumpfield",
+   "flex": [
+    "Blake Corum",
+    "Dak Prescott",
+    "Matthew Stafford",
+    "Brandon McManus",
+    "Colby Parkinson"
+   ],
+   "points": 116.89,
+   "pct": 0.937,
+   "players": [
+    {
+     "name": "Konata Mumpfield",
+     "cpt": true,
+     "proj": 9.91,
+     "actual": 16.9
+    },
+    {
+     "name": "Blake Corum",
+     "cpt": false,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "Matthew Stafford",
+     "cpt": false,
+     "proj": 15.66,
+     "actual": 15.0
+    },
+    {
+     "name": "Brandon McManus",
+     "cpt": false,
+     "proj": 12.78,
+     "actual": 6.0
+    },
+    {
+     "name": "Colby Parkinson",
+     "cpt": false,
+     "proj": 6.21,
+     "actual": 15.1
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (4th deatherton, 114.89)",
+   "cpt": "Colby Parkinson",
+   "flex": [
+    "Blake Corum",
+    "Dak Prescott",
+    "George Pickens",
+    "Matthew Stafford",
+    "Xavier Smith"
+   ],
+   "points": 114.89,
+   "pct": 0.921,
+   "players": [
+    {
+     "name": "Colby Parkinson",
+     "cpt": true,
+     "proj": 6.21,
+     "actual": 15.1
+    },
+    {
+     "name": "Blake Corum",
+     "cpt": false,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "George Pickens",
+     "cpt": false,
+     "proj": 15.99,
+     "actual": 14.0
+    },
+    {
+     "name": "Matthew Stafford",
+     "cpt": false,
+     "proj": 15.66,
+     "actual": 15.0
+    },
+    {
+     "name": "Xavier Smith",
+     "cpt": false,
+     "proj": 4.58,
+     "actual": 7.8
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (5th thundergulch and 1 more, 114.34)",
+   "cpt": "Blake Corum",
+   "flex": [
+    "Dak Prescott",
+    "Matthew Stafford",
+    "Konata Mumpfield",
+    "Brandon McManus",
+    "Xavier Smith"
+   ],
+   "points": 114.34,
+   "pct": 0.916,
+   "players": [
+    {
+     "name": "Blake Corum",
+     "cpt": true,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Dak Prescott",
+     "cpt": false,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "Matthew Stafford",
+     "cpt": false,
+     "proj": 15.66,
+     "actual": 15.0
+    },
+    {
+     "name": "Konata Mumpfield",
+     "cpt": false,
+     "proj": 9.91,
+     "actual": 16.9
+    },
+    {
+     "name": "Brandon McManus",
+     "cpt": false,
+     "proj": 12.78,
+     "actual": 6.0
+    },
+    {
+     "name": "Xavier Smith",
+     "cpt": false,
+     "proj": 4.58,
+     "actual": 7.8
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (7th BryansAllIn and 2 more, 112.66)",
+   "cpt": "Dak Prescott",
+   "flex": [
+    "Blake Corum",
+    "Matthew Stafford",
+    "Kyren Williams",
+    "Brandon Aubrey",
+    "Xavier Smith"
+   ],
+   "points": 112.66,
+   "pct": 0.903,
+   "players": [
+    {
+     "name": "Dak Prescott",
+     "cpt": true,
+     "proj": 20.92,
+     "actual": 29.04
+    },
+    {
+     "name": "Blake Corum",
+     "cpt": false,
+     "proj": 22.12,
+     "actual": 26.4
+    },
+    {
+     "name": "Matthew Stafford",
+     "cpt": false,
+     "proj": 15.66,
+     "actual": 15.0
+    },
+    {
+     "name": "Kyren Williams",
+     "cpt": false,
+     "proj": 12.23,
+     "actual": 13.9
+    },
+    {
+     "name": "Brandon Aubrey",
+     "cpt": false,
+     "proj": 7.22,
+     "actual": 6.0
+    },
+    {
+     "name": "Xavier Smith",
+     "cpt": false,
+     "proj": 4.58,
+     "actual": 7.8
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "CeeDee Lamb",
+   "team": "DAL",
+   "pos": "WR",
+   "proj": 19.27,
+   "actual": 4.1
+  },
+  {
+   "player": "Colby Parkinson",
+   "team": "LA",
+   "pos": "TE",
+   "proj": 6.21,
+   "actual": 15.1
+  },
+  {
+   "player": "Dak Prescott",
+   "team": "DAL",
+   "pos": "QB",
+   "proj": 20.92,
+   "actual": 29.04
+  },
+  {
+   "player": "Konata Mumpfield",
+   "team": "LA",
+   "pos": "WR",
+   "proj": 9.91,
+   "actual": 16.9
+  },
+  {
+   "player": "Brandon McManus",
+   "team": "LA",
+   "pos": "K",
+   "proj": 12.78,
+   "actual": 6.0
+  }
+ ],
+ "contest": {
+  "entries": 535,
+  "winning_score": 120.44,
+  "top1pct_score": 114.34,
+  "top10pct_score": 102.74,
+  "top25pct_score": 92.8,
+  "median_score": 83.16,
+  "standings_file": "contest-standings-199046756.zip",
+  "steph_place": 53,
+  "steph_score": 102.74
+ },
+ "captain_rules": {
+  "total_band": "high",
+  "best_cpt": "Dak Prescott",
+  "best_cpt_pos": "QB",
+  "best_cpt_team": "DAL",
+  "cpt_rule_match": "no",
+  "spread_rule_match": "",
+  "favored_pos": "WR",
+  "favorite": "LA",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.071,
+  "players": 28,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 4
+   },
+   "RB": {
+    "hit_rate": 0.0,
+    "players": 5
+   },
+   "TE": {
+    "hit_rate": 0.167,
+    "players": 6
+   },
+   "WR": {
+    "hit_rate": 0.111,
+    "players": 9
+   }
+  }
+ },
+ "fill_ins": [],
+ "field": {
+  "game_id": "2026_15_DAL_LA",
+  "entries": 535,
+  "winning_score": 120.44,
+  "winner": "Contest winner (1st joeystorey813 and 1 more, 120.44)",
+  "score_cuts": {
+   "top1pct_score": 114.34,
+   "top10pct_score": 102.74,
+   "top25pct_score": 92.8,
+   "median_score": 83.16
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 124.76,
+    "place": 1,
+    "top_pct": 0.2,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 109.36,
+    "place": 22,
+    "top_pct": 4.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 102.74,
+    "place": 55,
+    "top_pct": 10.3,
+    "entered_rank": 53,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Corum Captain; same lineup as the page's pattern test pick)",
+    "group": "Human pick",
+    "points": 102.74,
+    "place": 55,
+    "top_pct": 10.3,
+    "entered_rank": 53,
+    "missing": []
+   },
+   {
+    "label": "Nicole (human picks; Prescott Captain; entered in the $4K First Down, 4,756 entries, not this contest)",
+    "group": "Human pick",
+    "points": 86.36,
+    "place": 219,
+    "top_pct": 40.9,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 102.74,
+    "place": 55,
+    "top_pct": 10.3,
+    "entered_rank": 53,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 91.99,
+    "place": 143,
+    "top_pct": 26.7,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 80.74,
+    "place": 311,
+    "top_pct": 58.1,
+    "entered_rank": 309,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-199046756.zip",
+  "source_bytes": 12373
+ }
+}

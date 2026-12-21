@@ -1,0 +1,800 @@
+{
+ "game_id": "2026_15_ATL_WAS",
+ "final": "ATL 22 @ WAS 21",
+ "line": "spread +5.5 (home), total 43.5",
+ "total_pts": 43,
+ "note": "",
+ "salaries": true,
+ "mae": 5.62,
+ "bias": -1.51,
+ "spearman": 0.438,
+ "naive_mae": 5.37,
+ "naive_spearman": 0.37,
+ "top6_overlap": 3,
+ "top_proj": "Drake London",
+ "top_proj_finish": 25,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Andy Dalton",
+   "flex": [
+    "Jahan Dotson",
+    "Kyle Pitts Sr.",
+    "Zachariah Branch",
+    "Jayden Daniels",
+    "Antonio Williams"
+   ],
+   "points": 125.57,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Andy Dalton",
+     "cpt": true,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Jahan Dotson",
+     "cpt": false,
+     "proj": 7.8,
+     "actual": 18.0
+    },
+    {
+     "name": "Kyle Pitts Sr.",
+     "cpt": false,
+     "proj": 9.21,
+     "actual": 17.7
+    },
+    {
+     "name": "Zachariah Branch",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 17.1
+    },
+    {
+     "name": "Jayden Daniels",
+     "cpt": false,
+     "proj": 14.15,
+     "actual": 15.78
+    },
+    {
+     "name": "Antonio Williams",
+     "cpt": false,
+     "proj": 14.63,
+     "actual": 14.6
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Drake London",
+   "flex": [
+    "Bijan Robinson",
+    "Andy Dalton",
+    "Drew Stevens",
+    "Jahan Dotson",
+    "Austin Ekeler"
+   ],
+   "points": 64.26,
+   "pct": 0.512,
+   "players": [
+    {
+     "name": "Drake London",
+     "cpt": true,
+     "proj": 26.74,
+     "actual": 0.0
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Drew Stevens",
+     "cpt": false,
+     "proj": 12.92,
+     "actual": 3.0
+    },
+    {
+     "name": "Jahan Dotson",
+     "cpt": false,
+     "proj": 7.8,
+     "actual": 18.0
+    },
+    {
+     "name": "Austin Ekeler",
+     "cpt": false,
+     "proj": 7.09,
+     "actual": 2.5
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Antonio Williams",
+   "flex": [
+    "Drake London",
+    "Bijan Robinson",
+    "Andy Dalton",
+    "Drew Stevens",
+    "Ben Sinnott"
+   ],
+   "points": 65.66,
+   "pct": 0.523,
+   "players": [
+    {
+     "name": "Antonio Williams",
+     "cpt": true,
+     "proj": 14.63,
+     "actual": 14.6
+    },
+    {
+     "name": "Drake London",
+     "cpt": false,
+     "proj": 26.74,
+     "actual": 0.0
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Drew Stevens",
+     "cpt": false,
+     "proj": 12.92,
+     "actual": 3.0
+    },
+    {
+     "name": "Ben Sinnott",
+     "cpt": false,
+     "proj": 5.1,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; London Captain; injury-affected: London (Captain) concussed early in the game)",
+   "cpt": "Drake London",
+   "flex": [
+    "Bijan Robinson",
+    "Andy Dalton",
+    "Kyle Pitts Sr.",
+    "Drew Stevens",
+    "Zachariah Branch"
+   ],
+   "points": 78.56,
+   "pct": 0.626,
+   "players": [
+    {
+     "name": "Drake London",
+     "cpt": true,
+     "proj": 26.74,
+     "actual": 0.0
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Kyle Pitts Sr.",
+     "cpt": false,
+     "proj": 9.21,
+     "actual": 17.7
+    },
+    {
+     "name": "Drew Stevens",
+     "cpt": false,
+     "proj": 12.92,
+     "actual": 3.0
+    },
+    {
+     "name": "Zachariah Branch",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 17.1
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Antonio Williams",
+   "flex": [
+    "Drake London",
+    "Bijan Robinson",
+    "Andy Dalton",
+    "Drew Stevens",
+    "Ben Sinnott"
+   ],
+   "points": 65.66,
+   "pct": 0.523,
+   "players": [
+    {
+     "name": "Antonio Williams",
+     "cpt": true,
+     "proj": 14.63,
+     "actual": 14.6
+    },
+    {
+     "name": "Drake London",
+     "cpt": false,
+     "proj": 26.74,
+     "actual": 0.0
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Drew Stevens",
+     "cpt": false,
+     "proj": 12.92,
+     "actual": 3.0
+    },
+    {
+     "name": "Ben Sinnott",
+     "cpt": false,
+     "proj": 5.1,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Jacory Croskey-Merritt",
+   "flex": [
+    "Drake London",
+    "Bijan Robinson",
+    "Andy Dalton",
+    "Jahan Dotson",
+    "Chris Blair"
+   ],
+   "points": 67.66,
+   "pct": 0.539,
+   "players": [
+    {
+     "name": "Jacory Croskey-Merritt",
+     "cpt": true,
+     "proj": 15.3,
+     "actual": 2.4
+    },
+    {
+     "name": "Drake London",
+     "cpt": false,
+     "proj": 26.74,
+     "actual": 0.0
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Jahan Dotson",
+     "cpt": false,
+     "proj": 7.8,
+     "actual": 18.0
+    },
+    {
+     "name": "Chris Blair",
+     "cpt": false,
+     "proj": 3.56,
+     "actual": 5.3
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Drake London",
+   "flex": [
+    "Bijan Robinson",
+    "Andy Dalton",
+    "Antonio Williams",
+    "Drew Stevens",
+    "Chris Blair"
+   ],
+   "points": 63.66,
+   "pct": 0.507,
+   "players": [
+    {
+     "name": "Drake London",
+     "cpt": true,
+     "proj": 26.74,
+     "actual": 0.0
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Antonio Williams",
+     "cpt": false,
+     "proj": 14.63,
+     "actual": 14.6
+    },
+    {
+     "name": "Drew Stevens",
+     "cpt": false,
+     "proj": 12.92,
+     "actual": 3.0
+    },
+    {
+     "name": "Chris Blair",
+     "cpt": false,
+     "proj": 3.56,
+     "actual": 5.3
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st Elev11, 115.59)",
+   "cpt": "Bijan Robinson",
+   "flex": [
+    "Jayden Daniels",
+    "Andy Dalton",
+    "Kyle Pitts Sr.",
+    "Jahan Dotson",
+    "Zachariah Branch"
+   ],
+   "points": 115.59,
+   "pct": 0.921,
+   "players": [
+    {
+     "name": "Bijan Robinson",
+     "cpt": true,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Jayden Daniels",
+     "cpt": false,
+     "proj": 14.15,
+     "actual": 15.78
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Kyle Pitts Sr.",
+     "cpt": false,
+     "proj": 9.21,
+     "actual": 17.7
+    },
+    {
+     "name": "Jahan Dotson",
+     "cpt": false,
+     "proj": 7.8,
+     "actual": 18.0
+    },
+    {
+     "name": "Zachariah Branch",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 17.1
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (2nd csurunnerccr, 113.54)",
+   "cpt": "Antonio Williams",
+   "flex": [
+    "Bijan Robinson",
+    "Jayden Daniels",
+    "Andy Dalton",
+    "Jahan Dotson",
+    "Zachariah Branch"
+   ],
+   "points": 113.54,
+   "pct": 0.904,
+   "players": [
+    {
+     "name": "Antonio Williams",
+     "cpt": true,
+     "proj": 14.63,
+     "actual": 14.6
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Jayden Daniels",
+     "cpt": false,
+     "proj": 14.15,
+     "actual": 15.78
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Jahan Dotson",
+     "cpt": false,
+     "proj": 7.8,
+     "actual": 18.0
+    },
+    {
+     "name": "Zachariah Branch",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 17.1
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (3rd AstroPepper, 112.29)",
+   "cpt": "Zachariah Branch",
+   "flex": [
+    "Bijan Robinson",
+    "Jayden Daniels",
+    "Stefon Diggs",
+    "Andy Dalton",
+    "Kyle Pitts Sr."
+   ],
+   "points": 112.29,
+   "pct": 0.894,
+   "players": [
+    {
+     "name": "Zachariah Branch",
+     "cpt": true,
+     "proj": 5.05,
+     "actual": 17.1
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Jayden Daniels",
+     "cpt": false,
+     "proj": 14.15,
+     "actual": 15.78
+    },
+    {
+     "name": "Stefon Diggs",
+     "cpt": false,
+     "proj": 11.59,
+     "actual": 12.4
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Kyle Pitts Sr.",
+     "cpt": false,
+     "proj": 9.21,
+     "actual": 17.7
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (4th niquisition and 3 more, 110.99)",
+   "cpt": "Bijan Robinson",
+   "flex": [
+    "Jayden Daniels",
+    "Andy Dalton",
+    "Kyle Pitts Sr.",
+    "Treylon Burks",
+    "Zachariah Branch"
+   ],
+   "points": 110.99,
+   "pct": 0.884,
+   "players": [
+    {
+     "name": "Bijan Robinson",
+     "cpt": true,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Jayden Daniels",
+     "cpt": false,
+     "proj": 14.15,
+     "actual": 15.78
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Kyle Pitts Sr.",
+     "cpt": false,
+     "proj": 9.21,
+     "actual": 17.7
+    },
+    {
+     "name": "Treylon Burks",
+     "cpt": false,
+     "proj": 5.69,
+     "actual": 13.4
+    },
+    {
+     "name": "Zachariah Branch",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 17.1
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (8th SpeedRacer101, 109.34)",
+   "cpt": "Jahan Dotson",
+   "flex": [
+    "Bijan Robinson",
+    "Jayden Daniels",
+    "Stefon Diggs",
+    "Andy Dalton",
+    "Treylon Burks"
+   ],
+   "points": 109.34,
+   "pct": 0.871,
+   "players": [
+    {
+     "name": "Jahan Dotson",
+     "cpt": true,
+     "proj": 7.8,
+     "actual": 18.0
+    },
+    {
+     "name": "Bijan Robinson",
+     "cpt": false,
+     "proj": 25.56,
+     "actual": 12.5
+    },
+    {
+     "name": "Jayden Daniels",
+     "cpt": false,
+     "proj": 14.15,
+     "actual": 15.78
+    },
+    {
+     "name": "Stefon Diggs",
+     "cpt": false,
+     "proj": 11.59,
+     "actual": 12.4
+    },
+    {
+     "name": "Andy Dalton",
+     "cpt": false,
+     "proj": 19.77,
+     "actual": 28.26
+    },
+    {
+     "name": "Treylon Burks",
+     "cpt": false,
+     "proj": 5.69,
+     "actual": 13.4
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Drake London",
+   "team": "ATL",
+   "pos": "WR",
+   "proj": 26.74,
+   "actual": 0.0
+  },
+  {
+   "player": "Bijan Robinson",
+   "team": "ATL",
+   "pos": "RB",
+   "proj": 25.56,
+   "actual": 12.5
+  },
+  {
+   "player": "Jacory Croskey-Merritt",
+   "team": "WAS",
+   "pos": "RB",
+   "proj": 15.3,
+   "actual": 2.4
+  },
+  {
+   "player": "Zachariah Branch",
+   "team": "ATL",
+   "pos": "WR",
+   "proj": 5.05,
+   "actual": 17.1
+  },
+  {
+   "player": "Daniel Jones",
+   "team": "ATL",
+   "pos": "QB",
+   "proj": 11.3,
+   "actual": 0.0
+  }
+ ],
+ "contest": {
+  "entries": 1486,
+  "winning_score": 115.59,
+  "top1pct_score": 103.97,
+  "top10pct_score": 88.11,
+  "top25pct_score": 77.06,
+  "median_score": 64.53,
+  "standings_file": "contest-standings-198839953.zip",
+  "steph_place": 327,
+  "steph_score": 78.56
+ },
+ "captain_rules": {
+  "total_band": "mid",
+  "best_cpt": "Andy Dalton",
+  "best_cpt_pos": "QB",
+  "best_cpt_team": "ATL",
+  "cpt_rule_match": "",
+  "spread_rule_match": "",
+  "favored_pos": "",
+  "favorite": "WAS",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.161,
+  "players": 31,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 4
+   },
+   "RB": {
+    "hit_rate": 0.0,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.125,
+    "players": 8
+   },
+   "WR": {
+    "hit_rate": 0.333,
+    "players": 9
+   }
+  }
+ },
+ "fill_ins": [],
+ "field": {
+  "game_id": "2026_15_ATL_WAS",
+  "entries": 1486,
+  "winning_score": 115.590004,
+  "winner": "Contest winner (1st Elev11, 115.59)",
+  "score_cuts": {
+   "top1pct_score": 103.97,
+   "top10pct_score": 88.11,
+   "top25pct_score": 77.06,
+   "median_score": 64.53
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 125.57,
+    "place": 1,
+    "top_pct": 0.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 64.26,
+    "place": 761,
+    "top_pct": 51.2,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 65.66,
+    "place": 709,
+    "top_pct": 47.7,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; London Captain; injury-affected: London (Captain) concussed early in the game)",
+    "group": "Human pick",
+    "points": 78.56,
+    "place": 331,
+    "top_pct": 22.3,
+    "entered_rank": 327,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 65.66,
+    "place": 709,
+    "top_pct": 47.7,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 67.66,
+    "place": 652,
+    "top_pct": 43.9,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 63.66,
+    "place": 780,
+    "top_pct": 52.5,
+    "entered_rank": null,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839953.zip",
+  "source_bytes": 30924
+ }
+}

@@ -1,0 +1,819 @@
+{
+ "game_id": "2026_15_CLE_NYG",
+ "final": "CLE 13 @ NYG 21",
+ "line": "spread +2.5 (home), total 40.5",
+ "total_pts": 34,
+ "note": "",
+ "salaries": true,
+ "mae": 4.47,
+ "bias": -0.94,
+ "spearman": 0.767,
+ "naive_mae": 4.55,
+ "naive_spearman": 0.683,
+ "top6_overlap": 2,
+ "top_proj": "J.J. McCarthy",
+ "top_proj_finish": 7,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Cam Skattebo",
+   "flex": [
+    "Harold Fannin Jr.",
+    "Malik Nabers",
+    "Tyrone Tracy Jr.",
+    "Raheim Sanders",
+    "NYG DST"
+   ],
+   "points": 113.4,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Cam Skattebo",
+     "cpt": true,
+     "proj": 8.54,
+     "actual": 22.2
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Malik Nabers",
+     "cpt": false,
+     "proj": 12.79,
+     "actual": 21.4
+    },
+    {
+     "name": "Tyrone Tracy Jr.",
+     "cpt": false,
+     "proj": 2.94,
+     "actual": 13.1
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "NYG DST",
+     "cpt": false,
+     "proj": 6.31,
+     "actual": 12.0
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Raheim Sanders",
+   "flex": [
+    "J.J. McCarthy",
+    "KC Concepcion",
+    "Harold Fannin Jr.",
+    "Isaiah Likely",
+    "Andre Szmyt"
+   ],
+   "points": 64.82,
+   "pct": 0.572,
+   "players": [
+    {
+     "name": "Raheim Sanders",
+     "cpt": true,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "J.J. McCarthy",
+     "cpt": false,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "KC Concepcion",
+     "cpt": false,
+     "proj": 12.8,
+     "actual": 5.6
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Isaiah Likely",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 4.0
+    },
+    {
+     "name": "Andre Szmyt",
+     "cpt": false,
+     "proj": 9.1,
+     "actual": 7.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "J.J. McCarthy",
+   "flex": [
+    "KC Concepcion",
+    "Harold Fannin Jr.",
+    "Shedeur Sanders",
+    "Raheim Sanders",
+    "Jerry Jeudy"
+   ],
+   "points": 61.9,
+   "pct": 0.546,
+   "players": [
+    {
+     "name": "J.J. McCarthy",
+     "cpt": true,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "KC Concepcion",
+     "cpt": false,
+     "proj": 12.8,
+     "actual": 5.6
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Shedeur Sanders",
+     "cpt": false,
+     "proj": 11.44,
+     "actual": 7.52
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "Jerry Jeudy",
+     "cpt": false,
+     "proj": 8.56,
+     "actual": 2.4
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; McCarthy Captain)",
+   "cpt": "J.J. McCarthy",
+   "flex": [
+    "KC Concepcion",
+    "Shedeur Sanders",
+    "Harold Fannin Jr.",
+    "Raheim Sanders",
+    "Jerry Jeudy"
+   ],
+   "points": 61.9,
+   "pct": 0.546,
+   "players": [
+    {
+     "name": "J.J. McCarthy",
+     "cpt": true,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "KC Concepcion",
+     "cpt": false,
+     "proj": 12.8,
+     "actual": 5.6
+    },
+    {
+     "name": "Shedeur Sanders",
+     "cpt": false,
+     "proj": 11.44,
+     "actual": 7.52
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "Jerry Jeudy",
+     "cpt": false,
+     "proj": 8.56,
+     "actual": 2.4
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Malachi Fields",
+   "flex": [
+    "J.J. McCarthy",
+    "KC Concepcion",
+    "Harold Fannin Jr.",
+    "Isaiah Likely",
+    "Raheim Sanders"
+   ],
+   "points": 53.97,
+   "pct": 0.476,
+   "players": [
+    {
+     "name": "Malachi Fields",
+     "cpt": true,
+     "proj": 8.06,
+     "actual": 1.5
+    },
+    {
+     "name": "J.J. McCarthy",
+     "cpt": false,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "KC Concepcion",
+     "cpt": false,
+     "proj": 12.8,
+     "actual": 5.6
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Isaiah Likely",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 4.0
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Isaiah Likely",
+   "flex": [
+    "J.J. McCarthy",
+    "Malik Nabers",
+    "Raheim Sanders",
+    "Malachi Fields",
+    "Andre Szmyt"
+   ],
+   "points": 56.62,
+   "pct": 0.499,
+   "players": [
+    {
+     "name": "Isaiah Likely",
+     "cpt": true,
+     "proj": 12.77,
+     "actual": 4.0
+    },
+    {
+     "name": "J.J. McCarthy",
+     "cpt": false,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "Malik Nabers",
+     "cpt": false,
+     "proj": 12.79,
+     "actual": 21.4
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "Malachi Fields",
+     "cpt": false,
+     "proj": 8.06,
+     "actual": 1.5
+    },
+    {
+     "name": "Andre Szmyt",
+     "cpt": false,
+     "proj": 9.1,
+     "actual": 7.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Raheim Sanders",
+   "flex": [
+    "J.J. McCarthy",
+    "KC Concepcion",
+    "Harold Fannin Jr.",
+    "Malachi Fields",
+    "Shedeur Sanders"
+   ],
+   "points": 62.84,
+   "pct": 0.554,
+   "players": [
+    {
+     "name": "Raheim Sanders",
+     "cpt": true,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "J.J. McCarthy",
+     "cpt": false,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "KC Concepcion",
+     "cpt": false,
+     "proj": 12.8,
+     "actual": 5.6
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Malachi Fields",
+     "cpt": false,
+     "proj": 8.06,
+     "actual": 1.5
+    },
+    {
+     "name": "Shedeur Sanders",
+     "cpt": false,
+     "proj": 11.44,
+     "actual": 7.52
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st rmills4725, 102.90)",
+   "cpt": "Cam Skattebo",
+   "flex": [
+    "Malik Nabers",
+    "Harold Fannin Jr.",
+    "Tyrone Tracy Jr.",
+    "Raheim Sanders",
+    "Malachi Fields"
+   ],
+   "points": 102.9,
+   "pct": 0.907,
+   "players": [
+    {
+     "name": "Cam Skattebo",
+     "cpt": true,
+     "proj": 8.54,
+     "actual": 22.2
+    },
+    {
+     "name": "Malik Nabers",
+     "cpt": false,
+     "proj": 12.79,
+     "actual": 21.4
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Tyrone Tracy Jr.",
+     "cpt": false,
+     "proj": 2.94,
+     "actual": 13.1
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "Malachi Fields",
+     "cpt": false,
+     "proj": 8.06,
+     "actual": 1.5
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (2nd LittleManatee, 100.12)",
+   "cpt": "Malik Nabers",
+   "flex": [
+    "J.J. McCarthy",
+    "Cam Skattebo",
+    "Tyrone Tracy Jr.",
+    "Raheim Sanders",
+    "NYG DST"
+   ],
+   "points": 100.12,
+   "pct": 0.883,
+   "players": [
+    {
+     "name": "Malik Nabers",
+     "cpt": true,
+     "proj": 12.79,
+     "actual": 21.4
+    },
+    {
+     "name": "J.J. McCarthy",
+     "cpt": false,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "Cam Skattebo",
+     "cpt": false,
+     "proj": 8.54,
+     "actual": 22.2
+    },
+    {
+     "name": "Tyrone Tracy Jr.",
+     "cpt": false,
+     "proj": 2.94,
+     "actual": 13.1
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "NYG DST",
+     "cpt": false,
+     "proj": 6.31,
+     "actual": 12.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (3rd Deathflower74, 98.22)",
+   "cpt": "Harold Fannin Jr.",
+   "flex": [
+    "Malik Nabers",
+    "Shedeur Sanders",
+    "Cam Skattebo",
+    "NYG DST",
+    "CLE DST"
+   ],
+   "points": 98.22,
+   "pct": 0.866,
+   "players": [
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": true,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Malik Nabers",
+     "cpt": false,
+     "proj": 12.79,
+     "actual": 21.4
+    },
+    {
+     "name": "Shedeur Sanders",
+     "cpt": false,
+     "proj": 11.44,
+     "actual": 7.52
+    },
+    {
+     "name": "Cam Skattebo",
+     "cpt": false,
+     "proj": 8.54,
+     "actual": 22.2
+    },
+    {
+     "name": "NYG DST",
+     "cpt": false,
+     "proj": 6.31,
+     "actual": 12.0
+    },
+    {
+     "name": "CLE DST",
+     "cpt": false,
+     "proj": 5.46,
+     "actual": 3.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (4th mrclean913, 95.17)",
+   "cpt": "Tyrone Tracy Jr.",
+   "flex": [
+    "Malik Nabers",
+    "J.J. McCarthy",
+    "Harold Fannin Jr.",
+    "Raheim Sanders",
+    "NYG DST"
+   ],
+   "points": 95.17,
+   "pct": 0.839,
+   "players": [
+    {
+     "name": "Tyrone Tracy Jr.",
+     "cpt": true,
+     "proj": 2.94,
+     "actual": 13.1
+    },
+    {
+     "name": "Malik Nabers",
+     "cpt": false,
+     "proj": 12.79,
+     "actual": 21.4
+    },
+    {
+     "name": "J.J. McCarthy",
+     "cpt": false,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "NYG DST",
+     "cpt": false,
+     "proj": 6.31,
+     "actual": 12.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (5th LittleManatee, 94.94)",
+   "cpt": "Cam Skattebo",
+   "flex": [
+    "Shedeur Sanders",
+    "J.J. McCarthy",
+    "Harold Fannin Jr.",
+    "Raheim Sanders",
+    "NYG DST"
+   ],
+   "points": 94.94,
+   "pct": 0.837,
+   "players": [
+    {
+     "name": "Cam Skattebo",
+     "cpt": true,
+     "proj": 8.54,
+     "actual": 22.2
+    },
+    {
+     "name": "Shedeur Sanders",
+     "cpt": false,
+     "proj": 11.44,
+     "actual": 7.52
+    },
+    {
+     "name": "J.J. McCarthy",
+     "cpt": false,
+     "proj": 13.62,
+     "actual": 8.52
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "cpt": false,
+     "proj": 12.77,
+     "actual": 21.4
+    },
+    {
+     "name": "Raheim Sanders",
+     "cpt": false,
+     "proj": 11.28,
+     "actual": 12.2
+    },
+    {
+     "name": "NYG DST",
+     "cpt": false,
+     "proj": 6.31,
+     "actual": 12.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Cam Skattebo",
+   "team": "NYG",
+   "pos": "RB",
+   "proj": 8.54,
+   "actual": 22.2
+  },
+  {
+   "player": "Tyrone Tracy Jr.",
+   "team": "NYG",
+   "pos": "RB",
+   "proj": 2.94,
+   "actual": 13.1
+  },
+  {
+   "player": "Isaiah Likely",
+   "team": "NYG",
+   "pos": "TE",
+   "proj": 12.77,
+   "actual": 4.0
+  },
+  {
+   "player": "Harold Fannin Jr.",
+   "team": "CLE",
+   "pos": "TE",
+   "proj": 12.77,
+   "actual": 21.4
+  },
+  {
+   "player": "Malik Nabers",
+   "team": "NYG",
+   "pos": "WR",
+   "proj": 12.79,
+   "actual": 21.4
+  }
+ ],
+ "contest": {
+  "entries": 475,
+  "winning_score": 102.9,
+  "top1pct_score": 94.94,
+  "top10pct_score": 79.54,
+  "top25pct_score": 70.22,
+  "median_score": 61.4,
+  "standings_file": "contest-standings-199017374.zip",
+  "steph_place": 232,
+  "steph_score": 61.9
+ },
+ "captain_rules": {
+  "total_band": "low",
+  "best_cpt": "Cam Skattebo",
+  "best_cpt_pos": "RB",
+  "best_cpt_team": "NYG",
+  "cpt_rule_match": "yes",
+  "spread_rule_match": "",
+  "favored_pos": "RB",
+  "favorite": "NYG",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.185,
+  "players": 27,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 1
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 3
+   },
+   "RB": {
+    "hit_rate": 0.4,
+    "players": 5
+   },
+   "TE": {
+    "hit_rate": 0.143,
+    "players": 7
+   },
+   "WR": {
+    "hit_rate": 0.111,
+    "players": 9
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Raheim Sanders",
+   "team": "CLE",
+   "pos": "RB",
+   "fill_for": "Quinshon Judkins",
+   "bump": 3.64,
+   "proj": 11.28,
+   "actual": 12.2
+  },
+  {
+   "player": "Xavier Gipson",
+   "team": "NYG",
+   "pos": "WR",
+   "fill_for": "Darnell Mooney",
+   "bump": 0.0,
+   "proj": 5.69,
+   "actual": 0.0
+  }
+ ],
+ "field": {
+  "game_id": "2026_15_CLE_NYG",
+  "entries": 475,
+  "winning_score": 102.899994,
+  "winner": "Contest winner (1st rmills4725, 102.90)",
+  "score_cuts": {
+   "top1pct_score": 94.94,
+   "top10pct_score": 79.54,
+   "top25pct_score": 70.22,
+   "median_score": 61.4
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 113.4,
+    "place": 1,
+    "top_pct": 0.2,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 64.82,
+    "place": 187,
+    "top_pct": 39.4,
+    "entered_rank": 187,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 61.9,
+    "place": 232,
+    "top_pct": 48.8,
+    "entered_rank": 232,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; McCarthy Captain)",
+    "group": "Human pick",
+    "points": 61.9,
+    "place": 232,
+    "top_pct": 48.8,
+    "entered_rank": 232,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 53.97,
+    "place": 343,
+    "top_pct": 72.2,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 56.62,
+    "place": 309,
+    "top_pct": 65.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 62.84,
+    "place": 214,
+    "top_pct": 45.1,
+    "entered_rank": null,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-199017374.zip",
+  "source_bytes": 11407
+ }
+}

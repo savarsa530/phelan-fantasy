@@ -1,0 +1,800 @@
+{
+ "game_id": "2026_15_BAL_PIT",
+ "final": "BAL 13 @ PIT 13",
+ "line": "spread +2.5 (home), total 39.5",
+ "total_pts": 26,
+ "note": "",
+ "salaries": true,
+ "mae": 3.06,
+ "bias": -0.25,
+ "spearman": 0.731,
+ "naive_mae": 3.66,
+ "naive_spearman": 0.647,
+ "top6_overlap": 4,
+ "top_proj": "Zay Flowers",
+ "top_proj_finish": 6,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Mason Rudolph",
+   "flex": [
+    "Derrick Henry",
+    "Justice Hill",
+    "DK Metcalf",
+    "Germie Bernard",
+    "Ja'Kobi Lane"
+   ],
+   "points": 84.39,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Mason Rudolph",
+     "cpt": true,
+     "proj": 9.27,
+     "actual": 16.26
+    },
+    {
+     "name": "Derrick Henry",
+     "cpt": false,
+     "proj": 10.46,
+     "actual": 13.4
+    },
+    {
+     "name": "Justice Hill",
+     "cpt": false,
+     "proj": 8.25,
+     "actual": 13.0
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 9.81,
+     "actual": 12.7
+    },
+    {
+     "name": "Germie Bernard",
+     "cpt": false,
+     "proj": 6.87,
+     "actual": 10.6
+    },
+    {
+     "name": "Ja'Kobi Lane",
+     "cpt": false,
+     "proj": 5.74,
+     "actual": 10.3
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Jacoby Brissett",
+   "flex": [
+    "Zay Flowers",
+    "Jaylen Warren",
+    "Derrick Henry",
+    "Pat Freiermuth",
+    "PIT DST"
+   ],
+   "points": 56.61,
+   "pct": 0.671,
+   "players": [
+    {
+     "name": "Jacoby Brissett",
+     "cpt": true,
+     "proj": 12.33,
+     "actual": 6.34
+    },
+    {
+     "name": "Zay Flowers",
+     "cpt": false,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Jaylen Warren",
+     "cpt": false,
+     "proj": 11.15,
+     "actual": 4.9
+    },
+    {
+     "name": "Derrick Henry",
+     "cpt": false,
+     "proj": 10.46,
+     "actual": 13.4
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 8.92,
+     "actual": 9.4
+    },
+    {
+     "name": "PIT DST",
+     "cpt": false,
+     "proj": 8.0,
+     "actual": 9.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Jaylen Warren",
+   "flex": [
+    "Zay Flowers",
+    "Jacoby Brissett",
+    "DK Metcalf",
+    "Pat Freiermuth",
+    "PIT DST"
+   ],
+   "points": 55.19,
+   "pct": 0.654,
+   "players": [
+    {
+     "name": "Jaylen Warren",
+     "cpt": true,
+     "proj": 11.15,
+     "actual": 4.9
+    },
+    {
+     "name": "Zay Flowers",
+     "cpt": false,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Jacoby Brissett",
+     "cpt": false,
+     "proj": 12.33,
+     "actual": 6.34
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 9.81,
+     "actual": 12.7
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 8.92,
+     "actual": 9.4
+    },
+    {
+     "name": "PIT DST",
+     "cpt": false,
+     "proj": 8.0,
+     "actual": 9.0
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Freiermuth Captain; injury-affected: Boswell ruled out after she picked)",
+   "cpt": "Pat Freiermuth",
+   "flex": [
+    "Zay Flowers",
+    "Derrick Henry",
+    "Jaylen Warren",
+    "Jacoby Brissett",
+    "Chris Boswell"
+   ],
+   "points": 49.14,
+   "pct": 0.582,
+   "players": [
+    {
+     "name": "Pat Freiermuth",
+     "cpt": true,
+     "proj": 8.92,
+     "actual": 9.4
+    },
+    {
+     "name": "Zay Flowers",
+     "cpt": false,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Derrick Henry",
+     "cpt": false,
+     "proj": 10.46,
+     "actual": 13.4
+    },
+    {
+     "name": "Jaylen Warren",
+     "cpt": false,
+     "proj": 11.15,
+     "actual": 4.9
+    },
+    {
+     "name": "Jacoby Brissett",
+     "cpt": false,
+     "proj": 12.33,
+     "actual": 6.34
+    },
+    {
+     "name": "Chris Boswell",
+     "cpt": false,
+     "proj": 0.0,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Jaylen Warren",
+   "flex": [
+    "Zay Flowers",
+    "Jacoby Brissett",
+    "Mason Rudolph",
+    "Pat Freiermuth",
+    "Max Hurleman"
+   ],
+   "points": 50.85,
+   "pct": 0.603,
+   "players": [
+    {
+     "name": "Jaylen Warren",
+     "cpt": true,
+     "proj": 11.15,
+     "actual": 4.9
+    },
+    {
+     "name": "Zay Flowers",
+     "cpt": false,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Jacoby Brissett",
+     "cpt": false,
+     "proj": 12.33,
+     "actual": 6.34
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 9.27,
+     "actual": 16.26
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 8.92,
+     "actual": 9.4
+    },
+    {
+     "name": "Max Hurleman",
+     "cpt": false,
+     "proj": 6.68,
+     "actual": 1.1
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Max Hurleman",
+   "flex": [
+    "Zay Flowers",
+    "Jacoby Brissett",
+    "Jaylen Warren",
+    "DK Metcalf",
+    "Mason Rudolph"
+   ],
+   "points": 52.25,
+   "pct": 0.619,
+   "players": [
+    {
+     "name": "Max Hurleman",
+     "cpt": true,
+     "proj": 6.68,
+     "actual": 1.1
+    },
+    {
+     "name": "Zay Flowers",
+     "cpt": false,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Jacoby Brissett",
+     "cpt": false,
+     "proj": 12.33,
+     "actual": 6.34
+    },
+    {
+     "name": "Jaylen Warren",
+     "cpt": false,
+     "proj": 11.15,
+     "actual": 4.9
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 9.81,
+     "actual": 12.7
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 9.27,
+     "actual": 16.26
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Zay Flowers",
+   "flex": [
+    "Jacoby Brissett",
+    "Jaylen Warren",
+    "Mason Rudolph",
+    "Pat Freiermuth",
+    "Max Hurleman"
+   ],
+   "points": 53.6,
+   "pct": 0.635,
+   "players": [
+    {
+     "name": "Zay Flowers",
+     "cpt": true,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Jacoby Brissett",
+     "cpt": false,
+     "proj": 12.33,
+     "actual": 6.34
+    },
+    {
+     "name": "Jaylen Warren",
+     "cpt": false,
+     "proj": 11.15,
+     "actual": 4.9
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 9.27,
+     "actual": 16.26
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 8.92,
+     "actual": 9.4
+    },
+    {
+     "name": "Max Hurleman",
+     "cpt": false,
+     "proj": 6.68,
+     "actual": 1.1
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st ljohnny64, 79.86)",
+   "cpt": "Pat Freiermuth",
+   "flex": [
+    "Zay Flowers",
+    "Derrick Henry",
+    "Mason Rudolph",
+    "DK Metcalf",
+    "Justice Hill"
+   ],
+   "points": 79.86,
+   "pct": 0.946,
+   "players": [
+    {
+     "name": "Pat Freiermuth",
+     "cpt": true,
+     "proj": 8.92,
+     "actual": 9.4
+    },
+    {
+     "name": "Zay Flowers",
+     "cpt": false,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Derrick Henry",
+     "cpt": false,
+     "proj": 10.46,
+     "actual": 13.4
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 9.27,
+     "actual": 16.26
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 9.81,
+     "actual": 12.7
+    },
+    {
+     "name": "Justice Hill",
+     "cpt": false,
+     "proj": 8.25,
+     "actual": 13.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (2nd kenswasted, 79.56)",
+   "cpt": "Justice Hill",
+   "flex": [
+    "Zay Flowers",
+    "Derrick Henry",
+    "Mason Rudolph",
+    "Germie Bernard",
+    "Pat Freiermuth"
+   ],
+   "points": 79.56,
+   "pct": 0.943,
+   "players": [
+    {
+     "name": "Justice Hill",
+     "cpt": true,
+     "proj": 8.25,
+     "actual": 13.0
+    },
+    {
+     "name": "Zay Flowers",
+     "cpt": false,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Derrick Henry",
+     "cpt": false,
+     "proj": 10.46,
+     "actual": 13.4
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 9.27,
+     "actual": 16.26
+    },
+    {
+     "name": "Germie Bernard",
+     "cpt": false,
+     "proj": 6.87,
+     "actual": 10.6
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 8.92,
+     "actual": 9.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (3rd kbrisacher, 79.49)",
+   "cpt": "Mason Rudolph",
+   "flex": [
+    "Derrick Henry",
+    "DK Metcalf",
+    "Germie Bernard",
+    "Pat Freiermuth",
+    "PIT DST"
+   ],
+   "points": 79.49,
+   "pct": 0.942,
+   "players": [
+    {
+     "name": "Mason Rudolph",
+     "cpt": true,
+     "proj": 9.27,
+     "actual": 16.26
+    },
+    {
+     "name": "Derrick Henry",
+     "cpt": false,
+     "proj": 10.46,
+     "actual": 13.4
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 9.81,
+     "actual": 12.7
+    },
+    {
+     "name": "Germie Bernard",
+     "cpt": false,
+     "proj": 6.87,
+     "actual": 10.6
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 8.92,
+     "actual": 9.4
+    },
+    {
+     "name": "PIT DST",
+     "cpt": false,
+     "proj": 8.0,
+     "actual": 9.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (4th manningn, 77.56)",
+   "cpt": "Zay Flowers",
+   "flex": [
+    "Mason Rudolph",
+    "DK Metcalf",
+    "Germie Bernard",
+    "Justice Hill",
+    "Pat Freiermuth"
+   ],
+   "points": 77.56,
+   "pct": 0.919,
+   "players": [
+    {
+     "name": "Zay Flowers",
+     "cpt": true,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 9.27,
+     "actual": 16.26
+    },
+    {
+     "name": "DK Metcalf",
+     "cpt": false,
+     "proj": 9.81,
+     "actual": 12.7
+    },
+    {
+     "name": "Germie Bernard",
+     "cpt": false,
+     "proj": 6.87,
+     "actual": 10.6
+    },
+    {
+     "name": "Justice Hill",
+     "cpt": false,
+     "proj": 8.25,
+     "actual": 13.0
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 8.92,
+     "actual": 9.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (5th donj9903, 77.51)",
+   "cpt": "DK Metcalf",
+   "flex": [
+    "Zay Flowers",
+    "Derrick Henry",
+    "Mason Rudolph",
+    "Pat Freiermuth",
+    "PIT DST"
+   ],
+   "points": 77.51,
+   "pct": 0.918,
+   "players": [
+    {
+     "name": "DK Metcalf",
+     "cpt": true,
+     "proj": 9.81,
+     "actual": 12.7
+    },
+    {
+     "name": "Zay Flowers",
+     "cpt": false,
+     "proj": 13.02,
+     "actual": 10.4
+    },
+    {
+     "name": "Derrick Henry",
+     "cpt": false,
+     "proj": 10.46,
+     "actual": 13.4
+    },
+    {
+     "name": "Mason Rudolph",
+     "cpt": false,
+     "proj": 9.27,
+     "actual": 16.26
+    },
+    {
+     "name": "Pat Freiermuth",
+     "cpt": false,
+     "proj": 8.92,
+     "actual": 9.4
+    },
+    {
+     "name": "PIT DST",
+     "cpt": false,
+     "proj": 8.0,
+     "actual": 9.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Mason Rudolph",
+   "team": "PIT",
+   "pos": "QB",
+   "proj": 9.27,
+   "actual": 16.26
+  },
+  {
+   "player": "Jaylen Warren",
+   "team": "PIT",
+   "pos": "RB",
+   "proj": 11.15,
+   "actual": 4.9
+  },
+  {
+   "player": "Jacoby Brissett",
+   "team": "BAL",
+   "pos": "QB",
+   "proj": 12.33,
+   "actual": 6.34
+  },
+  {
+   "player": "Tyler Loop",
+   "team": "BAL",
+   "pos": "K",
+   "proj": 3.02,
+   "actual": 9.0
+  },
+  {
+   "player": "Roman Wilson",
+   "team": "PIT",
+   "pos": "WR",
+   "proj": 5.93,
+   "actual": 0.0
+  }
+ ],
+ "contest": {
+  "entries": 1486,
+  "winning_score": 79.86,
+  "top1pct_score": 76.66,
+  "top10pct_score": 69.61,
+  "top25pct_score": 66.0,
+  "median_score": 60.8,
+  "standings_file": "contest-standings-198839899.zip",
+  "steph_place": 1406,
+  "steph_score": 49.14
+ },
+ "captain_rules": {
+  "total_band": "low",
+  "best_cpt": "Mason Rudolph",
+  "best_cpt_pos": "QB",
+  "best_cpt_team": "PIT",
+  "cpt_rule_match": "no",
+  "spread_rule_match": "",
+  "favored_pos": "RB",
+  "favorite": "PIT",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.179,
+  "players": 28,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 1.0,
+    "players": 1
+   },
+   "QB": {
+    "hit_rate": 0.333,
+    "players": 3
+   },
+   "RB": {
+    "hit_rate": 0.0,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.0,
+    "players": 6
+   },
+   "WR": {
+    "hit_rate": 0.2,
+    "players": 10
+   }
+  }
+ },
+ "fill_ins": [],
+ "field": {
+  "game_id": "2026_15_BAL_PIT",
+  "entries": 1486,
+  "winning_score": 79.85999,
+  "winner": "Contest winner (1st ljohnny64, 79.86)",
+  "score_cuts": {
+   "top1pct_score": 76.66,
+   "top10pct_score": 69.61,
+   "top25pct_score": 66.0,
+   "median_score": 60.8
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 84.39,
+    "place": 1,
+    "top_pct": 0.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 56.61,
+    "place": 1060,
+    "top_pct": 71.3,
+    "entered_rank": 1060,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 55.19,
+    "place": 1153,
+    "top_pct": 77.6,
+    "entered_rank": 1153,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Freiermuth Captain; injury-affected: Boswell ruled out after she picked)",
+    "group": "Human pick",
+    "points": 49.14,
+    "place": 1406,
+    "top_pct": 94.6,
+    "entered_rank": 1406,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 50.85,
+    "place": 1334,
+    "top_pct": 89.8,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 52.25,
+    "place": 1297,
+    "top_pct": 87.3,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 53.6,
+    "place": 1228,
+    "top_pct": 82.6,
+    "entered_rank": null,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839899.zip",
+  "source_bytes": 28833
+ }
+}

@@ -1,0 +1,810 @@
+{
+ "game_id": "2026_15_MIA_GB",
+ "final": "MIA 7 @ GB 28",
+ "line": "spread +13.5 (home), total 45.5",
+ "total_pts": 35,
+ "note": "",
+ "salaries": true,
+ "mae": 4.13,
+ "bias": -2.01,
+ "spearman": 0.676,
+ "naive_mae": 3.62,
+ "naive_spearman": 0.706,
+ "top6_overlap": 3,
+ "top_proj": "Jordan Love",
+ "top_proj_finish": 1,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Jordan Love",
+   "flex": [
+    "Christian Watson",
+    "Josh Jacobs",
+    "Chris Brooks",
+    "Kevin Coleman Jr.",
+    "Malik Willis"
+   ],
+   "points": 114.95,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Jordan Love",
+     "cpt": true,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Josh Jacobs",
+     "cpt": false,
+     "proj": 17.91,
+     "actual": 17.5
+    },
+    {
+     "name": "Chris Brooks",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 14.4
+    },
+    {
+     "name": "Kevin Coleman Jr.",
+     "cpt": false,
+     "proj": 4.13,
+     "actual": 12.3
+    },
+    {
+     "name": "Malik Willis",
+     "cpt": false,
+     "proj": 7.36,
+     "actual": 12.2
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Jordan Love",
+   "flex": [
+    "Matthew Golden",
+    "Christian Watson",
+    "Trey Smack",
+    "Daniel Carlson",
+    "Greg Dulcich"
+   ],
+   "points": 77.15,
+   "pct": 0.671,
+   "players": [
+    {
+     "name": "Jordan Love",
+     "cpt": true,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Matthew Golden",
+     "cpt": false,
+     "proj": 22.6,
+     "actual": 8.4
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Trey Smack",
+     "cpt": false,
+     "proj": 11.71,
+     "actual": 4.0
+    },
+    {
+     "name": "Daniel Carlson",
+     "cpt": false,
+     "proj": 9.55,
+     "actual": 1.0
+    },
+    {
+     "name": "Greg Dulcich",
+     "cpt": false,
+     "proj": 7.96,
+     "actual": 5.2
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Jordan Love",
+   "flex": [
+    "Matthew Golden",
+    "Christian Watson",
+    "Trey Smack",
+    "Daniel Carlson",
+    "Greg Dulcich"
+   ],
+   "points": 77.15,
+   "pct": 0.671,
+   "players": [
+    {
+     "name": "Jordan Love",
+     "cpt": true,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Matthew Golden",
+     "cpt": false,
+     "proj": 22.6,
+     "actual": 8.4
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Trey Smack",
+     "cpt": false,
+     "proj": 11.71,
+     "actual": 4.0
+    },
+    {
+     "name": "Daniel Carlson",
+     "cpt": false,
+     "proj": 9.55,
+     "actual": 1.0
+    },
+    {
+     "name": "Greg Dulcich",
+     "cpt": false,
+     "proj": 7.96,
+     "actual": 5.2
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Love Captain)",
+   "cpt": "Jordan Love",
+   "flex": [
+    "Matthew Golden",
+    "Christian Watson",
+    "Trey Smack",
+    "Daniel Carlson",
+    "Greg Dulcich"
+   ],
+   "points": 77.15,
+   "pct": 0.671,
+   "players": [
+    {
+     "name": "Jordan Love",
+     "cpt": true,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Matthew Golden",
+     "cpt": false,
+     "proj": 22.6,
+     "actual": 8.4
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Trey Smack",
+     "cpt": false,
+     "proj": 11.71,
+     "actual": 4.0
+    },
+    {
+     "name": "Daniel Carlson",
+     "cpt": false,
+     "proj": 9.55,
+     "actual": 1.0
+    },
+    {
+     "name": "Greg Dulcich",
+     "cpt": false,
+     "proj": 7.96,
+     "actual": 5.2
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Jordan Love",
+   "flex": [
+    "Matthew Golden",
+    "Christian Watson",
+    "Trey Smack",
+    "Daniel Carlson",
+    "Greg Dulcich"
+   ],
+   "points": 77.15,
+   "pct": 0.671,
+   "players": [
+    {
+     "name": "Jordan Love",
+     "cpt": true,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Matthew Golden",
+     "cpt": false,
+     "proj": 22.6,
+     "actual": 8.4
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Trey Smack",
+     "cpt": false,
+     "proj": 11.71,
+     "actual": 4.0
+    },
+    {
+     "name": "Daniel Carlson",
+     "cpt": false,
+     "proj": 9.55,
+     "actual": 1.0
+    },
+    {
+     "name": "Greg Dulcich",
+     "cpt": false,
+     "proj": 7.96,
+     "actual": 5.2
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Matthew Golden",
+   "flex": [
+    "Jordan Love",
+    "Christian Watson",
+    "Trey Smack",
+    "Daniel Carlson",
+    "Savion Williams"
+   ],
+   "points": 73.7,
+   "pct": 0.641,
+   "players": [
+    {
+     "name": "Matthew Golden",
+     "cpt": true,
+     "proj": 22.6,
+     "actual": 8.4
+    },
+    {
+     "name": "Jordan Love",
+     "cpt": false,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Trey Smack",
+     "cpt": false,
+     "proj": 11.71,
+     "actual": 4.0
+    },
+    {
+     "name": "Daniel Carlson",
+     "cpt": false,
+     "proj": 9.55,
+     "actual": 1.0
+    },
+    {
+     "name": "Savion Williams",
+     "cpt": false,
+     "proj": 6.99,
+     "actual": 11.2
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Ride the big favorite; model pick 3 of 3)",
+   "cpt": "Christian Watson",
+   "flex": [
+    "Jordan Love",
+    "Matthew Golden",
+    "Trey Smack",
+    "Daniel Carlson",
+    "Savion Williams"
+   ],
+   "points": 78.3,
+   "pct": 0.681,
+   "players": [
+    {
+     "name": "Christian Watson",
+     "cpt": true,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Jordan Love",
+     "cpt": false,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Matthew Golden",
+     "cpt": false,
+     "proj": 22.6,
+     "actual": 8.4
+    },
+    {
+     "name": "Trey Smack",
+     "cpt": false,
+     "proj": 11.71,
+     "actual": 4.0
+    },
+    {
+     "name": "Daniel Carlson",
+     "cpt": false,
+     "proj": 9.55,
+     "actual": 1.0
+    },
+    {
+     "name": "Savion Williams",
+     "cpt": false,
+     "proj": 6.99,
+     "actual": 11.2
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st LetEmKnow and 12 more, 113.85)",
+   "cpt": "Jordan Love",
+   "flex": [
+    "Christian Watson",
+    "Josh Jacobs",
+    "Malik Willis",
+    "Savion Williams",
+    "Chris Brooks"
+   ],
+   "points": 113.85,
+   "pct": 0.99,
+   "players": [
+    {
+     "name": "Jordan Love",
+     "cpt": true,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Josh Jacobs",
+     "cpt": false,
+     "proj": 17.91,
+     "actual": 17.5
+    },
+    {
+     "name": "Malik Willis",
+     "cpt": false,
+     "proj": 7.36,
+     "actual": 12.2
+    },
+    {
+     "name": "Savion Williams",
+     "cpt": false,
+     "proj": 6.99,
+     "actual": 11.2
+    },
+    {
+     "name": "Chris Brooks",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 14.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (14th LittleManatee and 3 more, 110.10)",
+   "cpt": "Christian Watson",
+   "flex": [
+    "Jordan Love",
+    "Josh Jacobs",
+    "Malik Willis",
+    "Kevin Coleman Jr.",
+    "Chris Brooks"
+   ],
+   "points": 110.1,
+   "pct": 0.958,
+   "players": [
+    {
+     "name": "Christian Watson",
+     "cpt": true,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Jordan Love",
+     "cpt": false,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Josh Jacobs",
+     "cpt": false,
+     "proj": 17.91,
+     "actual": 17.5
+    },
+    {
+     "name": "Malik Willis",
+     "cpt": false,
+     "proj": 7.36,
+     "actual": 12.2
+    },
+    {
+     "name": "Kevin Coleman Jr.",
+     "cpt": false,
+     "proj": 4.13,
+     "actual": 12.3
+    },
+    {
+     "name": "Chris Brooks",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 14.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (18th miranrich1, 110.05)",
+   "cpt": "Josh Jacobs",
+   "flex": [
+    "Christian Watson",
+    "Jordan Love",
+    "Malik Willis",
+    "Kevin Coleman Jr.",
+    "Chris Brooks"
+   ],
+   "points": 110.05,
+   "pct": 0.957,
+   "players": [
+    {
+     "name": "Josh Jacobs",
+     "cpt": true,
+     "proj": 17.91,
+     "actual": 17.5
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Jordan Love",
+     "cpt": false,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Malik Willis",
+     "cpt": false,
+     "proj": 7.36,
+     "actual": 12.2
+    },
+    {
+     "name": "Kevin Coleman Jr.",
+     "cpt": false,
+     "proj": 4.13,
+     "actual": 12.3
+    },
+    {
+     "name": "Chris Brooks",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 14.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (19th wilkejj, 106.30)",
+   "cpt": "Malik Willis",
+   "flex": [
+    "Christian Watson",
+    "Jordan Love",
+    "Josh Jacobs",
+    "Savion Williams",
+    "Chris Brooks"
+   ],
+   "points": 106.3,
+   "pct": 0.925,
+   "players": [
+    {
+     "name": "Malik Willis",
+     "cpt": true,
+     "proj": 7.36,
+     "actual": 12.2
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Jordan Love",
+     "cpt": false,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Josh Jacobs",
+     "cpt": false,
+     "proj": 17.91,
+     "actual": 17.5
+    },
+    {
+     "name": "Savion Williams",
+     "cpt": false,
+     "proj": 6.99,
+     "actual": 11.2
+    },
+    {
+     "name": "Chris Brooks",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 14.4
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (20th csurunnerccr and 1 more, 105.95)",
+   "cpt": "Jordan Love",
+   "flex": [
+    "Christian Watson",
+    "Josh Jacobs",
+    "Malik Willis",
+    "Jonnu Smith",
+    "Chris Brooks"
+   ],
+   "points": 105.95,
+   "pct": 0.922,
+   "players": [
+    {
+     "name": "Jordan Love",
+     "cpt": true,
+     "proj": 25.59,
+     "actual": 27.3
+    },
+    {
+     "name": "Christian Watson",
+     "cpt": false,
+     "proj": 21.42,
+     "actual": 17.6
+    },
+    {
+     "name": "Josh Jacobs",
+     "cpt": false,
+     "proj": 17.91,
+     "actual": 17.5
+    },
+    {
+     "name": "Malik Willis",
+     "cpt": false,
+     "proj": 7.36,
+     "actual": 12.2
+    },
+    {
+     "name": "Jonnu Smith",
+     "cpt": false,
+     "proj": 1.53,
+     "actual": 3.3
+    },
+    {
+     "name": "Chris Brooks",
+     "cpt": false,
+     "proj": 5.05,
+     "actual": 14.4
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Matthew Golden",
+   "team": "GB",
+   "pos": "WR",
+   "proj": 22.6,
+   "actual": 8.4
+  },
+  {
+   "player": "Kyle McCord",
+   "team": "MIA",
+   "pos": "QB",
+   "proj": 12.46,
+   "actual": 0.0
+  },
+  {
+   "player": "Chris Brooks",
+   "team": "GB",
+   "pos": "RB",
+   "proj": 5.05,
+   "actual": 14.4
+  },
+  {
+   "player": "Daniel Carlson",
+   "team": "MIA",
+   "pos": "K",
+   "proj": 9.55,
+   "actual": 1.0
+  },
+  {
+   "player": "Kevin Coleman Jr.",
+   "team": "MIA",
+   "pos": "WR",
+   "proj": 4.13,
+   "actual": 12.3
+  }
+ ],
+ "contest": {
+  "entries": 1783,
+  "winning_score": 113.85,
+  "top1pct_score": 110.05,
+  "top10pct_score": 95.4,
+  "top25pct_score": 87.75,
+  "median_score": 81.35,
+  "standings_file": "contest-standings-198839911.zip",
+  "steph_place": 1096,
+  "steph_score": 77.15
+ },
+ "captain_rules": {
+  "total_band": "mid",
+  "best_cpt": "Jordan Love",
+  "best_cpt_pos": "QB",
+  "best_cpt_team": "GB",
+  "cpt_rule_match": "",
+  "spread_rule_match": "yes",
+  "favored_pos": "",
+  "favorite": "GB",
+  "big_spread": true
+ },
+ "ceiling": {
+  "hit_rate": 0.207,
+  "players": 29,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.5,
+    "players": 4
+   },
+   "RB": {
+    "hit_rate": 0.167,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.25,
+    "players": 4
+   },
+   "WR": {
+    "hit_rate": 0.182,
+    "players": 11
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Jaylen Wright",
+   "team": "MIA",
+   "pos": "RB",
+   "fill_for": "Ollie Gordon II",
+   "bump": 7.4,
+   "proj": 11.38,
+   "actual": 3.6
+  }
+ ],
+ "field": {
+  "game_id": "2026_15_MIA_GB",
+  "entries": 1783,
+  "winning_score": 113.850006,
+  "winner": "Contest winner (1st LetEmKnow and 12 more, 113.85)",
+  "score_cuts": {
+   "top1pct_score": 110.05,
+   "top10pct_score": 95.4,
+   "top25pct_score": 87.75,
+   "median_score": 81.35
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 114.95,
+    "place": 1,
+    "top_pct": 0.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 77.15,
+    "place": 1096,
+    "top_pct": 61.5,
+    "entered_rank": 1096,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 77.15,
+    "place": 1096,
+    "top_pct": 61.5,
+    "entered_rank": 1096,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Love Captain)",
+    "group": "Human pick",
+    "points": 77.15,
+    "place": 1096,
+    "top_pct": 61.5,
+    "entered_rank": 1096,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 77.15,
+    "place": 1096,
+    "top_pct": 61.5,
+    "entered_rank": 1096,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 73.7,
+    "place": 1274,
+    "top_pct": 71.5,
+    "entered_rank": 1273,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Ride the big favorite; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 78.3,
+    "place": 1037,
+    "top_pct": 58.2,
+    "entered_rank": 1037,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839911.zip",
+  "source_bytes": 33560
+ }
+}

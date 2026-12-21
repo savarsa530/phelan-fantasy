@@ -1,0 +1,810 @@
+{
+ "game_id": "2026_15_CIN_CAR",
+ "final": "CIN 20 @ CAR 45",
+ "line": "spread -3.5 (home), total 56.5",
+ "total_pts": 65,
+ "note": "",
+ "salaries": true,
+ "mae": 4.66,
+ "bias": 0.61,
+ "spearman": 0.779,
+ "naive_mae": 4.59,
+ "naive_spearman": 0.735,
+ "top6_overlap": 5,
+ "top_proj": "Chuba Hubbard",
+ "top_proj_finish": 4,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Tetairoa McMillan",
+   "flex": [
+    "Bryce Young",
+    "Ja'Marr Chase",
+    "Tee Higgins",
+    "John Metchie III",
+    "Tommy Tremble"
+   ],
+   "points": 175.15,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": true,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Ja'Marr Chase",
+     "cpt": false,
+     "proj": 18.21,
+     "actual": 30.1
+    },
+    {
+     "name": "Tee Higgins",
+     "cpt": false,
+     "proj": 14.46,
+     "actual": 21.6
+    },
+    {
+     "name": "John Metchie III",
+     "cpt": false,
+     "proj": 2.9,
+     "actual": 17.3
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Chuba Hubbard",
+   "flex": [
+    "Joe Burrow",
+    "Bryce Young",
+    "Tetairoa McMillan",
+    "Samaje Perine",
+    "Jack Endries"
+   ],
+   "points": 134.88,
+   "pct": 0.77,
+   "players": [
+    {
+     "name": "Chuba Hubbard",
+     "cpt": true,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Joe Burrow",
+     "cpt": false,
+     "proj": 22.53,
+     "actual": 17.18
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": false,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Samaje Perine",
+     "cpt": false,
+     "proj": 7.87,
+     "actual": 3.6
+    },
+    {
+     "name": "Jack Endries",
+     "cpt": false,
+     "proj": 5.04,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Joe Burrow",
+   "flex": [
+    "Chuba Hubbard",
+    "Bryce Young",
+    "Tetairoa McMillan",
+    "Samaje Perine",
+    "Jack Endries"
+   ],
+   "points": 128.97,
+   "pct": 0.736,
+   "players": [
+    {
+     "name": "Joe Burrow",
+     "cpt": true,
+     "proj": 22.53,
+     "actual": 17.18
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": false,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Samaje Perine",
+     "cpt": false,
+     "proj": 7.87,
+     "actual": 3.6
+    },
+    {
+     "name": "Jack Endries",
+     "cpt": false,
+     "proj": 5.04,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Burrow Captain; entered 2 times)",
+   "cpt": "Joe Burrow",
+   "flex": [
+    "Chuba Hubbard",
+    "Bryce Young",
+    "Jalen Coker",
+    "Tommy Tremble",
+    "Jack Endries"
+   ],
+   "points": 110.07,
+   "pct": 0.628,
+   "players": [
+    {
+     "name": "Joe Burrow",
+     "cpt": true,
+     "proj": 22.53,
+     "actual": 17.18
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Jalen Coker",
+     "cpt": false,
+     "proj": 13.16,
+     "actual": 4.8
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    },
+    {
+     "name": "Jack Endries",
+     "cpt": false,
+     "proj": 5.04,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Joe Burrow",
+   "flex": [
+    "Chuba Hubbard",
+    "Bryce Young",
+    "Jalen Coker",
+    "Tommy Tremble",
+    "Jack Endries"
+   ],
+   "points": 110.07,
+   "pct": 0.628,
+   "players": [
+    {
+     "name": "Joe Burrow",
+     "cpt": true,
+     "proj": 22.53,
+     "actual": 17.18
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Jalen Coker",
+     "cpt": false,
+     "proj": 13.16,
+     "actual": 4.8
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    },
+    {
+     "name": "Jack Endries",
+     "cpt": false,
+     "proj": 5.04,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Andrei Iosivas",
+   "flex": [
+    "Chuba Hubbard",
+    "Joe Burrow",
+    "Bryce Young",
+    "Tetairoa McMillan",
+    "Tommy Tremble"
+   ],
+   "points": 137.08,
+   "pct": 0.783,
+   "players": [
+    {
+     "name": "Andrei Iosivas",
+     "cpt": true,
+     "proj": 6.91,
+     "actual": 2.2
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Joe Burrow",
+     "cpt": false,
+     "proj": 22.53,
+     "actual": 17.18
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": false,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Tetairoa McMillan",
+   "flex": [
+    "Chuba Hubbard",
+    "Joe Burrow",
+    "Bryce Young",
+    "Tommy Tremble",
+    "Jack Endries"
+   ],
+   "points": 152.33,
+   "pct": 0.87,
+   "players": [
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": true,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Joe Burrow",
+     "cpt": false,
+     "proj": 22.53,
+     "actual": 17.18
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    },
+    {
+     "name": "Jack Endries",
+     "cpt": false,
+     "proj": 5.04,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st garyalan82 and 2 more, 166.85)",
+   "cpt": "Tetairoa McMillan",
+   "flex": [
+    "Ja'Marr Chase",
+    "Chuba Hubbard",
+    "Bryce Young",
+    "Tommy Tremble",
+    "Brycen Tremayne"
+   ],
+   "points": 166.85,
+   "pct": 0.953,
+   "players": [
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": true,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Ja'Marr Chase",
+     "cpt": false,
+     "proj": 18.21,
+     "actual": 30.1
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    },
+    {
+     "name": "Brycen Tremayne",
+     "cpt": false,
+     "proj": 0.85,
+     "actual": 1.6
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (4th ccp0746 and 1 more, 166.40)",
+   "cpt": "Chuba Hubbard",
+   "flex": [
+    "Ja'Marr Chase",
+    "Bryce Young",
+    "Tetairoa McMillan",
+    "Mitchell Evans",
+    "John Metchie III"
+   ],
+   "points": 166.4,
+   "pct": 0.95,
+   "players": [
+    {
+     "name": "Chuba Hubbard",
+     "cpt": true,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Ja'Marr Chase",
+     "cpt": false,
+     "proj": 18.21,
+     "actual": 30.1
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": false,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Mitchell Evans",
+     "cpt": false,
+     "proj": 7.41,
+     "actual": 4.9
+    },
+    {
+     "name": "John Metchie III",
+     "cpt": false,
+     "proj": 2.9,
+     "actual": 17.3
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (6th Pick4PickDaWorst, 165.25)",
+   "cpt": "Tetairoa McMillan",
+   "flex": [
+    "Ja'Marr Chase",
+    "Chuba Hubbard",
+    "Bryce Young",
+    "Tommy Tremble",
+    "Ja'Tavion Sanders"
+   ],
+   "points": 165.25,
+   "pct": 0.943,
+   "players": [
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": true,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Ja'Marr Chase",
+     "cpt": false,
+     "proj": 18.21,
+     "actual": 30.1
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Bryce Young",
+     "cpt": false,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    },
+    {
+     "name": "Ja'Tavion Sanders",
+     "cpt": false,
+     "proj": 0.0,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (7th festung and 1 more, 163.45)",
+   "cpt": "Bryce Young",
+   "flex": [
+    "Ja'Marr Chase",
+    "Chuba Hubbard",
+    "Tetairoa McMillan",
+    "Tommy Tremble",
+    "Ja'Tavion Sanders"
+   ],
+   "points": 163.45,
+   "pct": 0.933,
+   "players": [
+    {
+     "name": "Bryce Young",
+     "cpt": true,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Ja'Marr Chase",
+     "cpt": false,
+     "proj": 18.21,
+     "actual": 30.1
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": false,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    },
+    {
+     "name": "Ja'Tavion Sanders",
+     "cpt": false,
+     "proj": 0.0,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (7th Zaspel and 1 more, 163.45)",
+   "cpt": "Bryce Young",
+   "flex": [
+    "Ja'Marr Chase",
+    "Chuba Hubbard",
+    "Tetairoa McMillan",
+    "Tommy Tremble",
+    "Anthony Tyus III"
+   ],
+   "points": 163.45,
+   "pct": 0.933,
+   "players": [
+    {
+     "name": "Bryce Young",
+     "cpt": true,
+     "proj": 20.72,
+     "actual": 33.5
+    },
+    {
+     "name": "Ja'Marr Chase",
+     "cpt": false,
+     "proj": 18.21,
+     "actual": 30.1
+    },
+    {
+     "name": "Chuba Hubbard",
+     "cpt": false,
+     "proj": 28.17,
+     "actual": 29.0
+    },
+    {
+     "name": "Tetairoa McMillan",
+     "cpt": false,
+     "proj": 16.67,
+     "actual": 37.1
+    },
+    {
+     "name": "Tommy Tremble",
+     "cpt": false,
+     "proj": 8.48,
+     "actual": 17.0
+    },
+    {
+     "name": "Anthony Tyus III",
+     "cpt": false,
+     "proj": 0.32,
+     "actual": 0.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Tetairoa McMillan",
+   "team": "CAR",
+   "pos": "WR",
+   "proj": 16.67,
+   "actual": 37.1
+  },
+  {
+   "player": "John Metchie III",
+   "team": "CAR",
+   "pos": "WR",
+   "proj": 2.9,
+   "actual": 17.3
+  },
+  {
+   "player": "Bryce Young",
+   "team": "CAR",
+   "pos": "QB",
+   "proj": 20.72,
+   "actual": 33.5
+  },
+  {
+   "player": "Ja'Marr Chase",
+   "team": "CIN",
+   "pos": "WR",
+   "proj": 18.21,
+   "actual": 30.1
+  },
+  {
+   "player": "CIN DST",
+   "team": "CIN",
+   "pos": "DST",
+   "proj": 6.38,
+   "actual": -3.0
+  }
+ ],
+ "contest": {
+  "entries": 5945,
+  "winning_score": 166.85,
+  "top1pct_score": 153.73,
+  "top10pct_score": 138.1,
+  "top25pct_score": 125.88,
+  "median_score": 112.77,
+  "standings_file": "contest-standings-198839925.zip",
+  "steph_place": 3321,
+  "steph_score": 110.07
+ },
+ "captain_rules": {
+  "total_band": "high",
+  "best_cpt": "Tetairoa McMillan",
+  "best_cpt_pos": "WR",
+  "best_cpt_team": "CAR",
+  "cpt_rule_match": "yes",
+  "spread_rule_match": "",
+  "favored_pos": "WR",
+  "favorite": "CIN",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.167,
+  "players": 30,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.25,
+    "players": 4
+   },
+   "RB": {
+    "hit_rate": 0.0,
+    "players": 7
+   },
+   "TE": {
+    "hit_rate": 0.0,
+    "players": 5
+   },
+   "WR": {
+    "hit_rate": 0.4,
+    "players": 10
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Mitchell Evans",
+   "team": "CAR",
+   "pos": "TE",
+   "fill_for": "Darren Waller",
+   "bump": 0.96,
+   "proj": 7.41,
+   "actual": 4.9
+  }
+ ],
+ "field": {
+  "game_id": "2026_15_CIN_CAR",
+  "entries": 5945,
+  "winning_score": 166.85,
+  "winner": "Contest winner (1st garyalan82 and 2 more, 166.85)",
+  "score_cuts": {
+   "top1pct_score": 153.73,
+   "top10pct_score": 138.1,
+   "top25pct_score": 125.88,
+   "median_score": 112.77
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 175.15,
+    "place": 1,
+    "top_pct": 0.0,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 134.88,
+    "place": 827,
+    "top_pct": 13.9,
+    "entered_rank": 827,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 128.97,
+    "place": 1204,
+    "top_pct": 20.3,
+    "entered_rank": 1204,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Burrow Captain; entered 2 times)",
+    "group": "Human pick",
+    "points": 110.07,
+    "place": 3343,
+    "top_pct": 56.2,
+    "entered_rank": 3321,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 110.07,
+    "place": 3343,
+    "top_pct": 56.2,
+    "entered_rank": 3321,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 137.08,
+    "place": 662,
+    "top_pct": 11.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 152.33,
+    "place": 132,
+    "top_pct": 2.2,
+    "entered_rank": 132,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839925.zip",
+  "source_bytes": 117616
+ }
+}

@@ -1,0 +1,405 @@
+{
+ "game_id": "2026_15_DEN_LV",
+ "final": "DEN 31 @ LV 30",
+ "line": "spread -6.5 (home), total 44.5",
+ "total_pts": 61,
+ "note": "",
+ "salaries": true,
+ "mae": 4.04,
+ "bias": 1.19,
+ "spearman": 0.809,
+ "naive_mae": 3.85,
+ "naive_spearman": 0.761,
+ "top6_overlap": 5,
+ "top_proj": "Jonah Coleman",
+ "top_proj_finish": 6,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Fernando Mendoza",
+   "flex": [
+    "Bo Nix",
+    "Brock Bowers",
+    "Pat Bryant",
+    "Troy Franklin",
+    "Matt Gay"
+   ],
+   "points": 142.48,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Fernando Mendoza",
+     "cpt": true,
+     "proj": 11.17,
+     "actual": 28.96
+    },
+    {
+     "name": "Bo Nix",
+     "cpt": false,
+     "proj": 16.45,
+     "actual": 26.04
+    },
+    {
+     "name": "Brock Bowers",
+     "cpt": false,
+     "proj": 8.95,
+     "actual": 23.0
+    },
+    {
+     "name": "Pat Bryant",
+     "cpt": false,
+     "proj": 16.39,
+     "actual": 21.4
+    },
+    {
+     "name": "Troy Franklin",
+     "cpt": false,
+     "proj": 2.34,
+     "actual": 14.6
+    },
+    {
+     "name": "Matt Gay",
+     "cpt": false,
+     "proj": 8.13,
+     "actual": 14.0
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Pat Bryant",
+   "flex": [
+    "Jonah Coleman",
+    "Bo Nix",
+    "RJ Harvey",
+    "Wil Lutz",
+    "Matt Gay"
+   ],
+   "points": 111.04,
+   "pct": 0.779,
+   "players": [
+    {
+     "name": "Pat Bryant",
+     "cpt": true,
+     "proj": 16.39,
+     "actual": 21.4
+    },
+    {
+     "name": "Jonah Coleman",
+     "cpt": false,
+     "proj": 19.98,
+     "actual": 18.2
+    },
+    {
+     "name": "Bo Nix",
+     "cpt": false,
+     "proj": 16.45,
+     "actual": 26.04
+    },
+    {
+     "name": "RJ Harvey",
+     "cpt": false,
+     "proj": 16.07,
+     "actual": 11.7
+    },
+    {
+     "name": "Wil Lutz",
+     "cpt": false,
+     "proj": 9.53,
+     "actual": 9.0
+    },
+    {
+     "name": "Matt Gay",
+     "cpt": false,
+     "proj": 8.13,
+     "actual": 14.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Pat Bryant",
+   "flex": [
+    "Jonah Coleman",
+    "Bo Nix",
+    "RJ Harvey",
+    "Wil Lutz",
+    "Matt Gay"
+   ],
+   "points": 111.04,
+   "pct": 0.779,
+   "players": [
+    {
+     "name": "Pat Bryant",
+     "cpt": true,
+     "proj": 16.39,
+     "actual": 21.4
+    },
+    {
+     "name": "Jonah Coleman",
+     "cpt": false,
+     "proj": 19.98,
+     "actual": 18.2
+    },
+    {
+     "name": "Bo Nix",
+     "cpt": false,
+     "proj": 16.45,
+     "actual": 26.04
+    },
+    {
+     "name": "RJ Harvey",
+     "cpt": false,
+     "proj": 16.07,
+     "actual": 11.7
+    },
+    {
+     "name": "Wil Lutz",
+     "cpt": false,
+     "proj": 9.53,
+     "actual": 9.0
+    },
+    {
+     "name": "Matt Gay",
+     "cpt": false,
+     "proj": 8.13,
+     "actual": 14.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Jonah Coleman",
+   "flex": [
+    "Pat Bryant",
+    "Bo Nix",
+    "RJ Harvey",
+    "Wil Lutz",
+    "Michael Mayer"
+   ],
+   "points": 99.24,
+   "pct": 0.697,
+   "players": [
+    {
+     "name": "Jonah Coleman",
+     "cpt": true,
+     "proj": 19.98,
+     "actual": 18.2
+    },
+    {
+     "name": "Pat Bryant",
+     "cpt": false,
+     "proj": 16.39,
+     "actual": 21.4
+    },
+    {
+     "name": "Bo Nix",
+     "cpt": false,
+     "proj": 16.45,
+     "actual": 26.04
+    },
+    {
+     "name": "RJ Harvey",
+     "cpt": false,
+     "proj": 16.07,
+     "actual": 11.7
+    },
+    {
+     "name": "Wil Lutz",
+     "cpt": false,
+     "proj": 9.53,
+     "actual": 9.0
+    },
+    {
+     "name": "Michael Mayer",
+     "cpt": false,
+     "proj": 6.25,
+     "actual": 3.8
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "RJ Harvey",
+   "flex": [
+    "Jonah Coleman",
+    "Pat Bryant",
+    "Bo Nix",
+    "Jack Bech",
+    "Wil Lutz"
+   ],
+   "points": 92.19,
+   "pct": 0.647,
+   "players": [
+    {
+     "name": "RJ Harvey",
+     "cpt": true,
+     "proj": 16.07,
+     "actual": 11.7
+    },
+    {
+     "name": "Jonah Coleman",
+     "cpt": false,
+     "proj": 19.98,
+     "actual": 18.2
+    },
+    {
+     "name": "Pat Bryant",
+     "cpt": false,
+     "proj": 16.39,
+     "actual": 21.4
+    },
+    {
+     "name": "Bo Nix",
+     "cpt": false,
+     "proj": 16.45,
+     "actual": 26.04
+    },
+    {
+     "name": "Jack Bech",
+     "cpt": false,
+     "proj": 6.51,
+     "actual": 0.0
+    },
+    {
+     "name": "Wil Lutz",
+     "cpt": false,
+     "proj": 9.53,
+     "actual": 9.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Jack Bech",
+   "flex": [
+    "Jonah Coleman",
+    "Pat Bryant",
+    "Bo Nix",
+    "RJ Harvey",
+    "Wil Lutz"
+   ],
+   "points": 86.34,
+   "pct": 0.606,
+   "players": [
+    {
+     "name": "Jack Bech",
+     "cpt": true,
+     "proj": 6.51,
+     "actual": 0.0
+    },
+    {
+     "name": "Jonah Coleman",
+     "cpt": false,
+     "proj": 19.98,
+     "actual": 18.2
+    },
+    {
+     "name": "Pat Bryant",
+     "cpt": false,
+     "proj": 16.39,
+     "actual": 21.4
+    },
+    {
+     "name": "Bo Nix",
+     "cpt": false,
+     "proj": 16.45,
+     "actual": 26.04
+    },
+    {
+     "name": "RJ Harvey",
+     "cpt": false,
+     "proj": 16.07,
+     "actual": 11.7
+    },
+    {
+     "name": "Wil Lutz",
+     "cpt": false,
+     "proj": 9.53,
+     "actual": 9.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Fernando Mendoza",
+   "team": "LV",
+   "pos": "QB",
+   "proj": 11.17,
+   "actual": 28.96
+  },
+  {
+   "player": "Brock Bowers",
+   "team": "LV",
+   "pos": "TE",
+   "proj": 8.95,
+   "actual": 23.0
+  },
+  {
+   "player": "Troy Franklin",
+   "team": "DEN",
+   "pos": "WR",
+   "proj": 2.34,
+   "actual": 14.6
+  },
+  {
+   "player": "Ashton Jeanty",
+   "team": "LV",
+   "pos": "RB",
+   "proj": 12.82,
+   "actual": 22.5
+  },
+  {
+   "player": "Bo Nix",
+   "team": "DEN",
+   "pos": "QB",
+   "proj": 16.45,
+   "actual": 26.04
+  }
+ ],
+ "contest": {},
+ "captain_rules": {
+  "total_band": "mid",
+  "best_cpt": "Fernando Mendoza",
+  "best_cpt_pos": "QB",
+  "best_cpt_team": "LV",
+  "cpt_rule_match": "",
+  "spread_rule_match": "",
+  "favored_pos": "",
+  "favorite": "DEN",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.25,
+  "players": 32,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.5,
+    "players": 4
+   },
+   "RB": {
+    "hit_rate": 0.333,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.333,
+    "players": 6
+   },
+   "WR": {
+    "hit_rate": 0.083,
+    "players": 12
+   }
+  }
+ },
+ "fill_ins": []
+}

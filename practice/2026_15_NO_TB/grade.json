@@ -1,0 +1,819 @@
+{
+ "game_id": "2026_15_NO_TB",
+ "final": "NO 32 @ TB 20",
+ "line": "spread +6.5 (home), total 43.5",
+ "total_pts": 52,
+ "note": "",
+ "salaries": true,
+ "mae": 4.58,
+ "bias": -0.23,
+ "spearman": 0.539,
+ "naive_mae": 4.37,
+ "naive_spearman": 0.445,
+ "top6_overlap": 3,
+ "top_proj": "Baker Mayfield",
+ "top_proj_finish": 12,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Chris Olave",
+   "flex": [
+    "Sean Tucker",
+    "Audric Estime",
+    "Spencer Rattler",
+    "Travis Etienne Jr.",
+    "NO DST"
+   ],
+   "points": 119.44,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Chris Olave",
+     "cpt": true,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Audric Estime",
+     "cpt": false,
+     "proj": 5.13,
+     "actual": 21.3
+    },
+    {
+     "name": "Spencer Rattler",
+     "cpt": false,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "cpt": false,
+     "proj": 10.35,
+     "actual": 14.4
+    },
+    {
+     "name": "NO DST",
+     "cpt": false,
+     "proj": 5.08,
+     "actual": 14.0
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Baker Mayfield",
+   "flex": [
+    "Chris Olave",
+    "Sean Tucker",
+    "Ted Hurst III",
+    "Cade Otton",
+    "TB DST"
+   ],
+   "points": 69.12,
+   "pct": 0.579,
+   "players": [
+    {
+     "name": "Baker Mayfield",
+     "cpt": true,
+     "proj": 21.41,
+     "actual": 6.88
+    },
+    {
+     "name": "Chris Olave",
+     "cpt": false,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Ted Hurst III",
+     "cpt": false,
+     "proj": 13.58,
+     "actual": 4.9
+    },
+    {
+     "name": "Cade Otton",
+     "cpt": false,
+     "proj": 10.47,
+     "actual": 5.2
+    },
+    {
+     "name": "TB DST",
+     "cpt": false,
+     "proj": 8.62,
+     "actual": 5.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Baker Mayfield",
+   "flex": [
+    "Chris Olave",
+    "Sean Tucker",
+    "Ted Hurst III",
+    "Cade Otton",
+    "TB DST"
+   ],
+   "points": 69.12,
+   "pct": 0.579,
+   "players": [
+    {
+     "name": "Baker Mayfield",
+     "cpt": true,
+     "proj": 21.41,
+     "actual": 6.88
+    },
+    {
+     "name": "Chris Olave",
+     "cpt": false,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Ted Hurst III",
+     "cpt": false,
+     "proj": 13.58,
+     "actual": 4.9
+    },
+    {
+     "name": "Cade Otton",
+     "cpt": false,
+     "proj": 10.47,
+     "actual": 5.2
+    },
+    {
+     "name": "TB DST",
+     "cpt": false,
+     "proj": 8.62,
+     "actual": 5.0
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Mayfield Captain)",
+   "cpt": "Baker Mayfield",
+   "flex": [
+    "Chris Olave",
+    "Sean Tucker",
+    "Ted Hurst III",
+    "Cade Otton",
+    "TB DST"
+   ],
+   "points": 69.12,
+   "pct": 0.579,
+   "players": [
+    {
+     "name": "Baker Mayfield",
+     "cpt": true,
+     "proj": 21.41,
+     "actual": 6.88
+    },
+    {
+     "name": "Chris Olave",
+     "cpt": false,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Ted Hurst III",
+     "cpt": false,
+     "proj": 13.58,
+     "actual": 4.9
+    },
+    {
+     "name": "Cade Otton",
+     "cpt": false,
+     "proj": 10.47,
+     "actual": 5.2
+    },
+    {
+     "name": "TB DST",
+     "cpt": false,
+     "proj": 8.62,
+     "actual": 5.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Baker Mayfield",
+   "flex": [
+    "Spencer Rattler",
+    "Chris Olave",
+    "Ted Hurst III",
+    "Cade Otton",
+    "Juwan Johnson"
+   ],
+   "points": 69.16,
+   "pct": 0.579,
+   "players": [
+    {
+     "name": "Baker Mayfield",
+     "cpt": true,
+     "proj": 21.41,
+     "actual": 6.88
+    },
+    {
+     "name": "Spencer Rattler",
+     "cpt": false,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Chris Olave",
+     "cpt": false,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Ted Hurst III",
+     "cpt": false,
+     "proj": 13.58,
+     "actual": 4.9
+    },
+    {
+     "name": "Cade Otton",
+     "cpt": false,
+     "proj": 10.47,
+     "actual": 5.2
+    },
+    {
+     "name": "Juwan Johnson",
+     "cpt": false,
+     "proj": 5.3,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Sean Tucker",
+   "flex": [
+    "Baker Mayfield",
+    "Spencer Rattler",
+    "Ted Hurst III",
+    "Cade Otton",
+    "Devaughn Vele"
+   ],
+   "points": 63.77,
+   "pct": 0.534,
+   "players": [
+    {
+     "name": "Sean Tucker",
+     "cpt": true,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Baker Mayfield",
+     "cpt": false,
+     "proj": 21.41,
+     "actual": 6.88
+    },
+    {
+     "name": "Spencer Rattler",
+     "cpt": false,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Ted Hurst III",
+     "cpt": false,
+     "proj": 13.58,
+     "actual": 4.9
+    },
+    {
+     "name": "Cade Otton",
+     "cpt": false,
+     "proj": 10.47,
+     "actual": 5.2
+    },
+    {
+     "name": "Devaughn Vele",
+     "cpt": false,
+     "proj": 9.37,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Spencer Rattler",
+   "flex": [
+    "Baker Mayfield",
+    "Sean Tucker",
+    "Ted Hurst III",
+    "Cade Otton",
+    "Devaughn Vele"
+   ],
+   "points": 60.54,
+   "pct": 0.507,
+   "players": [
+    {
+     "name": "Spencer Rattler",
+     "cpt": true,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Baker Mayfield",
+     "cpt": false,
+     "proj": 21.41,
+     "actual": 6.88
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Ted Hurst III",
+     "cpt": false,
+     "proj": 13.58,
+     "actual": 4.9
+    },
+    {
+     "name": "Cade Otton",
+     "cpt": false,
+     "proj": 10.47,
+     "actual": 5.2
+    },
+    {
+     "name": "Devaughn Vele",
+     "cpt": false,
+     "proj": 9.37,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st LetEmKnow and 4 more, 107.14)",
+   "cpt": "Chris Olave",
+   "flex": [
+    "Spencer Rattler",
+    "Sean Tucker",
+    "Travis Etienne Jr.",
+    "Charlie Smyth",
+    "NO DST"
+   ],
+   "points": 107.14,
+   "pct": 0.897,
+   "players": [
+    {
+     "name": "Chris Olave",
+     "cpt": true,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Spencer Rattler",
+     "cpt": false,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "cpt": false,
+     "proj": 10.35,
+     "actual": 14.4
+    },
+    {
+     "name": "Charlie Smyth",
+     "cpt": false,
+     "proj": 6.12,
+     "actual": 9.0
+    },
+    {
+     "name": "NO DST",
+     "cpt": false,
+     "proj": 5.08,
+     "actual": 14.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (6th pat_the_hat2 and 5 more, 106.92)",
+   "cpt": "Chris Olave",
+   "flex": [
+    "Baker Mayfield",
+    "Spencer Rattler",
+    "Sean Tucker",
+    "Charlie Smyth",
+    "Audric Estime"
+   ],
+   "points": 106.92,
+   "pct": 0.895,
+   "players": [
+    {
+     "name": "Chris Olave",
+     "cpt": true,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Baker Mayfield",
+     "cpt": false,
+     "proj": 21.41,
+     "actual": 6.88
+    },
+    {
+     "name": "Spencer Rattler",
+     "cpt": false,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Charlie Smyth",
+     "cpt": false,
+     "proj": 6.12,
+     "actual": 9.0
+    },
+    {
+     "name": "Audric Estime",
+     "cpt": false,
+     "proj": 5.13,
+     "actual": 21.3
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (12th LittleManatee and 1 more, 106.34)",
+   "cpt": "Chris Olave",
+   "flex": [
+    "Spencer Rattler",
+    "Sean Tucker",
+    "Travis Etienne Jr.",
+    "Josh Williams",
+    "NO DST"
+   ],
+   "points": 106.34,
+   "pct": 0.89,
+   "players": [
+    {
+     "name": "Chris Olave",
+     "cpt": true,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Spencer Rattler",
+     "cpt": false,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "cpt": false,
+     "proj": 10.35,
+     "actual": 14.4
+    },
+    {
+     "name": "Josh Williams",
+     "cpt": false,
+     "proj": 3.66,
+     "actual": 8.2
+    },
+    {
+     "name": "NO DST",
+     "cpt": false,
+     "proj": 5.08,
+     "actual": 14.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (14th briguy13 and 1 more, 106.12)",
+   "cpt": "Chris Olave",
+   "flex": [
+    "Baker Mayfield",
+    "Spencer Rattler",
+    "Sean Tucker",
+    "Josh Williams",
+    "Audric Estime"
+   ],
+   "points": 106.12,
+   "pct": 0.888,
+   "players": [
+    {
+     "name": "Chris Olave",
+     "cpt": true,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Baker Mayfield",
+     "cpt": false,
+     "proj": 21.41,
+     "actual": 6.88
+    },
+    {
+     "name": "Spencer Rattler",
+     "cpt": false,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Sean Tucker",
+     "cpt": false,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Josh Williams",
+     "cpt": false,
+     "proj": 3.66,
+     "actual": 8.2
+    },
+    {
+     "name": "Audric Estime",
+     "cpt": false,
+     "proj": 5.13,
+     "actual": 21.3
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (16th lionel1618w, 105.09)",
+   "cpt": "Sean Tucker",
+   "flex": [
+    "Chris Olave",
+    "Spencer Rattler",
+    "Travis Etienne Jr.",
+    "Chase McLaughlin",
+    "Juwan Johnson"
+   ],
+   "points": 105.09,
+   "pct": 0.88,
+   "players": [
+    {
+     "name": "Sean Tucker",
+     "cpt": true,
+     "proj": 16.17,
+     "actual": 21.3
+    },
+    {
+     "name": "Chris Olave",
+     "cpt": false,
+     "proj": 16.21,
+     "actual": 22.4
+    },
+    {
+     "name": "Spencer Rattler",
+     "cpt": false,
+     "proj": 14.33,
+     "actual": 14.84
+    },
+    {
+     "name": "Travis Etienne Jr.",
+     "cpt": false,
+     "proj": 10.35,
+     "actual": 14.4
+    },
+    {
+     "name": "Chase McLaughlin",
+     "cpt": false,
+     "proj": 6.91,
+     "actual": 10.0
+    },
+    {
+     "name": "Juwan Johnson",
+     "cpt": false,
+     "proj": 5.3,
+     "actual": 11.5
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Audric Estime",
+   "team": "NO",
+   "pos": "RB",
+   "proj": 5.13,
+   "actual": 21.3
+  },
+  {
+   "player": "Baker Mayfield",
+   "team": "TB",
+   "pos": "QB",
+   "proj": 21.41,
+   "actual": 6.88
+  },
+  {
+   "player": "Devaughn Vele",
+   "team": "NO",
+   "pos": "WR",
+   "proj": 9.37,
+   "actual": 0.0
+  },
+  {
+   "player": "NO DST",
+   "team": "NO",
+   "pos": "DST",
+   "proj": 5.08,
+   "actual": 14.0
+  },
+  {
+   "player": "Ted Hurst III",
+   "team": "TB",
+   "pos": "WR",
+   "proj": 13.58,
+   "actual": 4.9
+  }
+ ],
+ "contest": {
+  "entries": 1486,
+  "winning_score": 107.14,
+  "top1pct_score": 106.12,
+  "top10pct_score": 91.53,
+  "top25pct_score": 83.07,
+  "median_score": 74.62,
+  "standings_file": "contest-standings-198839874.zip",
+  "steph_place": 994,
+  "steph_score": 69.12
+ },
+ "captain_rules": {
+  "total_band": "mid",
+  "best_cpt": "Chris Olave",
+  "best_cpt_pos": "WR",
+  "best_cpt_team": "NO",
+  "cpt_rule_match": "",
+  "spread_rule_match": "",
+  "favored_pos": "",
+  "favorite": "TB",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.214,
+  "players": 28,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 3
+   },
+   "RB": {
+    "hit_rate": 0.333,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.5,
+    "players": 6
+   },
+   "WR": {
+    "hit_rate": 0.0,
+    "players": 9
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Sean Tucker",
+   "team": "TB",
+   "pos": "RB",
+   "fill_for": "Bucky Irving",
+   "bump": 13.9,
+   "proj": 16.17,
+   "actual": 21.3
+  },
+  {
+   "player": "Cedric Tillman",
+   "team": "NO",
+   "pos": "WR",
+   "fill_for": "Barion Brown",
+   "bump": 0.33,
+   "proj": NaN,
+   "actual": 1.2
+  }
+ ],
+ "field": {
+  "game_id": "2026_15_NO_TB",
+  "entries": 1486,
+  "winning_score": 107.14,
+  "winner": "Contest winner (1st LetEmKnow and 4 more, 107.14)",
+  "score_cuts": {
+   "top1pct_score": 106.12,
+   "top10pct_score": 91.53,
+   "top25pct_score": 83.07,
+   "median_score": 74.62
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 119.44,
+    "place": 1,
+    "top_pct": 0.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 69.12,
+    "place": 994,
+    "top_pct": 66.9,
+    "entered_rank": 994,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 69.12,
+    "place": 994,
+    "top_pct": 66.9,
+    "entered_rank": 994,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Mayfield Captain)",
+    "group": "Human pick",
+    "points": 69.12,
+    "place": 994,
+    "top_pct": 66.9,
+    "entered_rank": 994,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 69.16,
+    "place": 988,
+    "top_pct": 66.5,
+    "entered_rank": 988,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 63.77,
+    "place": 1231,
+    "top_pct": 82.8,
+    "entered_rank": 1231,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 60.54,
+    "place": 1304,
+    "top_pct": 87.8,
+    "entered_rank": 1304,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839874.zip",
+  "source_bytes": 27996
+ }
+}
