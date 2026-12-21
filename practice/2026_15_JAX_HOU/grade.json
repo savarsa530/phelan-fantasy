@@ -1,0 +1,819 @@
+{
+ "game_id": "2026_15_JAX_HOU",
+ "final": "JAX 16 @ HOU 10",
+ "line": "spread +3.5 (home), total 40.5",
+ "total_pts": 26,
+ "note": "",
+ "salaries": true,
+ "mae": 3.14,
+ "bias": -1.16,
+ "spearman": 0.708,
+ "naive_mae": 3.54,
+ "naive_spearman": 0.711,
+ "top6_overlap": 2,
+ "top_proj": "C.J. Stroud",
+ "top_proj_finish": 5,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Marvin Harrison Jr.",
+   "flex": [
+    "Bhayshul Tuten",
+    "Cam Little",
+    "JAX DST",
+    "C.J. Stroud",
+    "Tank Dell"
+   ],
+   "points": 85.3,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": true,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 9.06,
+     "actual": 13.9
+    },
+    {
+     "name": "Cam Little",
+     "cpt": false,
+     "proj": 7.19,
+     "actual": 12.0
+    },
+    {
+     "name": "JAX DST",
+     "cpt": false,
+     "proj": 5.08,
+     "actual": 12.0
+    },
+    {
+     "name": "C.J. Stroud",
+     "cpt": false,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Tank Dell",
+     "cpt": false,
+     "proj": 7.16,
+     "actual": 11.8
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "C.J. Stroud",
+   "flex": [
+    "Parker Washington",
+    "Nico Collins",
+    "Ka'imi Fairbairn",
+    "Marvin Harrison Jr.",
+    "Jawhar Jordan"
+   ],
+   "points": 58.65,
+   "pct": 0.688,
+   "players": [
+    {
+     "name": "C.J. Stroud",
+     "cpt": true,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Parker Washington",
+     "cpt": false,
+     "proj": 13.57,
+     "actual": 8.3
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "Ka'imi Fairbairn",
+     "cpt": false,
+     "proj": 9.86,
+     "actual": 6.0
+    },
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": false,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Jawhar Jordan",
+     "cpt": false,
+     "proj": 6.98,
+     "actual": 2.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "C.J. Stroud",
+   "flex": [
+    "Parker Washington",
+    "Nico Collins",
+    "Ka'imi Fairbairn",
+    "Marvin Harrison Jr.",
+    "Jawhar Jordan"
+   ],
+   "points": 58.65,
+   "pct": 0.688,
+   "players": [
+    {
+     "name": "C.J. Stroud",
+     "cpt": true,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Parker Washington",
+     "cpt": false,
+     "proj": 13.57,
+     "actual": 8.3
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "Ka'imi Fairbairn",
+     "cpt": false,
+     "proj": 9.86,
+     "actual": 6.0
+    },
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": false,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Jawhar Jordan",
+     "cpt": false,
+     "proj": 6.98,
+     "actual": 2.0
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Stroud Captain; injury-affected: Boutte ruled out after she picked)",
+   "cpt": "C.J. Stroud",
+   "flex": [
+    "Parker Washington",
+    "Nico Collins",
+    "Ka'imi Fairbairn",
+    "Kayshon Boutte",
+    "Jawhar Jordan"
+   ],
+   "points": 42.85,
+   "pct": 0.502,
+   "players": [
+    {
+     "name": "C.J. Stroud",
+     "cpt": true,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Parker Washington",
+     "cpt": false,
+     "proj": 13.57,
+     "actual": 8.3
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "Ka'imi Fairbairn",
+     "cpt": false,
+     "proj": 9.86,
+     "actual": 6.0
+    },
+    {
+     "name": "Kayshon Boutte",
+     "cpt": false,
+     "proj": 0.0,
+     "actual": 0.0
+    },
+    {
+     "name": "Jawhar Jordan",
+     "cpt": false,
+     "proj": 6.98,
+     "actual": 2.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "C.J. Stroud",
+   "flex": [
+    "Parker Washington",
+    "Nico Collins",
+    "Ka'imi Fairbairn",
+    "Marvin Harrison Jr.",
+    "Foster Moreau"
+   ],
+   "points": 56.65,
+   "pct": 0.664,
+   "players": [
+    {
+     "name": "C.J. Stroud",
+     "cpt": true,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Parker Washington",
+     "cpt": false,
+     "proj": 13.57,
+     "actual": 8.3
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "Ka'imi Fairbairn",
+     "cpt": false,
+     "proj": 9.86,
+     "actual": 6.0
+    },
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": false,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Foster Moreau",
+     "cpt": false,
+     "proj": 6.0,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Nico Collins",
+   "flex": [
+    "C.J. Stroud",
+    "Parker Washington",
+    "Ka'imi Fairbairn",
+    "Marvin Harrison Jr.",
+    "Foster Moreau"
+   ],
+   "points": 55.05,
+   "pct": 0.645,
+   "players": [
+    {
+     "name": "Nico Collins",
+     "cpt": true,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "C.J. Stroud",
+     "cpt": false,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Parker Washington",
+     "cpt": false,
+     "proj": 13.57,
+     "actual": 8.3
+    },
+    {
+     "name": "Ka'imi Fairbairn",
+     "cpt": false,
+     "proj": 9.86,
+     "actual": 6.0
+    },
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": false,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Foster Moreau",
+     "cpt": false,
+     "proj": 6.0,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Parker Washington",
+   "flex": [
+    "C.J. Stroud",
+    "Nico Collins",
+    "Ka'imi Fairbairn",
+    "Marvin Harrison Jr.",
+    "Foster Moreau"
+   ],
+   "points": 54.85,
+   "pct": 0.643,
+   "players": [
+    {
+     "name": "Parker Washington",
+     "cpt": true,
+     "proj": 13.57,
+     "actual": 8.3
+    },
+    {
+     "name": "C.J. Stroud",
+     "cpt": false,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "Ka'imi Fairbairn",
+     "cpt": false,
+     "proj": 9.86,
+     "actual": 6.0
+    },
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": false,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Foster Moreau",
+     "cpt": false,
+     "proj": 6.0,
+     "actual": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st Schoey17, 81.05)",
+   "cpt": "Bhayshul Tuten",
+   "flex": [
+    "Nico Collins",
+    "C.J. Stroud",
+    "Tank Dell",
+    "Marvin Harrison Jr.",
+    "JAX DST"
+   ],
+   "points": 81.05,
+   "pct": 0.95,
+   "players": [
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": true,
+     "proj": 9.06,
+     "actual": 13.9
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "C.J. Stroud",
+     "cpt": false,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Tank Dell",
+     "cpt": false,
+     "proj": 7.16,
+     "actual": 11.8
+    },
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": false,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "JAX DST",
+     "cpt": false,
+     "proj": 5.08,
+     "actual": 12.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (2nd jstoltman3 and 6 more, 76.85)",
+   "cpt": "C.J. Stroud",
+   "flex": [
+    "Nico Collins",
+    "Bhayshul Tuten",
+    "Cam Little",
+    "Marvin Harrison Jr.",
+    "Dalton Schultz"
+   ],
+   "points": 76.85,
+   "pct": 0.901,
+   "players": [
+    {
+     "name": "C.J. Stroud",
+     "cpt": true,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 9.06,
+     "actual": 13.9
+    },
+    {
+     "name": "Cam Little",
+     "cpt": false,
+     "proj": 7.19,
+     "actual": 12.0
+    },
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": false,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Dalton Schultz",
+     "cpt": false,
+     "proj": 5.8,
+     "actual": 8.6
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (9th wilsonty50, 76.80)",
+   "cpt": "Marvin Harrison Jr.",
+   "flex": [
+    "Nico Collins",
+    "C.J. Stroud",
+    "Bhayshul Tuten",
+    "J.K. Dobbins",
+    "Cam Little"
+   ],
+   "points": 76.8,
+   "pct": 0.9,
+   "players": [
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": true,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "C.J. Stroud",
+     "cpt": false,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 9.06,
+     "actual": 13.9
+    },
+    {
+     "name": "J.K. Dobbins",
+     "cpt": false,
+     "proj": 7.49,
+     "actual": 6.6
+    },
+    {
+     "name": "Cam Little",
+     "cpt": false,
+     "proj": 7.19,
+     "actual": 12.0
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (10th jsamtoy and 1 more, 76.65)",
+   "cpt": "C.J. Stroud",
+   "flex": [
+    "Nico Collins",
+    "Bhayshul Tuten",
+    "Tank Dell",
+    "Marvin Harrison Jr.",
+    "Dalton Schultz"
+   ],
+   "points": 76.65,
+   "pct": 0.899,
+   "players": [
+    {
+     "name": "C.J. Stroud",
+     "cpt": true,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 9.06,
+     "actual": 13.9
+    },
+    {
+     "name": "Tank Dell",
+     "cpt": false,
+     "proj": 7.16,
+     "actual": 11.8
+    },
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": false,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Dalton Schultz",
+     "cpt": false,
+     "proj": 5.8,
+     "actual": 8.6
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (12th Cpushe63, 76.60)",
+   "cpt": "Marvin Harrison Jr.",
+   "flex": [
+    "Nico Collins",
+    "C.J. Stroud",
+    "Bhayshul Tuten",
+    "J.K. Dobbins",
+    "Tank Dell"
+   ],
+   "points": 76.6,
+   "pct": 0.898,
+   "players": [
+    {
+     "name": "Marvin Harrison Jr.",
+     "cpt": true,
+     "proj": 9.31,
+     "actual": 15.8
+    },
+    {
+     "name": "Nico Collins",
+     "cpt": false,
+     "proj": 13.05,
+     "actual": 8.7
+    },
+    {
+     "name": "C.J. Stroud",
+     "cpt": false,
+     "proj": 18.14,
+     "actual": 11.9
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "cpt": false,
+     "proj": 9.06,
+     "actual": 13.9
+    },
+    {
+     "name": "J.K. Dobbins",
+     "cpt": false,
+     "proj": 7.49,
+     "actual": 6.6
+    },
+    {
+     "name": "Tank Dell",
+     "cpt": false,
+     "proj": 7.16,
+     "actual": 11.8
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Jakobi Meyers",
+   "team": "JAX",
+   "pos": "WR",
+   "proj": 10.07,
+   "actual": 0.0
+  },
+  {
+   "player": "JAX DST",
+   "team": "JAX",
+   "pos": "DST",
+   "proj": 5.08,
+   "actual": 12.0
+  },
+  {
+   "player": "Marvin Harrison Jr.",
+   "team": "HOU",
+   "pos": "WR",
+   "proj": 9.31,
+   "actual": 15.8
+  },
+  {
+   "player": "C.J. Stroud",
+   "team": "HOU",
+   "pos": "QB",
+   "proj": 18.14,
+   "actual": 11.9
+  },
+  {
+   "player": "Foster Moreau",
+   "team": "HOU",
+   "pos": "TE",
+   "proj": 6.0,
+   "actual": 0.0
+  }
+ ],
+ "contest": {
+  "entries": 1783,
+  "winning_score": 81.05,
+  "top1pct_score": 76.2,
+  "top10pct_score": 66.25,
+  "top25pct_score": 60.9,
+  "median_score": 53.45,
+  "standings_file": "contest-standings-198839965.zip",
+  "steph_place": 1563,
+  "steph_score": 42.85
+ },
+ "captain_rules": {
+  "total_band": "low",
+  "best_cpt": "Marvin Harrison Jr.",
+  "best_cpt_pos": "WR",
+  "best_cpt_team": "HOU",
+  "cpt_rule_match": "no",
+  "spread_rule_match": "",
+  "favored_pos": "RB",
+  "favorite": "HOU",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.161,
+  "players": 31,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 3
+   },
+   "RB": {
+    "hit_rate": 0.143,
+    "players": 7
+   },
+   "TE": {
+    "hit_rate": 0.0,
+    "players": 7
+   },
+   "WR": {
+    "hit_rate": 0.2,
+    "players": 10
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Quinn Ewers",
+   "team": "JAX",
+   "pos": "QB",
+   "fill_for": "Trevor Lawrence",
+   "bump": 7.1,
+   "proj": 7.21,
+   "actual": 2.9
+  },
+  {
+   "player": "Foster Moreau",
+   "team": "HOU",
+   "pos": "TE",
+   "fill_for": "Marlin Klein",
+   "bump": 3.78,
+   "proj": 6.0,
+   "actual": 0.0
+  }
+ ],
+ "field": {
+  "game_id": "2026_15_JAX_HOU",
+  "entries": 1783,
+  "winning_score": 81.049995,
+  "winner": "Contest winner (1st Schoey17, 81.05)",
+  "score_cuts": {
+   "top1pct_score": 76.2,
+   "top10pct_score": 66.25,
+   "top25pct_score": 60.9,
+   "median_score": 53.45
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 85.3,
+    "place": 1,
+    "top_pct": 0.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 58.65,
+    "place": 597,
+    "top_pct": 33.5,
+    "entered_rank": 597,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 58.65,
+    "place": 597,
+    "top_pct": 33.5,
+    "entered_rank": 597,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Stroud Captain; injury-affected: Boutte ruled out after she picked)",
+    "group": "Human pick",
+    "points": 42.85,
+    "place": 1563,
+    "top_pct": 87.7,
+    "entered_rank": 1563,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 56.65,
+    "place": 701,
+    "top_pct": 39.3,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 55.05,
+    "place": 785,
+    "top_pct": 44.0,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 54.85,
+    "place": 789,
+    "top_pct": 44.3,
+    "entered_rank": null,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839965.zip",
+  "source_bytes": 35534
+ }
+}

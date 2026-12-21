@@ -1,0 +1,800 @@
+{
+ "game_id": "2026_15_NYJ_ARI",
+ "final": "NYJ 35 @ ARI 14",
+ "line": "spread -4.5 (home), total 43.5",
+ "total_pts": 49,
+ "note": "",
+ "salaries": true,
+ "mae": 4.77,
+ "bias": -0.72,
+ "spearman": 0.614,
+ "naive_mae": 4.8,
+ "naive_spearman": 0.515,
+ "top6_overlap": 3,
+ "top_proj": "Reggie Virgil",
+ "top_proj_finish": 3,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Braelon Allen",
+   "flex": [
+    "Harrison Wallace III",
+    "Reggie Virgil",
+    "Garrett Wilson",
+    "Geno Smith",
+    "Kenyon Sadiq"
+   ],
+   "points": 117.04,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Braelon Allen",
+     "cpt": true,
+     "proj": 10.85,
+     "actual": 20.6
+    },
+    {
+     "name": "Harrison Wallace III",
+     "cpt": false,
+     "proj": 11.85,
+     "actual": 19.4
+    },
+    {
+     "name": "Reggie Virgil",
+     "cpt": false,
+     "proj": 23.42,
+     "actual": 18.9
+    },
+    {
+     "name": "Garrett Wilson",
+     "cpt": false,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Geno Smith",
+     "cpt": false,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Kenyon Sadiq",
+     "cpt": false,
+     "proj": 5.21,
+     "actual": 14.8
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Reggie Virgil",
+   "flex": [
+    "Kedon Slovis",
+    "Trey McBride",
+    "Geno Smith",
+    "Garrett Wilson",
+    "Jason Sanders"
+   ],
+   "points": 87.17,
+   "pct": 0.745,
+   "players": [
+    {
+     "name": "Reggie Virgil",
+     "cpt": true,
+     "proj": 23.42,
+     "actual": 18.9
+    },
+    {
+     "name": "Kedon Slovis",
+     "cpt": false,
+     "proj": 19.32,
+     "actual": 3.68
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Geno Smith",
+     "cpt": false,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Garrett Wilson",
+     "cpt": false,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Jason Sanders",
+     "cpt": false,
+     "proj": 15.06,
+     "actual": 9.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Geno Smith",
+   "flex": [
+    "Reggie Virgil",
+    "Kedon Slovis",
+    "Trey McBride",
+    "Jason Sanders",
+    "Tyler Allgeier"
+   ],
+   "points": 74.09,
+   "pct": 0.633,
+   "players": [
+    {
+     "name": "Geno Smith",
+     "cpt": true,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Reggie Virgil",
+     "cpt": false,
+     "proj": 23.42,
+     "actual": 18.9
+    },
+    {
+     "name": "Kedon Slovis",
+     "cpt": false,
+     "proj": 19.32,
+     "actual": 3.68
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Jason Sanders",
+     "cpt": false,
+     "proj": 15.06,
+     "actual": 9.0
+    },
+    {
+     "name": "Tyler Allgeier",
+     "cpt": false,
+     "proj": 12.48,
+     "actual": 6.4
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Wilson Captain)",
+   "cpt": "Garrett Wilson",
+   "flex": [
+    "Trey McBride",
+    "Geno Smith",
+    "Kedon Slovis",
+    "Reggie Virgil",
+    "NYJ DST"
+   ],
+   "points": 88.57,
+   "pct": 0.757,
+   "players": [
+    {
+     "name": "Garrett Wilson",
+     "cpt": true,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Geno Smith",
+     "cpt": false,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Kedon Slovis",
+     "cpt": false,
+     "proj": 19.32,
+     "actual": 3.68
+    },
+    {
+     "name": "Reggie Virgil",
+     "cpt": false,
+     "proj": 23.42,
+     "actual": 18.9
+    },
+    {
+     "name": "NYJ DST",
+     "cpt": false,
+     "proj": 6.15,
+     "actual": 11.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Geno Smith",
+   "flex": [
+    "Reggie Virgil",
+    "Kedon Slovis",
+    "Trey McBride",
+    "Jason Sanders",
+    "Harrison Wallace III"
+   ],
+   "points": 87.09,
+   "pct": 0.744,
+   "players": [
+    {
+     "name": "Geno Smith",
+     "cpt": true,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Reggie Virgil",
+     "cpt": false,
+     "proj": 23.42,
+     "actual": 18.9
+    },
+    {
+     "name": "Kedon Slovis",
+     "cpt": false,
+     "proj": 19.32,
+     "actual": 3.68
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Jason Sanders",
+     "cpt": false,
+     "proj": 15.06,
+     "actual": 9.0
+    },
+    {
+     "name": "Harrison Wallace III",
+     "cpt": false,
+     "proj": 11.85,
+     "actual": 19.4
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Garrett Wilson",
+   "flex": [
+    "Reggie Virgil",
+    "Kedon Slovis",
+    "Trey McBride",
+    "Jason Sanders",
+    "Harrison Wallace III"
+   ],
+   "points": 90.63,
+   "pct": 0.774,
+   "players": [
+    {
+     "name": "Garrett Wilson",
+     "cpt": true,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Reggie Virgil",
+     "cpt": false,
+     "proj": 23.42,
+     "actual": 18.9
+    },
+    {
+     "name": "Kedon Slovis",
+     "cpt": false,
+     "proj": 19.32,
+     "actual": 3.68
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Jason Sanders",
+     "cpt": false,
+     "proj": 15.06,
+     "actual": 9.0
+    },
+    {
+     "name": "Harrison Wallace III",
+     "cpt": false,
+     "proj": 11.85,
+     "actual": 19.4
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Reggie Virgil",
+   "flex": [
+    "Kedon Slovis",
+    "Trey McBride",
+    "Geno Smith",
+    "Garrett Wilson",
+    "Jason Sanders"
+   ],
+   "points": 87.17,
+   "pct": 0.745,
+   "players": [
+    {
+     "name": "Reggie Virgil",
+     "cpt": true,
+     "proj": 23.42,
+     "actual": 18.9
+    },
+    {
+     "name": "Kedon Slovis",
+     "cpt": false,
+     "proj": 19.32,
+     "actual": 3.68
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Geno Smith",
+     "cpt": false,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Garrett Wilson",
+     "cpt": false,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Jason Sanders",
+     "cpt": false,
+     "proj": 15.06,
+     "actual": 9.0
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st nruss630, 110.14)",
+   "cpt": "Braelon Allen",
+   "flex": [
+    "Trey McBride",
+    "Geno Smith",
+    "Garrett Wilson",
+    "Harrison Wallace III",
+    "Mason Taylor"
+   ],
+   "points": 110.14,
+   "pct": 0.941,
+   "players": [
+    {
+     "name": "Braelon Allen",
+     "cpt": true,
+     "proj": 10.85,
+     "actual": 20.6
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Geno Smith",
+     "cpt": false,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Garrett Wilson",
+     "cpt": false,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Harrison Wallace III",
+     "cpt": false,
+     "proj": 11.85,
+     "actual": 19.4
+    },
+    {
+     "name": "Mason Taylor",
+     "cpt": false,
+     "proj": 8.4,
+     "actual": 13.7
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (2nd Ang1212, 105.92)",
+   "cpt": "Braelon Allen",
+   "flex": [
+    "Geno Smith",
+    "Garrett Wilson",
+    "Kedon Slovis",
+    "Harrison Wallace III",
+    "Reggie Virgil"
+   ],
+   "points": 105.92,
+   "pct": 0.905,
+   "players": [
+    {
+     "name": "Braelon Allen",
+     "cpt": true,
+     "proj": 10.85,
+     "actual": 20.6
+    },
+    {
+     "name": "Geno Smith",
+     "cpt": false,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Garrett Wilson",
+     "cpt": false,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Kedon Slovis",
+     "cpt": false,
+     "proj": 19.32,
+     "actual": 3.68
+    },
+    {
+     "name": "Harrison Wallace III",
+     "cpt": false,
+     "proj": 11.85,
+     "actual": 19.4
+    },
+    {
+     "name": "Reggie Virgil",
+     "cpt": false,
+     "proj": 23.42,
+     "actual": 18.9
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (3rd jterpstra, 104.94)",
+   "cpt": "Braelon Allen",
+   "flex": [
+    "Trey McBride",
+    "Geno Smith",
+    "Garrett Wilson",
+    "Jason Sanders",
+    "Reggie Virgil"
+   ],
+   "points": 104.94,
+   "pct": 0.897,
+   "players": [
+    {
+     "name": "Braelon Allen",
+     "cpt": true,
+     "proj": 10.85,
+     "actual": 20.6
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Geno Smith",
+     "cpt": false,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Garrett Wilson",
+     "cpt": false,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Jason Sanders",
+     "cpt": false,
+     "proj": 15.06,
+     "actual": 9.0
+    },
+    {
+     "name": "Reggie Virgil",
+     "cpt": false,
+     "proj": 23.42,
+     "actual": 18.9
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (4th ostrander1, 99.25)",
+   "cpt": "Garrett Wilson",
+   "flex": [
+    "Trey McBride",
+    "Breece Hall",
+    "Braelon Allen",
+    "Harrison Wallace III",
+    "Mason Taylor"
+   ],
+   "points": 99.25,
+   "pct": 0.848,
+   "players": [
+    {
+     "name": "Garrett Wilson",
+     "cpt": true,
+     "proj": 15.08,
+     "actual": 17.7
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Breece Hall",
+     "cpt": false,
+     "proj": 13.82,
+     "actual": 5.9
+    },
+    {
+     "name": "Braelon Allen",
+     "cpt": false,
+     "proj": 10.85,
+     "actual": 20.6
+    },
+    {
+     "name": "Harrison Wallace III",
+     "cpt": false,
+     "proj": 11.85,
+     "actual": 19.4
+    },
+    {
+     "name": "Mason Taylor",
+     "cpt": false,
+     "proj": 8.4,
+     "actual": 13.7
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (5th aklease, 98.34)",
+   "cpt": "Braelon Allen",
+   "flex": [
+    "Trey McBride",
+    "Geno Smith",
+    "Breece Hall",
+    "Harrison Wallace III",
+    "Mason Taylor"
+   ],
+   "points": 98.34,
+   "pct": 0.84,
+   "players": [
+    {
+     "name": "Braelon Allen",
+     "cpt": true,
+     "proj": 10.85,
+     "actual": 20.6
+    },
+    {
+     "name": "Trey McBride",
+     "cpt": false,
+     "proj": 17.33,
+     "actual": 13.1
+    },
+    {
+     "name": "Geno Smith",
+     "cpt": false,
+     "proj": 16.06,
+     "actual": 15.34
+    },
+    {
+     "name": "Breece Hall",
+     "cpt": false,
+     "proj": 13.82,
+     "actual": 5.9
+    },
+    {
+     "name": "Harrison Wallace III",
+     "cpt": false,
+     "proj": 11.85,
+     "actual": 19.4
+    },
+    {
+     "name": "Mason Taylor",
+     "cpt": false,
+     "proj": 8.4,
+     "actual": 13.7
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Kedon Slovis",
+   "team": "ARI",
+   "pos": "QB",
+   "proj": 19.32,
+   "actual": 3.68
+  },
+  {
+   "player": "Carson Beck",
+   "team": "ARI",
+   "pos": "QB",
+   "proj": 2.74,
+   "actual": 13.54
+  },
+  {
+   "player": "Braelon Allen",
+   "team": "NYJ",
+   "pos": "RB",
+   "proj": 10.85,
+   "actual": 20.6
+  },
+  {
+   "player": "Kenyon Sadiq",
+   "team": "NYJ",
+   "pos": "TE",
+   "proj": 5.21,
+   "actual": 14.8
+  },
+  {
+   "player": "Omar Cooper Jr.",
+   "team": "NYJ",
+   "pos": "WR",
+   "proj": 10.33,
+   "actual": 2.4
+  }
+ ],
+ "contest": {
+  "entries": 297,
+  "winning_score": 110.14,
+  "top1pct_score": 104.94,
+  "top10pct_score": 88.11,
+  "top25pct_score": 80.21,
+  "median_score": 74.06,
+  "standings_file": "contest-standings-198915142.zip",
+  "steph_place": 29,
+  "steph_score": 88.57
+ },
+ "captain_rules": {
+  "total_band": "mid",
+  "best_cpt": "Braelon Allen",
+  "best_cpt_pos": "RB",
+  "best_cpt_team": "NYJ",
+  "cpt_rule_match": "",
+  "spread_rule_match": "",
+  "favored_pos": "",
+  "favorite": "NYJ",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.286,
+  "players": 28,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.25,
+    "players": 4
+   },
+   "RB": {
+    "hit_rate": 0.167,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.571,
+    "players": 7
+   },
+   "WR": {
+    "hit_rate": 0.143,
+    "players": 7
+   }
+  }
+ },
+ "fill_ins": [],
+ "field": {
+  "game_id": "2026_15_NYJ_ARI",
+  "entries": 297,
+  "winning_score": 110.14,
+  "winner": "Contest winner (1st nruss630, 110.14)",
+  "score_cuts": {
+   "top1pct_score": 104.94,
+   "top10pct_score": 88.11,
+   "top25pct_score": 80.21,
+   "median_score": 74.06
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 117.04,
+    "place": 1,
+    "top_pct": 0.3,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 87.17,
+    "place": 37,
+    "top_pct": 12.5,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 74.09,
+    "place": 148,
+    "top_pct": 49.8,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Wilson Captain)",
+    "group": "Human pick",
+    "points": 88.57,
+    "place": 29,
+    "top_pct": 9.8,
+    "entered_rank": 29,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 87.09,
+    "place": 37,
+    "top_pct": 12.5,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 90.63,
+    "place": 24,
+    "top_pct": 8.1,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 87.17,
+    "place": 37,
+    "top_pct": 12.5,
+    "entered_rank": null,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198915142.zip",
+  "source_bytes": 8203
+ }
+}

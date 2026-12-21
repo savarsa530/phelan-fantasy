@@ -1,0 +1,810 @@
+{
+ "game_id": "2026_15_IND_TEN",
+ "final": "IND 14 @ TEN 20",
+ "line": "spread +1.5 (home), total 47.5",
+ "total_pts": 34,
+ "note": "",
+ "salaries": true,
+ "mae": 4.63,
+ "bias": -1.35,
+ "spearman": 0.767,
+ "naive_mae": 4.24,
+ "naive_spearman": 0.731,
+ "top6_overlap": 3,
+ "top_proj": "Carnell Tate",
+ "top_proj_finish": 11,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Elic Ayomanor",
+   "flex": [
+    "Tony Pollard",
+    "Cam Ward",
+    "Anthony Richardson Sr.",
+    "Gunnar Helm",
+    "Xavier Restrepo"
+   ],
+   "points": 114.66,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Elic Ayomanor",
+     "cpt": true,
+     "proj": 9.42,
+     "actual": 19.0
+    },
+    {
+     "name": "Tony Pollard",
+     "cpt": false,
+     "proj": 19.91,
+     "actual": 20.8
+    },
+    {
+     "name": "Cam Ward",
+     "cpt": false,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Anthony Richardson Sr.",
+     "cpt": false,
+     "proj": 15.19,
+     "actual": 16.4
+    },
+    {
+     "name": "Gunnar Helm",
+     "cpt": false,
+     "proj": 6.77,
+     "actual": 15.6
+    },
+    {
+     "name": "Xavier Restrepo",
+     "cpt": false,
+     "proj": 5.9,
+     "actual": 14.6
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Cam Ward",
+   "flex": [
+    "Carnell Tate",
+    "Jonathan Taylor",
+    "Joey Slye",
+    "Spencer Shrader",
+    "Seth McGowan"
+   ],
+   "points": 64.34,
+   "pct": 0.561,
+   "players": [
+    {
+     "name": "Cam Ward",
+     "cpt": true,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Carnell Tate",
+     "cpt": false,
+     "proj": 25.46,
+     "actual": 5.1
+    },
+    {
+     "name": "Jonathan Taylor",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 9.6
+    },
+    {
+     "name": "Joey Slye",
+     "cpt": false,
+     "proj": 10.55,
+     "actual": 8.0
+    },
+    {
+     "name": "Spencer Shrader",
+     "cpt": false,
+     "proj": 10.5,
+     "actual": 2.0
+    },
+    {
+     "name": "Seth McGowan",
+     "cpt": false,
+     "proj": 7.15,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+   "cpt": "Cam Ward",
+   "flex": [
+    "Carnell Tate",
+    "Jonathan Taylor",
+    "Joey Slye",
+    "Spencer Shrader",
+    "Seth McGowan"
+   ],
+   "points": 64.34,
+   "pct": 0.561,
+   "players": [
+    {
+     "name": "Cam Ward",
+     "cpt": true,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Carnell Tate",
+     "cpt": false,
+     "proj": 25.46,
+     "actual": 5.1
+    },
+    {
+     "name": "Jonathan Taylor",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 9.6
+    },
+    {
+     "name": "Joey Slye",
+     "cpt": false,
+     "proj": 10.55,
+     "actual": 8.0
+    },
+    {
+     "name": "Spencer Shrader",
+     "cpt": false,
+     "proj": 10.5,
+     "actual": 2.0
+    },
+    {
+     "name": "Seth McGowan",
+     "cpt": false,
+     "proj": 7.15,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Steph final (human picks; Ward Captain; injury-affected: Tate hurt his ankle during the game)",
+   "cpt": "Cam Ward",
+   "flex": [
+    "Jonathan Taylor",
+    "Carnell Tate",
+    "Spencer Shrader",
+    "Joey Slye",
+    "Seth McGowan"
+   ],
+   "points": 64.34,
+   "pct": 0.561,
+   "players": [
+    {
+     "name": "Cam Ward",
+     "cpt": true,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Jonathan Taylor",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 9.6
+    },
+    {
+     "name": "Carnell Tate",
+     "cpt": false,
+     "proj": 25.46,
+     "actual": 5.1
+    },
+    {
+     "name": "Spencer Shrader",
+     "cpt": false,
+     "proj": 10.5,
+     "actual": 2.0
+    },
+    {
+     "name": "Joey Slye",
+     "cpt": false,
+     "proj": 10.55,
+     "actual": 8.0
+    },
+    {
+     "name": "Seth McGowan",
+     "cpt": false,
+     "proj": 7.15,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Cam Ward",
+   "flex": [
+    "Carnell Tate",
+    "Jonathan Taylor",
+    "Joey Slye",
+    "Spencer Shrader",
+    "Seth McGowan"
+   ],
+   "points": 64.34,
+   "pct": 0.561,
+   "players": [
+    {
+     "name": "Cam Ward",
+     "cpt": true,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Carnell Tate",
+     "cpt": false,
+     "proj": 25.46,
+     "actual": 5.1
+    },
+    {
+     "name": "Jonathan Taylor",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 9.6
+    },
+    {
+     "name": "Joey Slye",
+     "cpt": false,
+     "proj": 10.55,
+     "actual": 8.0
+    },
+    {
+     "name": "Spencer Shrader",
+     "cpt": false,
+     "proj": 10.5,
+     "actual": 2.0
+    },
+    {
+     "name": "Seth McGowan",
+     "cpt": false,
+     "proj": 7.15,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Carnell Tate",
+   "flex": [
+    "Cam Ward",
+    "Jonathan Taylor",
+    "Joey Slye",
+    "Calvin Ridley",
+    "Seth McGowan"
+   ],
+   "points": 57.71,
+   "pct": 0.503,
+   "players": [
+    {
+     "name": "Carnell Tate",
+     "cpt": true,
+     "proj": 25.46,
+     "actual": 5.1
+    },
+    {
+     "name": "Cam Ward",
+     "cpt": false,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Jonathan Taylor",
+     "cpt": false,
+     "proj": 21.84,
+     "actual": 9.6
+    },
+    {
+     "name": "Joey Slye",
+     "cpt": false,
+     "proj": 10.55,
+     "actual": 8.0
+    },
+    {
+     "name": "Calvin Ridley",
+     "cpt": false,
+     "proj": 6.53,
+     "actual": 2.2
+    },
+    {
+     "name": "Seth McGowan",
+     "cpt": false,
+     "proj": 7.15,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+   "cpt": "Jonathan Taylor",
+   "flex": [
+    "Carnell Tate",
+    "Cam Ward",
+    "Joey Slye",
+    "Calvin Ridley",
+    "Seth McGowan"
+   ],
+   "points": 59.96,
+   "pct": 0.523,
+   "players": [
+    {
+     "name": "Jonathan Taylor",
+     "cpt": true,
+     "proj": 21.84,
+     "actual": 9.6
+    },
+    {
+     "name": "Carnell Tate",
+     "cpt": false,
+     "proj": 25.46,
+     "actual": 5.1
+    },
+    {
+     "name": "Cam Ward",
+     "cpt": false,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Joey Slye",
+     "cpt": false,
+     "proj": 10.55,
+     "actual": 8.0
+    },
+    {
+     "name": "Calvin Ridley",
+     "cpt": false,
+     "proj": 6.53,
+     "actual": 2.2
+    },
+    {
+     "name": "Seth McGowan",
+     "cpt": false,
+     "proj": 7.15,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Contest winner (1st EvoDevo, 114.66)",
+   "cpt": "Elic Ayomanor",
+   "flex": [
+    "Tony Pollard",
+    "Cam Ward",
+    "Anthony Richardson Sr.",
+    "Xavier Restrepo",
+    "Gunnar Helm"
+   ],
+   "points": 114.66,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Elic Ayomanor",
+     "cpt": true,
+     "proj": 9.42,
+     "actual": 19.0
+    },
+    {
+     "name": "Tony Pollard",
+     "cpt": false,
+     "proj": 19.91,
+     "actual": 20.8
+    },
+    {
+     "name": "Cam Ward",
+     "cpt": false,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Anthony Richardson Sr.",
+     "cpt": false,
+     "proj": 15.19,
+     "actual": 16.4
+    },
+    {
+     "name": "Xavier Restrepo",
+     "cpt": false,
+     "proj": 5.9,
+     "actual": 14.6
+    },
+    {
+     "name": "Gunnar Helm",
+     "cpt": false,
+     "proj": 6.77,
+     "actual": 15.6
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (2nd BadDaddyMikey, 111.44)",
+   "cpt": "Cam Ward",
+   "flex": [
+    "Tony Pollard",
+    "Anthony Richardson Sr.",
+    "Elic Ayomanor",
+    "Gunnar Helm",
+    "Seth McGowan"
+   ],
+   "points": 111.44,
+   "pct": 0.972,
+   "players": [
+    {
+     "name": "Cam Ward",
+     "cpt": true,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Tony Pollard",
+     "cpt": false,
+     "proj": 19.91,
+     "actual": 20.8
+    },
+    {
+     "name": "Anthony Richardson Sr.",
+     "cpt": false,
+     "proj": 15.19,
+     "actual": 16.4
+    },
+    {
+     "name": "Elic Ayomanor",
+     "cpt": false,
+     "proj": 9.42,
+     "actual": 19.0
+    },
+    {
+     "name": "Gunnar Helm",
+     "cpt": false,
+     "proj": 6.77,
+     "actual": 15.6
+    },
+    {
+     "name": "Seth McGowan",
+     "cpt": false,
+     "proj": 7.15,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (3rd tdday62, 107.24)",
+   "cpt": "Cam Ward",
+   "flex": [
+    "Anthony Richardson Sr.",
+    "Elic Ayomanor",
+    "Tyler Warren",
+    "Xavier Restrepo",
+    "Gunnar Helm"
+   ],
+   "points": 107.24,
+   "pct": 0.935,
+   "players": [
+    {
+     "name": "Cam Ward",
+     "cpt": true,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Anthony Richardson Sr.",
+     "cpt": false,
+     "proj": 15.19,
+     "actual": 16.4
+    },
+    {
+     "name": "Elic Ayomanor",
+     "cpt": false,
+     "proj": 9.42,
+     "actual": 19.0
+    },
+    {
+     "name": "Tyler Warren",
+     "cpt": false,
+     "proj": 8.47,
+     "actual": 13.5
+    },
+    {
+     "name": "Xavier Restrepo",
+     "cpt": false,
+     "proj": 5.9,
+     "actual": 14.6
+    },
+    {
+     "name": "Gunnar Helm",
+     "cpt": false,
+     "proj": 6.77,
+     "actual": 15.6
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (4th jsamtoy and 3 more, 106.96)",
+   "cpt": "Tony Pollard",
+   "flex": [
+    "Cam Ward",
+    "Anthony Richardson Sr.",
+    "Tyler Warren",
+    "Gunnar Helm",
+    "Seth McGowan"
+   ],
+   "points": 106.96,
+   "pct": 0.933,
+   "players": [
+    {
+     "name": "Tony Pollard",
+     "cpt": true,
+     "proj": 19.91,
+     "actual": 20.8
+    },
+    {
+     "name": "Cam Ward",
+     "cpt": false,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Anthony Richardson Sr.",
+     "cpt": false,
+     "proj": 15.19,
+     "actual": 16.4
+    },
+    {
+     "name": "Tyler Warren",
+     "cpt": false,
+     "proj": 8.47,
+     "actual": 13.5
+    },
+    {
+     "name": "Gunnar Helm",
+     "cpt": false,
+     "proj": 6.77,
+     "actual": 15.6
+    },
+    {
+     "name": "Seth McGowan",
+     "cpt": false,
+     "proj": 7.15,
+     "actual": 11.5
+    }
+   ]
+  },
+  {
+   "label": "Top-5 leader (4th mmcadam and 3 more, 106.96)",
+   "cpt": "Xavier Restrepo",
+   "flex": [
+    "Tony Pollard",
+    "Cam Ward",
+    "Anthony Richardson Sr.",
+    "Tyler Warren",
+    "Gunnar Helm"
+   ],
+   "points": 106.96,
+   "pct": 0.933,
+   "players": [
+    {
+     "name": "Xavier Restrepo",
+     "cpt": true,
+     "proj": 5.9,
+     "actual": 14.6
+    },
+    {
+     "name": "Tony Pollard",
+     "cpt": false,
+     "proj": 19.91,
+     "actual": 20.8
+    },
+    {
+     "name": "Cam Ward",
+     "cpt": false,
+     "proj": 25.23,
+     "actual": 18.76
+    },
+    {
+     "name": "Anthony Richardson Sr.",
+     "cpt": false,
+     "proj": 15.19,
+     "actual": 16.4
+    },
+    {
+     "name": "Tyler Warren",
+     "cpt": false,
+     "proj": 8.47,
+     "actual": 13.5
+    },
+    {
+     "name": "Gunnar Helm",
+     "cpt": false,
+     "proj": 6.77,
+     "actual": 15.6
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Carnell Tate",
+   "team": "TEN",
+   "pos": "WR",
+   "proj": 25.46,
+   "actual": 5.1
+  },
+  {
+   "player": "Jonathan Taylor",
+   "team": "IND",
+   "pos": "RB",
+   "proj": 21.84,
+   "actual": 9.6
+  },
+  {
+   "player": "Elic Ayomanor",
+   "team": "TEN",
+   "pos": "WR",
+   "proj": 9.42,
+   "actual": 19.0
+  },
+  {
+   "player": "Gunnar Helm",
+   "team": "TEN",
+   "pos": "TE",
+   "proj": 6.77,
+   "actual": 15.6
+  },
+  {
+   "player": "Xavier Restrepo",
+   "team": "TEN",
+   "pos": "WR",
+   "proj": 5.9,
+   "actual": 14.6
+  }
+ ],
+ "contest": {
+  "entries": 1486,
+  "winning_score": 114.66,
+  "top1pct_score": 104.94,
+  "top10pct_score": 93.76,
+  "top25pct_score": 83.56,
+  "median_score": 74.2,
+  "standings_file": "contest-standings-198839887.zip",
+  "steph_place": 1145,
+  "steph_score": 64.34
+ },
+ "captain_rules": {
+  "total_band": "mid",
+  "best_cpt": "Elic Ayomanor",
+  "best_cpt_pos": "WR",
+  "best_cpt_team": "TEN",
+  "cpt_rule_match": "",
+  "spread_rule_match": "",
+  "favored_pos": "",
+  "favorite": "TEN",
+  "big_spread": false
+ },
+ "ceiling": {
+  "hit_rate": 0.208,
+  "players": 24,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "RB": {
+    "hit_rate": 0.2,
+    "players": 5
+   },
+   "TE": {
+    "hit_rate": 0.5,
+    "players": 4
+   },
+   "WR": {
+    "hit_rate": 0.222,
+    "players": 9
+   }
+  }
+ },
+ "fill_ins": [
+  {
+   "player": "Pharaoh Brown",
+   "team": "IND",
+   "pos": "TE",
+   "fill_for": "Drew Ogletree",
+   "bump": 0.15,
+   "proj": 0.53,
+   "actual": 0.0
+  }
+ ],
+ "field": {
+  "game_id": "2026_15_IND_TEN",
+  "entries": 1486,
+  "winning_score": 114.659996,
+  "winner": "Contest winner (1st EvoDevo, 114.66)",
+  "score_cuts": {
+   "top1pct_score": 104.94,
+   "top10pct_score": 93.76,
+   "top25pct_score": 83.56,
+   "median_score": 74.2
+  },
+  "lineups": [
+   {
+    "label": "Hindsight best",
+    "group": "Best possible (hindsight)",
+    "points": 114.66,
+    "place": 1,
+    "top_pct": 0.1,
+    "entered_rank": 1,
+    "missing": []
+   },
+   {
+    "label": "Top-projection lineup",
+    "group": "Model",
+    "points": 64.34,
+    "place": 1145,
+    "top_pct": 77.1,
+    "entered_rank": 1145,
+    "missing": []
+   },
+   {
+    "label": "Winners' pattern (rules from the 163-game study + 5 of our games: Captain from the favored team)",
+    "group": "Winners' pattern test",
+    "points": 64.34,
+    "place": 1145,
+    "top_pct": 77.1,
+    "entered_rank": 1145,
+    "missing": []
+   },
+   {
+    "label": "Steph final (human picks; Ward Captain; injury-affected: Tate hurt his ankle during the game)",
+    "group": "Human pick",
+    "points": 64.34,
+    "place": 1145,
+    "top_pct": 77.1,
+    "entered_rank": 1145,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+    "group": "Model suggestion",
+    "points": 64.34,
+    "place": 1145,
+    "top_pct": 77.1,
+    "entered_rank": 1145,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+    "group": "Model suggestion",
+    "points": 57.71,
+    "place": 1329,
+    "top_pct": 89.4,
+    "entered_rank": null,
+    "missing": []
+   },
+   {
+    "label": "Suggested lineup 3 (Win if the underdog surprises; model pick 3 of 3)",
+    "group": "Model suggestion",
+    "points": 59.96,
+    "place": 1260,
+    "top_pct": 84.8,
+    "entered_rank": null,
+    "missing": []
+   }
+  ],
+  "source": "contest-standings-198839887.zip",
+  "source_bytes": 29121
+ }
+}

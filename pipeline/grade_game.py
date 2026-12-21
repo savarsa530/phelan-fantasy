@@ -342,7 +342,9 @@ def auto(game_id, max_age):
               f"auto: froze {game_id} late ({-mins} min after kickoff) from the last pre-kickoff build")
         lock_pattern_lineup(game_id, df)
         sg.lock(game_id, df)
-    elif frozen and not (gdir / "grade.json").exists() and now - kick >= timedelta(hours=10):
+    # Grade once the game is surely over (about 4 hours after kickoff). nflverse often posts the stats the
+    # same evening; until it does, grade() stops with "not gradable yet" and the next hourly run tries again.
+    elif frozen and not (gdir / "grade.json").exists() and now - kick >= timedelta(hours=4):
         try:
             grade(game_id, pd.read_csv(gdir / "projections_frozen.csv"), max_age)
             print(f"auto: graded {game_id}")
@@ -392,7 +394,7 @@ def main():
     ap.add_argument("--backtest", metavar="GAME_ID", help="rebuild and grade a finished game")
     ap.add_argument("--max-age-hours", type=float, default=6)
     ap.add_argument("--auto", metavar="GAME_ID", help="hourly job: freeze within 90 min of kickoff, "
-                    "grade once the game is 10+ hours old; does nothing otherwise")
+                    "grade once the game is 4+ hours old (retries hourly until stats post); does nothing otherwise")
     ap.add_argument("--backfill-suggested", action="store_true",
                     help="add the page's three suggested lineups to locked games that don't have them yet, "
                          "and re-score them against any contest standings already imported")
