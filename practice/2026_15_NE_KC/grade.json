@@ -1,0 +1,405 @@
+{
+ "game_id": "2026_15_NE_KC",
+ "final": "NE 23 @ KC 20",
+ "line": "spread +10.5 (home), total 36.5",
+ "total_pts": 43,
+ "note": "",
+ "salaries": true,
+ "mae": 4.21,
+ "bias": 0.03,
+ "spearman": 0.664,
+ "naive_mae": 4.18,
+ "naive_spearman": 0.614,
+ "top6_overlap": 2,
+ "top_proj": "Patrick Mahomes",
+ "top_proj_finish": 10,
+ "lineups": [
+  {
+   "label": "Hindsight best",
+   "cpt": "Kenneth Walker III",
+   "flex": [
+    "Tommy DeVito",
+    "Eli Raridon",
+    "Hunter Henry",
+    "Andy Borregales",
+    "Travis Kelce"
+   ],
+   "points": 115.8,
+   "pct": 1.0,
+   "players": [
+    {
+     "name": "Kenneth Walker III",
+     "cpt": true,
+     "proj": 17.73,
+     "actual": 27.8
+    },
+    {
+     "name": "Tommy DeVito",
+     "cpt": false,
+     "proj": 8.82,
+     "actual": 17.4
+    },
+    {
+     "name": "Eli Raridon",
+     "cpt": false,
+     "proj": 5.52,
+     "actual": 16.5
+    },
+    {
+     "name": "Hunter Henry",
+     "cpt": false,
+     "proj": 5.72,
+     "actual": 15.0
+    },
+    {
+     "name": "Andy Borregales",
+     "cpt": false,
+     "proj": 6.06,
+     "actual": 14.0
+    },
+    {
+     "name": "Travis Kelce",
+     "cpt": false,
+     "proj": 15.11,
+     "actual": 11.2
+    }
+   ]
+  },
+  {
+   "label": "Top-projection lineup",
+   "cpt": "Patrick Mahomes",
+   "flex": [
+    "Kenneth Walker III",
+    "Travis Kelce",
+    "Emmett Johnson",
+    "Justin Tucker",
+    "Andy Borregales"
+   ],
+   "points": 73.59,
+   "pct": 0.635,
+   "players": [
+    {
+     "name": "Patrick Mahomes",
+     "cpt": true,
+     "proj": 17.83,
+     "actual": 6.46
+    },
+    {
+     "name": "Kenneth Walker III",
+     "cpt": false,
+     "proj": 17.73,
+     "actual": 27.8
+    },
+    {
+     "name": "Travis Kelce",
+     "cpt": false,
+     "proj": 15.11,
+     "actual": 11.2
+    },
+    {
+     "name": "Emmett Johnson",
+     "cpt": false,
+     "proj": 12.25,
+     "actual": 1.9
+    },
+    {
+     "name": "Justin Tucker",
+     "cpt": false,
+     "proj": 9.11,
+     "actual": 9.0
+    },
+    {
+     "name": "Andy Borregales",
+     "cpt": false,
+     "proj": 6.06,
+     "actual": 14.0
+    }
+   ]
+  },
+  {
+   "label": "Winners' pattern (rules from the 163-game study + 15 of our games: Captain from the favored team)",
+   "cpt": "Patrick Mahomes",
+   "flex": [
+    "Kenneth Walker III",
+    "Travis Kelce",
+    "Emmett Johnson",
+    "Justin Tucker",
+    "Andy Borregales"
+   ],
+   "points": 73.59,
+   "pct": 0.635,
+   "players": [
+    {
+     "name": "Patrick Mahomes",
+     "cpt": true,
+     "proj": 17.83,
+     "actual": 6.46
+    },
+    {
+     "name": "Kenneth Walker III",
+     "cpt": false,
+     "proj": 17.73,
+     "actual": 27.8
+    },
+    {
+     "name": "Travis Kelce",
+     "cpt": false,
+     "proj": 15.11,
+     "actual": 11.2
+    },
+    {
+     "name": "Emmett Johnson",
+     "cpt": false,
+     "proj": 12.25,
+     "actual": 1.9
+    },
+    {
+     "name": "Justin Tucker",
+     "cpt": false,
+     "proj": 9.11,
+     "actual": 9.0
+    },
+    {
+     "name": "Andy Borregales",
+     "cpt": false,
+     "proj": 6.06,
+     "actual": 14.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 1 (Go for first place; model pick 1 of 3)",
+   "cpt": "Emmett Johnson",
+   "flex": [
+    "Rhamondre Stevenson",
+    "Patrick Mahomes",
+    "Kenneth Walker III",
+    "Travis Kelce",
+    "Cyrus Allen"
+   ],
+   "points": 67.21,
+   "pct": 0.58,
+   "players": [
+    {
+     "name": "Emmett Johnson",
+     "cpt": true,
+     "proj": 12.25,
+     "actual": 1.9
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "cpt": false,
+     "proj": 11.3,
+     "actual": 16.4
+    },
+    {
+     "name": "Patrick Mahomes",
+     "cpt": false,
+     "proj": 17.83,
+     "actual": 6.46
+    },
+    {
+     "name": "Kenneth Walker III",
+     "cpt": false,
+     "proj": 17.73,
+     "actual": 27.8
+    },
+    {
+     "name": "Travis Kelce",
+     "cpt": false,
+     "proj": 15.11,
+     "actual": 11.2
+    },
+    {
+     "name": "Cyrus Allen",
+     "cpt": false,
+     "proj": 5.0,
+     "actual": 2.5
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 2 (Same bet, different star; model pick 2 of 3)",
+   "cpt": "Kenneth Walker III",
+   "flex": [
+    "Rhamondre Stevenson",
+    "Patrick Mahomes",
+    "Emmett Johnson",
+    "Justin Tucker",
+    "Noah Gray"
+   ],
+   "points": 78.46,
+   "pct": 0.678,
+   "players": [
+    {
+     "name": "Kenneth Walker III",
+     "cpt": true,
+     "proj": 17.73,
+     "actual": 27.8
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "cpt": false,
+     "proj": 11.3,
+     "actual": 16.4
+    },
+    {
+     "name": "Patrick Mahomes",
+     "cpt": false,
+     "proj": 17.83,
+     "actual": 6.46
+    },
+    {
+     "name": "Emmett Johnson",
+     "cpt": false,
+     "proj": 12.25,
+     "actual": 1.9
+    },
+    {
+     "name": "Justin Tucker",
+     "cpt": false,
+     "proj": 9.11,
+     "actual": 9.0
+    },
+    {
+     "name": "Noah Gray",
+     "cpt": false,
+     "proj": 4.66,
+     "actual": 3.0
+    }
+   ]
+  },
+  {
+   "label": "Suggested lineup 3 (Ride the big favorite; model pick 3 of 3)",
+   "cpt": "Travis Kelce",
+   "flex": [
+    "Rhamondre Stevenson",
+    "Patrick Mahomes",
+    "Kenneth Walker III",
+    "Emmett Johnson",
+    "Andrew Armstrong"
+   ],
+   "points": 69.36,
+   "pct": 0.599,
+   "players": [
+    {
+     "name": "Travis Kelce",
+     "cpt": true,
+     "proj": 15.11,
+     "actual": 11.2
+    },
+    {
+     "name": "Rhamondre Stevenson",
+     "cpt": false,
+     "proj": 11.3,
+     "actual": 16.4
+    },
+    {
+     "name": "Patrick Mahomes",
+     "cpt": false,
+     "proj": 17.83,
+     "actual": 6.46
+    },
+    {
+     "name": "Kenneth Walker III",
+     "cpt": false,
+     "proj": 17.73,
+     "actual": 27.8
+    },
+    {
+     "name": "Emmett Johnson",
+     "cpt": false,
+     "proj": 12.25,
+     "actual": 1.9
+    },
+    {
+     "name": "Andrew Armstrong",
+     "cpt": false,
+     "proj": 1.06,
+     "actual": 0.0
+    }
+   ]
+  }
+ ],
+ "misses": [
+  {
+   "player": "Patrick Mahomes",
+   "team": "KC",
+   "pos": "QB",
+   "proj": 17.83,
+   "actual": 6.46
+  },
+  {
+   "player": "Eli Raridon",
+   "team": "NE",
+   "pos": "TE",
+   "proj": 5.52,
+   "actual": 16.5
+  },
+  {
+   "player": "Emmett Johnson",
+   "team": "KC",
+   "pos": "RB",
+   "proj": 12.25,
+   "actual": 1.9
+  },
+  {
+   "player": "Kenneth Walker III",
+   "team": "KC",
+   "pos": "RB",
+   "proj": 17.73,
+   "actual": 27.8
+  },
+  {
+   "player": "Hunter Henry",
+   "team": "NE",
+   "pos": "TE",
+   "proj": 5.72,
+   "actual": 15.0
+  }
+ ],
+ "contest": {},
+ "captain_rules": {
+  "total_band": "low",
+  "best_cpt": "Kenneth Walker III",
+  "best_cpt_pos": "RB",
+  "best_cpt_team": "KC",
+  "cpt_rule_match": "yes",
+  "spread_rule_match": "yes",
+  "favored_pos": "RB",
+  "favorite": "KC",
+  "big_spread": true
+ },
+ "ceiling": {
+  "hit_rate": 0.222,
+  "players": 27,
+  "target": 0.15,
+  "by_pos": {
+   "DST": {
+    "hit_rate": 0.0,
+    "players": 2
+   },
+   "K": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "QB": {
+    "hit_rate": 0.5,
+    "players": 2
+   },
+   "RB": {
+    "hit_rate": 0.167,
+    "players": 6
+   },
+   "TE": {
+    "hit_rate": 0.4,
+    "players": 5
+   },
+   "WR": {
+    "hit_rate": 0.1,
+    "players": 10
+   }
+  }
+ },
+ "fill_ins": []
+}
